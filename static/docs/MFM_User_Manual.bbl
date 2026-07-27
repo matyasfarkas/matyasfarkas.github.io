@@ -1,4 +1,4 @@
-\begin{thebibliography}{38}
+\begin{thebibliography}{32}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -25,19 +25,6 @@ Jeremy Berkowitz.
 \newblock \emph{Journal of Business \& Economic Statistics}, 19\penalty0
   (4):\penalty0 465--474, 2001.
 
-\bibitem[Bohn(1998)]{Bohn1998}
-Henning Bohn.
-\newblock The behavior of {U.S.} public debt and deficits.
-\newblock \emph{The Quarterly Journal of Economics}, 113\penalty0 (3):\penalty0
-  949--963, 1998.
-
-\bibitem[Christiano et~al.(2005)Christiano, Eichenbaum, and Evans]{CEE2005}
-Lawrence~J. Christiano, Martin Eichenbaum, and Charles~L. Evans.
-\newblock Nominal rigidities and the dynamic effects of a shock to monetary
-  policy.
-\newblock \emph{Journal of Political Economy}, 113\penalty0 (1):\penalty0
-  1--45, 2005.
-
 \bibitem[Chudik and Pesaran(2016)]{ChudikPesaran2016}
 Alexander Chudik and M.~Hashem Pesaran.
 \newblock Theory and practice of {GVAR} modelling.
@@ -51,17 +38,6 @@ Todd~E. Clark and Kenneth~D. West.
 \newblock \emph{Journal of Econometrics}, 138\penalty0 (1):\penalty0 291--311,
   2007.
 
-\bibitem[Coenen et~al.(2012)Coenen, Erceg, Freedman, Furceri, Kumhof, Lalonde,
-  Laxton, Lind\'e, Mourougane, Muir, Mursula, de~Resende, Roberts, Roeger,
-  Snudden, Trabandt, and in't Veld]{Coenen2012}
-G\"unter Coenen, Christopher~J. Erceg, Charles Freedman, Davide Furceri,
-  Michael Kumhof, Ren\'e Lalonde, Douglas Laxton, Jesper Lind\'e, Annabelle
-  Mourougane, Dirk Muir, Susanna Mursula, Carlos de~Resende, John Roberts,
-  Werner Roeger, Stephen Snudden, Mathias Trabandt, and Jan in't Veld.
-\newblock Effects of fiscal stimulus in structural models.
-\newblock \emph{American Economic Journal: Macroeconomics}, 4\penalty0
-  (1):\penalty0 22--68, 2012.
-
 \bibitem[Dees et~al.(2007)Dees, {di Mauro}, Pesaran, and
   Smith]{DeesDiMauroPesaranSmith2007}
 Stephane Dees, Filippo {di Mauro}, M.~Hashem Pesaran, and L.~Vanessa Smith.
@@ -70,18 +46,18 @@ Stephane Dees, Filippo {di Mauro}, M.~Hashem Pesaran, and L.~Vanessa Smith.
 \newblock \emph{Journal of Applied Econometrics}, 22\penalty0 (1):\penalty0
   1--38, 2007.
 
+\bibitem[Dempster et~al.(1977)Dempster, Laird, and
+  Rubin]{DempsterLairdRubin1977}
+Arthur~P. Dempster, Nan~M. Laird, and Donald~B. Rubin.
+\newblock Maximum likelihood from incomplete data via the {EM} algorithm.
+\newblock \emph{Journal of the Royal Statistical Society: Series B},
+  39\penalty0 (1):\penalty0 1--38, 1977.
+
 \bibitem[Diebold and Mariano(1995)]{DieboldMariano1995}
 Francis~X. Diebold and Roberto~S. Mariano.
 \newblock Comparing predictive accuracy.
 \newblock \emph{Journal of Business \& Economic Statistics}, 13\penalty0
   (3):\penalty0 253--263, 1995.
-
-\bibitem[Diebold and Yilmaz(2009)]{DieboldYilmaz2009}
-Francis~X. Diebold and Kamil Yilmaz.
-\newblock Measuring financial asset return and volatility spillovers, with
-  application to global equity markets.
-\newblock \emph{The Economic Journal}, 119\penalty0 (534):\penalty0 158--171,
-  2009.
 
 \bibitem[Diebold and Yilmaz(2012)]{DieboldYilmaz2012}
 Francis~X. Diebold and Kamil Yilmaz.
@@ -101,11 +77,6 @@ James Durbin and Siem~Jan Koopman.
 \newblock A simple and efficient simulation smoother for state space time
   series analysis.
 \newblock \emph{Biometrika}, 89\penalty0 (3):\penalty0 603--616, 2002.
-
-\bibitem[Durbin and Koopman(2012)]{DurbinKoopman2012}
-James Durbin and Siem~Jan Koopman.
-\newblock \emph{Time Series Analysis by State Space Methods}.
-\newblock Oxford University Press, Oxford, 2nd edition, 2012.
 
 \bibitem[Escolano(2010)]{Escolano2010}
 Julio Escolano.
@@ -161,12 +132,6 @@ David Harvey, Stephen Leybourne, and Paul Newbold.
   market-access countries.
 \newblock Policy paper, International Monetary Fund, 2013.
 
-\bibitem[Lenza and Primiceri(2022)]{LenzaPrimiceri2022}
-Michele Lenza and Giorgio~E. Primiceri.
-\newblock How to estimate a vector autoregression after {M}arch 2020.
-\newblock \emph{Journal of Applied Econometrics}, 37\penalty0 (4):\penalty0
-  688--699, 2022.
-
 \bibitem[Litterman(1986)]{Litterman1986}
 Robert~B. Litterman.
 \newblock Forecasting with {B}ayesian vector autoregressions --- five years of
@@ -207,12 +172,6 @@ Joseph~P. Romano and Michael Wolf.
 \newblock Stepwise multiple testing as formalized data snooping.
 \newblock \emph{Econometrica}, 73\penalty0 (4):\penalty0 1237--1282, 2005.
 
-\bibitem[Sims and Zha(1998)]{simszha1998}
-Christopher~A. Sims and Tao Zha.
-\newblock Bayesian methods for dynamic multivariate models.
-\newblock \emph{International Economic Review}, 39\penalty0 (4):\penalty0
-  949--968, 1998.
-
 \bibitem[Smets and Wouters(2007)]{SmetsWouters2007}
 Frank Smets and Rafael Wouters.
 \newblock Shocks and frictions in {US} business cycles: A {B}ayesian {DSGE}
@@ -220,11 +179,11 @@ Frank Smets and Rafael Wouters.
 \newblock \emph{American Economic Review}, 97\penalty0 (3):\penalty0 586--606,
   2007.
 
-\bibitem[Taylor(1993)]{Taylor1993}
-John~B. Taylor.
-\newblock Discretion versus policy rules in practice.
-\newblock \emph{Carnegie-Rochester Conference Series on Public Policy},
-  39:\penalty0 195--214, 1993.
+\bibitem[Tanner and Wong(1987)]{TannerWong1987}
+Martin~A. Tanner and Wing~Hung Wong.
+\newblock The calculation of posterior distributions by data augmentation.
+\newblock \emph{Journal of the American Statistical Association}, 82\penalty0
+  (398):\penalty0 528--540, 1987.
 
 \bibitem[Villani(2009)]{Villani2009}
 Mattias Villani.
