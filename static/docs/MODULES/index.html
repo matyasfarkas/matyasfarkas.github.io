@@ -3936,10 +3936,15 @@ smoothing) is NOT in B&amp;M (slider, default 0).</p>
 <p>Two policy objects: <strong>ONE MOVE TODAY</strong> (default; the SF Fed Policy Calibration Tool concept) — one surprise of size δ
 (pp on impact), the rule afterwards; L(δ) is a parabola so δ<em> = −num/den (<code>solveOneMove</code>); and the </em><em>FULL PATH</em><em>
 (2026-10-11; <code>solveOptimalPolicy</code>, stacked least squares, ridge 1e-12 × mean diagonal) kept as "illustrative"
-(badly conditioned). </em><em>The range across models</em>* (<code>oneMoveRange</code>): every admissible model of <code>dsge/opp/&lt;rule&gt;.json</code>
+(badly conditioned). </em><em>The range across models</em><em> (<code>oneMoveRange</code>): every admissible model of <code>dsge/opp/&lt;rule&gt;.json</code>
 (built by <code>scripts/build_opp_table.mjs</code>: responses per 1 pp impact rise + screen / gate / rule-in-force verdicts)
 gets its own δ on the same scenario → median, 10–90 %, per-quarter path band, share of models helped by the chosen
-δ. <code>NO_ONE_MOVE_RULES</code> (Taylor, OW08, OW13) are refused in optimal mode; <code>pickOptimalRule</code> picks SW instead.</p>
+δ. <code>NO_ONE_MOVE_RULES</code> (Taylor, OW08, OW13) are refused in optimal mode; <code>pickOptimalRule</code> picks SW instead.
+</em><em>Two angles (2026-10-26):</em><em> angle 1 is the range of the models' own moves (above); </em><em>the pick</em><em> (<code>PolicyPick</code>:
+<code>'model'</code> = the chosen model's δ, <code>'median'</code> = the median of the models' moves, one number the chosen model carries
+with its rule — <code>evaluateOneMove(o, δ)</code>); </em><em>angle 2</em>* (<code>oneMoveOutcomes</code>): the picked δ applied in every admissible
+model → per-model inflation / gap / rate changes (the chart converts them to the panel unit model by model) and the
+10–90 % outcome bands + share of models helped. <code>potentialLevelPath</code> is the potential path the gap is measured against.</p>
 <table>
 <thead>
 <tr>
@@ -3950,15 +3955,23 @@ gets its own δ on the same scenario → median, 10–90 %, per-quarter path ban
 <tbody>
 <tr>
 <td><code>solveOneMove(o: OptimalPolicyInputs)</code></td>
-<td>scenario inflation / gap / rate paths, last rate, targets, weights, H → <code>{ delta, rateAdj, rate, impliedInflation, impliedGap, loss }</code></td>
+<td>scenario inflation / gap / rate paths, last rate, targets, weights, H → <code>{ delta, rateAdj, rate, impliedInflation, impliedGap, loss }</code> (the optimum; <code>evaluateOneMove(o, delta)</code> gives the same for any δ)</td>
 </tr>
 <tr>
 <td><code>oneMoveRange(o, entries, delta, chosenModel)</code></td>
-<td>the table's entries → <code>{ models, n, nUnchecked, deltas, q10, q50, q90, shareHelped, pathQ10/50/90, chosenIncluded }</code></td>
+<td>the table's entries → <code>{ models, n, nUnchecked, deltas, q10, q50, q90, shareHelped, pathQ10/50/90, chosenIncluded }</code> (angle 1: the moves)</td>
+</tr>
+<tr>
+<td><code>oneMoveOutcomes(o, entries, delta, pick, chosenModel)</code></td>
+<td>the picked δ in every admissible model → <code>{ pick, delta, models, n, shareHelped, dInfl, dGap, dRate, inflQ10/50/90, gapQ10/50/90, chosenIncluded }</code> (angle 2: the outcomes)</td>
 </tr>
 <tr>
 <td><code>targetGrowthGap(levels, lastLevel, growthPA, gapToday)</code></td>
 <td>100·log GDP path → gap, %</td>
+</tr>
+<tr>
+<td><code>potentialLevelPath(lastLevel, growthPA, gapToday, H)</code></td>
+<td>the potential path (100·log) whose gap is 0: starts <code>gapToday</code> below GDP, grows <code>growthPA</code> a year</td>
 </tr>
 <tr>
 <td><code>perPointResponses(irfs, H)</code>, <code>oppAdmissible(e)</code>, <code>percentile(v, p)</code>, <code>pickOptimalRule(rules, current)</code></td>
@@ -3978,10 +3991,15 @@ gets its own δ on the same scenario → median, 10–90 %, per-quarter path ban
 counterfactual is on: it builds the displayed scenario paths (incl. the long-run drift), solves, and uses the
 path as the rate adjustment — one move: quarter 0 constrained and the rest left to the rule's propagation; full
 path: every quarter constrained; irf-consistent forced; no BVAR fallback. The result is returned as <code>optimalPolicy</code>
-(<code>OptimalPolicyReport</code>: mode, delta, potential growth + source, gap today, rule, loss, <code>robust</code>); <code>ChartGrid</code> writes
-the path back to the scenario (equality-guarded), loads <code>dsge/opp/&lt;rule&gt;.json</code> when the range is on (<code>loadOppTable</code>)
-and draws the band on the Policy Rate panel; <code>ControlPanel</code> shows the read-out. Tests: <code>optimal-policy.test.ts</code>
-(26 tests: closed form = minimiser; the B&amp;M trial's US_SW07 answers and its 62-model set / per-model answers under SW
+(<code>OptimalPolicyReport</code>: mode, delta, potential growth + source, gap today, rule, loss, <code>robust</code>; since 2026-10-26 also
+<code>pick</code> / <code>pickReason</code> / <code>deltaChosen</code>, <code>outcomes</code>, <code>potentialPath</code> / <code>lastGdpLevel</code> / <code>gapPath</code> / <code>gapPathCf</code>,
+<code>potentialMoves</code> = the model's <code>outputgap</code> and <code>output</code> responses differ); <code>ChartGrid</code> writes the path back to the
+scenario (equality-guarded), loads <code>dsge/opp/&lt;rule&gt;.json</code> when the range is on or the median is picked (<code>loadOppTable</code>),
+draws the band of the moves on the Policy Rate panel (orange, <code>IMF.counterfactual</code>), the outcome bands of the picked
+move on the Inflation and GDP panels (violet, <code>IMF.outcomes</code>, since 2026-10-27; not where the variable is pinned) and
+the potential growth line on the GDP panel; <code>ControlPanel</code> shows the read-out (each band named by colour and chart,
+with a swatch) and the relabelled gap inputs ("Economy today vs potential", "Potential growth"). Tests: <code>optimal-policy.test.ts</code>
+(32 tests: closed form = minimiser; the B&amp;M trial's US_SW07 answers and its 62-model set / per-model answers under SW
 reproduced from the table; integration on the real US model).</p>
 <h2 id="barnichon-mestersts-superseded"><code>barnichon-mesters.ts</code> (superseded)<a class="headerlink" href="#barnichon-mestersts-superseded" title="Permanent link">&para;</a></h2>
 <p>The original helper (constant targets, no scenario; y/y <code>inflation</code> until 2026-10-11). <strong>Not used by the app
@@ -4980,8 +4998,10 @@ of the displayed, isolated or coupled deviation, or of the external combination,
 absolute value. That gate mirrors the drawer's own <code>hasDeviation</code> test over the same inputs, so the
 button never opens a drawer with nothing to decompose.</p>
 <h3 id="the-default-configuration">The default configuration<a class="headerlink" href="#the-default-configuration" title="Permanent link">&para;</a></h3>
-<p>On the US bloc, opening the drawer with no further clicks gives the licensed class-view configuration:
-model <code>US_SW07</code>, all seven observables watched (the three locked plus Consumption, Investment, Real wage
+<p>On the US bloc the drawer opens (since 29 November 2026, <code>driversDefaultsFor</code> in <code>DriversDrawer.tsx</code>) on model
+<code>US_CMR14</code> with Use all, observable <strong>Policy rate</strong>, chart view <strong>Forecast</strong>; Classes is greyed there (the licence covers
+<code>US_SW07</code> only), so the view is <strong>Groups</strong>. Choosing <code>US_SW07</code> under Change model gives the licensed class-view
+configuration (chooseModel also switches the observable to Output): model <code>US_SW07</code>, all seven observables watched (the three locked plus Consumption, Investment, Real wage
 and Hours), all seven usable shocks named, grouping <strong>Classes</strong> (Monetary, Demand, Supply plus a grey
 residual), chart view <strong>Forecast</strong> (contribution bars anchored on the baseline in main-panel units,
 the classic central-bank history decomposition), observable <strong>Output</strong>, source the displayed scenario.
@@ -4990,7 +5010,7 @@ Rank is 84/84, so the regime is exact-fit and no residual, collinearity or rank 
 and the named set is the greedy non-collinear three (<code>interest_</code>, <code>fiscal_</code>, <code>ea</code>); Classes is greyed
 with its licence tooltip and the view falls back to <strong>Groups</strong>, three per-shock series. A per-bloc model
 choice is remembered in <code>localStorage</code> under <code>gmaps-drivers-model:&lt;bloc&gt;</code>; <strong>Reset</strong> restores the
-default and overwrites that saved choice.</p>
+bloc's opening view (CMR14 and the policy rate on the US, SW07 and output elsewhere) and overwrites that saved choice.</p>
 <h3 id="controls">Controls<a class="headerlink" href="#controls" title="Permanent link">&para;</a></h3>
 <p>Always visible: the lens row (model title, the dropped-shock note where applicable, and a "Change model"
 link opening the grouped picker — Own country, then Reference, then Other), the <code>[Classes | Groups]</code>
@@ -5045,11 +5065,11 @@ zero.</p>
 <blockquote>
 <p><strong>Remark 6 (The measurement-error slider does nothing at budget-max).</strong> <em>At <code>K = q</code> the stacked system
 is square, and scaling both <code>Θ</code> and <code>z</code> by a positive diagonal row weighting leaves the solution
-identical: <code>WΘx = Wz ⟺ Θx = z</code>. The slider is therefore inert in the default US configuration; the
+identical: <code>WΘx = Wz ⟺ Θx = z</code>. The slider is therefore inert in the US SW07 configuration; the
 drawer disables it there and says so, rather than inviting the user to drag a control with no effect.
 It becomes real as soon as a shock is un-named, which is what gives the added observables a role.</em></p>
-<p><strong>Remark 7 (The delta view's units need not match the panel that opened the drawer).</strong> <em>The chart view
-auto-follows the main display — when <code>growthDisplay</code> is <code>vsbaseline</code> the drawer opens in "Deviation
+<p><strong>Remark 7 (The delta view's units need not match the panel that opened the drawer).</strong> <em>Outside the US the chart view
+auto-follows the main display (the US opens on Forecast since 29 November 2026) — when <code>growthDisplay</code> is <code>vsbaseline</code> the drawer opens in "Deviation
 from baseline", otherwise in "Forecast" — and a manual choice then sticks. But the delta chart's bars
 are always the panel's </em><em>rate</em><em> deviation, while the main panels' "% vs base" mode has a level
 sub-mode and defaults to level. Auto-follow can therefore put the drawer's chart in different units

@@ -2368,7 +2368,7 @@ topology). <strong>This page does not re-derive those — it links to them and a
 maintenance angle</strong>: the decision tree, the file-by-file edit map, the verification checks, and a
 troubleshooting table.</p>
 </blockquote>
-<p>The platform today (app 4.0.0, data pack <code>2026Q2-reest-20261008b</code>, deployed 2026-10-08): <strong>52 economies =
+<p>The platform today (app 4.2.0, data pack <code>2026Q2-reest-20261108-consistent</code>, on both websites since 2026-11-08): <strong>52 economies =
 35 GVAR-coupled blocs</strong> (a fully <strong>endogenous US</strong> dominant unit + an <code>EA</code> aggregate + 33 Rest-of-World blocs,
 incl. <code>HK SG RO PE PH</code>) <strong>+ 17 euro-area member standalones</strong>. Russia, Argentina and Israel are no longer
 shipped. Every panel is rebuilt from its source registry (<code>pipeline/sources/registry/&lt;CC&gt;.json</code>) to the latest
@@ -2527,7 +2527,7 @@ checks</em> — not for a production deploy of a coupled bloc.</p>
 </tr>
 <tr>
 <td>GVAR globals/stars assembly</td>
-<td><code>build_gvar_2025q4.py</code>, <code>build_globals_new_blocs.py</code></td>
+<td><code>build_gvar_2025q4.py</code> (the first not in this repository's <code>main</code>; a copy is in commit <code>06e3987f</code>, branch <code>firstdiff-rgdp-price</code>), <code>build_globals_new_blocs.py</code>; since Oct 2026 <code>pipeline/sources/build_panel.py</code></td>
 <td><code>DataRaw_&lt;CC&gt;_glob.json</code> (domestic + 4 <code>GLB_*</code>)</td>
 </tr>
 <tr>
@@ -2774,40 +2774,49 @@ The call (verified, both the US bootstrap and the <code>parfor</code> body):</p>
 </code></pre></div>
 <ul>
 <li><strong><code>lambda</code>/<code>mu</code> are empirical-Bayes</strong> (MH on the completed-data marginal likelihood) — <em>not</em> pinned.
-  With COVID imputed the optimum is well-behaved (estimated ~0.24–0.56).</li>
+  In the October 2026 estimation the posterior mean of <code>lambda</code> ranged from 0.26 to 1.64 across the 35 coupled blocs.</li>
 <li><strong><code>sur=0</code>, <code>noc=1</code>, <code>MNpsi=0</code></strong> — mirror these <strong>exactly</strong> when porting any other estimator.</li>
 <li><strong>Do not pin <code>lamfix</code>.</strong> If you must, keep <code>noc=1</code> <em>or</em> <code>sur=1</code> <strong>free</strong> — pinning <code>lambda</code> with both
   <code>noc</code> and <code>sur</code> fixed degenerates <code>lambda</code> to <code>NaN</code>.</li>
 </ul>
-<p>Model-selection guidance for <code>lambda</code> (the empirical-Bayes prior tightness) by bloc size:</p>
+<p>What <code>lambda</code> (the empirical-Bayes prior tightness) came out at in the October 2026 estimation: the posterior mean of
+the final full-MH pass, per bloc, in <code>docs/reest-2026/runs/lambda_mu_gvar35b.txt</code> (copied from the run log). There is no
+clear pattern by bloc size:</p>
 <table>
 <thead>
 <tr>
-<th>Bloc size <code>n</code></th>
-<th>Typical <code>lambda</code></th>
-<th>Note</th>
+<th>Bloc size <code>n</code> (variables)</th>
+<th>Blocs</th>
+<th><code>lambda</code></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>small (<code>n</code>≈14–20: most RoW — e.g. CR <code>14</code>, RU <code>15</code>, TR/BR <code>18</code>, CN/MX/IN <code>20</code>)</td>
-<td>looser, ~0.3–0.5</td>
-<td>fewer params, less shrinkage needed</td>
+<td>15–22 (CN CH IN SA MY CR IS TW HK SG RO PE PH)</td>
+<td>13</td>
+<td>0.26–1.64</td>
 </tr>
 <tr>
-<td>medium (<code>n</code>≈23–25: JP <code>23</code>, EA <code>24</code>, UK/CA <code>25</code>)</td>
-<td>~0.25–0.4</td>
-<td></td>
+<td>25–27 (EA JP KR MX AU TR SE PL NO DK BR ID ZA TH CL CO CZ HU NZ)</td>
+<td>19</td>
+<td>0.40–1.59</td>
 </tr>
 <tr>
-<td>large (US <code>n=41</code>)</td>
-<td>tighter, ~0.24–0.3</td>
-<td>many params (124×41 betahat) ⇒ more shrinkage</td>
+<td>28 (UK, CA)</td>
+<td>2</td>
+<td>0.41–0.43</td>
+</tr>
+<tr>
+<td>40 (US)</td>
+<td>1</td>
+<td>0.73</td>
 </tr>
 </tbody>
 </table>
-<p>These are <em>observed empirical-Bayes optima</em>, not knobs you set; they are a <strong>sanity range</strong> — a
-post-run <code>lambda</code> far outside it flags a data problem.</p>
+<p>The largest values are Malaysia 1.64, Brazil 1.59 and Costa Rica 1.29. <code>mu</code> is at its upper bound of 5 in 19 of the 35
+blocs. These are <em>estimates</em>, not knobs you set. Compare a new run with this file: a large change for the same bloc is
+a reason to look at its data. (An earlier version of this table, from the pre-October estimation, said that larger
+blocs get a tighter <code>lambda</code> of about 0.24–0.3; the October 2026 estimation does not show that.)</p>
 <h3 id="b3-the-covid-window-macro-only-masking">B3. The COVID window + macro-only masking<a class="headerlink" href="#b3-the-covid-window-macro-only-masking" title="Permanent link">&para;</a></h3>
 <p>Verified in the loop: the COVID window is <strong>fixed 2020Q2–2020Q4 (3 quarters)</strong> — <code>find(ismember(dts,
 ["2020-Q2","2020-Q3","2020-Q4"]))</code>. Over that window <strong>only macro columns</strong> (<code>isFinancial==false</code>) are
@@ -3060,10 +3069,10 @@ bloc. <strong>The deploy-grade path for any coupled bloc is the full loop (§B1)
 </thead>
 <tbody>
 <tr>
-<td><strong>Euro FSAP standalone</strong> (<code>AT BE DE EE ES FI FR GR IE IT LT LU LV NL PT SI SK</code>) — no weights row, no partner reads it</td>
-<td><code>export_bvar_euro_fsap.m</code> (writes <code>/tmp/euro_fsap_export/</code>)</td>
+<td><strong>Euro member</strong> (<code>AT BE DE EE ES FI FR GR IE IT LT LU LV NL PT SI SK</code>) — no weights row, no partner reads it</td>
+<td><code>export_bvar_euro_redesign.m</code> with <code>EURO_OUTDIR</code> (<code>docs/UPDATE_MANUAL.md</code> §7.2 step 4)</td>
 <td><strong>no</strong></td>
-<td><strong>yes</strong> — exact, it is genuinely standalone</td>
+<td><strong>yes</strong>, through the model-update chain (§7.3), which also completes the member's ragged edge</td>
 </tr>
 <tr>
 <td><strong>Quick local check</strong> of a coupled bloc (frozen/restricted stars)</td>
@@ -3079,18 +3088,16 @@ bloc. <strong>The deploy-grade path for any coupled bloc is the full loop (§B1)
 </tr>
 </tbody>
 </table>
-<p><strong>Euro standalone (deploy-grade), copy-paste:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;/home/farkas/github/BVAR Policy Calibration Tool&quot;</span>
-python3<span class="w"> </span>pipeline/build_oecd_eurostat.py<span class="w">            </span><span class="c1"># or the relevant builder for that member (A1)</span>
-<span class="nv">GVAR_EXPORT_DIR</span><span class="o">=</span>/tmp/euro_fsap_export<span class="w"> </span>matlab<span class="w"> </span>-batch<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">&quot;run(&#39;/home/farkas/github/BVAR Policy Calibration Tool/pipeline/export_bvar_euro_fsap.m&#39;)&quot;</span>
-<span class="nv">GVAR_PORT_BLOCS</span><span class="o">=</span><span class="s2">&quot;&lt;CC&gt;&quot;</span><span class="w"> </span><span class="nv">GVAR_EXPORT_DIR</span><span class="o">=</span>/tmp/euro_fsap_export<span class="w"> </span>python3<span class="w"> </span>pipeline/port_gvar_exports.py
-<span class="c1"># NO coupling regen (not in the coupled GVAR); then the gate (E):</span>
-<span class="nb">cd</span><span class="w"> </span>app<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npx<span class="w"> </span>tsc<span class="w"> </span>--noEmit<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npx<span class="w"> </span>vitest<span class="w"> </span>run
-</code></pre></div>
-<p>A euro standalone change <strong>does not</strong> need <code>precompute_gvar_coupling.mjs</code> (it has no weights row, so it
-is absent from <code>M</code>). The coupling <code>modelSig</code> only keys on the coupled blocs — re-running it would be a
-no-op for a euro-only change.</p>
+<p><strong>Euro member, since October 2026:</strong> estimate it with <code>export_bvar_euro_redesign.m</code> exactly as in
+<code>docs/reest-2026/runs/run_members.sh</code> (<code>CC=&lt;CC&gt; BVAR_DIFF_GP=1 GVAR_NOFILL=1 CGL_FIXED_COMPANION=1
+EURO_DUMMY_MEMBERS="&lt;all 17&gt;" EURO_OUTDIR=&lt;run&gt;/members</code>), then put it into the pack with
+<code>app/scripts/model_update_chain.sh</code> (<code>docs/UPDATE_MANUAL.md</code> §7.3). The chain ports all 17 members from one run folder,
+so for a one-member change give it a copy of the last run's member folder with that member replaced. A one-member
+port by hand (port, mask, member completion, debt start, pack) has not been tested; do not ship one.</p>
+<p>The old euro FSAP exporter (<code>export_bvar_euro_fsap.m</code>, written to <code>/tmp/euro_fsap_export/</code>) is not the production
+model since October 2026: the live members are the growth-rate re-estimation above, completed at the ragged edge.</p>
+<p>A euro member change <strong>does not</strong> need <code>precompute_gvar_coupling.mjs</code> (a member has no weights row, so it is absent
+from <code>M</code>). The coupling <code>modelSig</code> only keys on the coupled blocs; the chain re-runs it anyway, unchanged.</p>
 <p><strong>Quick local check of a coupled bloc (NOT for deploy):</strong></p>
 <div class="highlight"><pre><span></span><code><span class="nv">BVAR_GVAR_BLOCS</span><span class="o">=</span><span class="s2">&quot;US &lt;CC&gt;&quot;</span><span class="w"> </span><span class="nv">MAXIT</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">US_ENDOGENOUS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">NDRAWS</span><span class="o">=</span><span class="m">400</span><span class="w"> </span>matlab<span class="w"> </span>-batch<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="s2">&quot;run(&#39;/home/farkas/github/BVAR Policy Calibration Tool/pipeline/export_bvar_gvar24_loop.m&#39;)&quot;</span>
@@ -3162,17 +3169,17 @@ data blind.</strong></p>
 <tbody>
 <tr>
 <td><code>spec.json</code></td>
-<td><code>{ n, variables:[{id,name,transformation,isFinancial,prior,block}] }</code>; US <code>n=41</code>, last 3 ids <code>ROW{DEM,INF,FIN}_US</code>, blocks <code>{domestic,fiscal,global,row}</code></td>
+<td><code>{ n, variables:[{id,name,transformation,isFinancial,prior,block}] }</code>; US <code>n=40</code>, last 3 ids <code>ROW{DEM,INF,FIN}_US</code>, blocks <code>{domestic,fiscal,global,row}</code></td>
 <td><code>n</code> matches your expectation</td>
 </tr>
 <tr>
 <td><code>companion_mean.json</code></td>
-<td><code>{ betahat[n·lags+1][n], sigmahat[n][n], n, lags }</code>; US betahat <code>124×41</code>, sigmahat <code>41×41</code>, lags <code>3</code></td>
+<td><code>{ betahat[1+seasonalRows+n·lags][n], sigmahat[n][n], n, lags, seasonalRows }</code>; US betahat <code>161×40</code>, sigmahat <code>40×40</code>, lags <code>4</code>, seasonalRows <code>0</code></td>
 <td><strong>spec <code>n</code> == companion dim</strong></td>
 </tr>
 <tr>
 <td><code>companion_draws.json</code></td>
-<td><code>{ n_draws, n, lags, beta_shape, beta, sigma_shape, sigma }</code> flat; US <code>beta_shape=[124,41,500]</code></td>
+<td><code>{ n_draws, n, lags, beta_shape, beta, sigma_shape, sigma }</code> flat; US <code>beta_shape=[161,40,500]</code></td>
 <td><code>n_draws</code> == <code>NDRAWS − nBurn</code> (= post-burn draws; default <code>1000−500 = 500</code>)</td>
 </tr>
 <tr>
@@ -3258,14 +3265,14 @@ transformations, estimation_mask</code> — and only the <strong>17 euro members
 (6 significant figures). Exact commands: <code>docs/reest-2026/runs/port_to_app.sh</code>. The <code>sig6</code> port below is
 the older convention for GVAR blocs.</p>
 </blockquote>
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;/home/farkas/github/BVAR Policy Calibration Tool&quot;</span>
-python3<span class="w"> </span>pipeline/port_gvar_exports.py<span class="w">                 </span><span class="c1"># ALL blocs → app/public/data/bvar/&lt;CC&gt; (6 sig figs)</span>
-<span class="c1"># subset / dry-run (verified flags):</span>
-<span class="nv">GVAR_PORT_BLOCS</span><span class="o">=</span><span class="s2">&quot;US EA JP&quot;</span><span class="w"> </span>python3<span class="w"> </span>pipeline/port_gvar_exports.py
-python3<span class="w"> </span>pipeline/port_gvar_exports.py<span class="w"> </span>--dry-run
+<p><code>app/scripts/model_update_chain.sh</code> (step 1) does both. The members' part by hand, from the repository root:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">GVAR_EXPORT_DIR</span><span class="o">=</span>&lt;run&gt;/members<span class="w"> </span><span class="nv">GVAR_PORT_BLOCS</span><span class="o">=</span><span class="s2">&quot;AT BE DE EE ES FI FR GR IE IT LT LU LV NL PT SI SK&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3<span class="w"> </span>pipeline/port_gvar_exports.py<span class="w">               </span><span class="c1"># members only → app/public/data/bvar/&lt;CC&gt; (6 sig figs)</span>
+<span class="nv">GVAR_EXPORT_DIR</span><span class="o">=</span>&lt;run&gt;/members<span class="w"> </span><span class="nv">GVAR_PORT_BLOCS</span><span class="o">=</span><span class="s2">&quot;AT BE DE EE ES FI FR GR IE IT LT LU LV NL PT SI SK&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3<span class="w"> </span>pipeline/port_gvar_exports.py<span class="w"> </span>--dry-run<span class="w">     </span><span class="c1"># report only (without GVAR_EXPORT_DIR it reads /tmp/gvar24_export)</span>
 </code></pre></div>
-<p>This compacts <code>/tmp/gvar24_export/&lt;CC&gt;/*.json</code> → <code>app/public/data/bvar/&lt;CC&gt;/*.json</code> at <strong>6 significant
-figures</strong> (<code>sig6</code> in <code>port_gvar_exports.py</code>).</p>
+<p>Do not run <code>port_gvar_exports.py</code> on the coupled blocs: without <code>GVAR_PORT_BLOCS</code> it ports every bloc it finds at 6
+significant figures, the pre-October convention, and the coupled blocs ship at full precision.</p>
 <h3 id="d2-copy-the-fiscal-meta-fiscal-blocs">D2. Copy the fiscal meta (fiscal blocs)<a class="headerlink" href="#d2-copy-the-fiscal-meta-fiscal-blocs" title="Permanent link">&para;</a></h3>
 <p>The app reads <code>fiscal_meta</code> per country — porting the bloc JSON alone is <strong>not</strong> enough:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># since Oct 2026 (41 fiscal economies): GVAR blocs from the panel build, members from their staging folder</span>
@@ -3755,7 +3762,7 @@ model's long run shaped this design. Any errors are the maintainer's own.</p>
 </tr>
 <tr>
 <td><strong>MATLAB OOM</strong></td>
-<td><code>parfor</code> workers × <code>n=41</code> US bloc × draws</td>
+<td><code>parfor</code> workers × <code>n=40</code> US bloc × draws</td>
 <td>reduce pool size / <code>NDRAWS</code>; run a <code>BVAR_GVAR_BLOCS</code> subset; the <code>.mat</code> checkpoint lets you re-export cheaply</td>
 </tr>
 <tr>

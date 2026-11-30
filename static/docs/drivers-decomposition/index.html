@@ -2544,8 +2544,9 @@ grid (<code>ChartGrid.tsx:3868</code>) and appears only once there is something 
 displayed, isolated or coupled scenario deviation, or an active external-forecast combination, has an
 entry exceeding <span class="arithmatex">\(10^{-9}\)</span> in absolute value. The drawer is a fixed right-side overlay 480 px wide,
 closed by its × or by Escape, and it does not solve while closed.</p>
-<p><strong>Example 1 (Reading a US scenario through the SW07 lens, default settings).</strong> <em>We open Drivers on
-the US bloc with a scenario already displayed and change nothing. The drawer selects <code>US_SW07</code>,
+<p><strong>Example 1 (Reading a US scenario through the SW07 lens).</strong> <em>We open Drivers on the US bloc with a
+scenario already displayed. Since 29 November 2026 the drawer opens there on <code>US_CMR14</code> and the policy rate, so we
+pick <code>US_SW07</code> under Change model, which switches the observable to Output. The drawer then
 watches all seven observables — the three locked common ones plus Consumption (Δ), Investment (Δ),
 Real wage (Δ) and Hours (level) — and names all seven usable shocks. Because that is exactly the
 licensed configuration, the [Classes | Groups] toggle sits on Classes and the chart shows three
@@ -2592,16 +2593,17 @@ or Deviation from baseline), Reset, and Customize. Under Customize the drawer ex
 <li><strong>Cluster chips</strong> — the cluster list for the two FRB/US lenses.</li>
 <li><strong>Experimental: raw shocks</strong> — a fold containing the raw/cluster switch and the raw shock chips.</li>
 </ul>
-<p>Reset restores US_SW07 with its Use-all default, Classes, the scenario source and the follow-display
-chart view, and it overwrites the saved per-bloc model choice.</p>
+<p>Reset restores the bloc's opening view (<code>driversDefaultsFor</code>) with its Use-all default, Classes and the scenario
+source: on the US, US_CMR14, the policy rate and the Forecast view; elsewhere US_SW07, output and the follow-display
+chart view. It overwrites the saved per-bloc model choice.</p>
 <p><strong>Remark 6 (The measurement-error slider does nothing at budget-max).</strong> <em>At <span class="arithmatex">\(K = q\)</span> the stacked
 system is square, so scaling both <span class="arithmatex">\(\Theta\)</span> and <span class="arithmatex">\(z\)</span> by a positive diagonal row weighting leaves the
-solution identical: <span class="arithmatex">\(W\Theta x = Wz \iff \Theta x = z\)</span>. In the default US configuration the slider is
+solution identical: <span class="arithmatex">\(W\Theta x = Wz \iff \Theta x = z\)</span>. In the US SW07 configuration of Example 1 the slider is
 therefore rendered but disabled, and its tooltip says so and tells the user to un-name a shock if
 they want the added observables to have a role in the solve. The slider is real only in the
 underdetermined case.</em></p>
-<p><strong>Remark 7 (The delta view need not match the panel's units).</strong> <em>The chart view auto-follows the main
-display: when the app is showing deviations from baseline the drawer opens in "Deviation from
+<p><strong>Remark 7 (The delta view need not match the panel's units).</strong> <em>Outside the US the chart view auto-follows the main
+display (the US opens on "Forecast" since 29 November 2026): when the app is showing deviations from baseline the drawer opens in "Deviation from
 baseline", otherwise in "Forecast", and a manual choice then sticks. The delta chart's bars are
 always the panel's </em><em>rate</em><em> deviation, whereas the main panels' "% vs base" mode has a level
 sub-mode and defaults to level. Auto-follow can therefore put the drawer in different units from the
@@ -2629,8 +2631,8 @@ columns that the existing policy-counterfactual feature reads are unchanged to a
 by that regeneration, which is re-export rounding.</p>
 <p>The index is fetched once per session on the first drawer open, and a model's response file on
 selection, cached per model for the session. Both go through <code>loadJSON</code>, a plain fetch under
-<code>${NEXT_PUBLIC_BASE_PATH}/data/</code> with no client-side decompression. In practice the default lens
-costs 36 KB plus 215 KB; choosing either 54-shock FRB/US lens costs a further 10.7 MB.</p>
+<code>${NEXT_PUBLIC_BASE_PATH}/data/</code> with no client-side decompression. In practice the SW07 lens (the
+default outside the US) costs 36 KB plus 215 KB, and the US default, CMR14, 36 KB plus 1.8 MB; choosing either 54-shock FRB/US lens costs a further 10.7 MB.</p>
 <p>The index carries <code>schema: "gmaps-drivers-index/1"</code>, the build date, <code>horizonQuarters</code> (12, asserted
 equal to <code>DRIVERS_H</code> by the test suite), <code>commonObservables</code>, <code>collinearThreshold</code> (0.95), the
 verbatim <code>shockClasses</code> block, and one record per model. Each model record gives the site-absolute

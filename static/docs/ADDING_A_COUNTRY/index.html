@@ -1754,7 +1754,7 @@ SFA observation) is US 41, EA 21, JP 21, UK 23, CA 23, CN 18 — <strong>these a
 not the bloc's spec variable count</strong> <code>n</code> (which is US 41, EA 24, JP 23, UK 25, CA 25, CN 20; the US 41 = 41 is a coincidence — the
 two counts differ for every other bloc). Do not conflate the two.</p>
 <p>A checkable walkthrough lives in <code>docs/fiscal_accounting_walkthrough_US_UK.xlsx</code> (built by
-<code>pipeline/build_fiscal_walkthrough_xlsx.py</code>) alongside the source <code>docs/Fiscal_Accounting_US_UK_NSA.xlsx</code>.</p>
+<code>pipeline/build_fiscal_walkthrough_xlsx.py</code>) alongside the source <code>docs/Temp/Fiscal_Accounting_US_UK_NSA(1).xlsx</code>.</p>
 </blockquote>
 <p>The estimation tooling lives in <code>pipeline/</code>:</p>
 <ul>
@@ -1844,10 +1844,13 @@ npx<span class="w"> </span>vitest<span class="w"> </span>run<span class="w">    
 the old layout — regenerate it (the pipeline has <code>_verify/gt.m</code>, which resolves columns by variable id,
 so it is layout-robust) and re-run. Everything else is index-agnostic.</p>
 <h3 id="a6-deploy">A6. Deploy<a class="headerlink" href="#a6-deploy" title="Permanent link">&para;</a></h3>
+<p>Re-stamp the data pack first (<code>cd app &amp;&amp; node scripts/pack-build.mjs --pack-id &lt;new id&gt;</code>; the full model-update chain,
+<code>docs/UPDATE_MANUAL.md</code> §7.3, does this itself). Both website builds run <code>pack-verify --full</code>, which refuses any file
+that does not match <code>manifest.json</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;&lt;repo root&gt;&quot;</span>
-git<span class="w"> </span>add<span class="w"> </span>app/public/data/bvar
+git<span class="w"> </span>add<span class="w"> </span>app/public/data<span class="w">                 </span><span class="c1"># the models and the re-stamped manifest.json</span>
 git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Update US + coupled GVAR (data through &lt;quarter&gt;)&quot;</span>
-git<span class="w"> </span>push<span class="w"> </span>bvarscenario<span class="w"> </span>main<span class="w">              </span><span class="c1"># host auto-builds on push</span>
+git<span class="w"> </span>push<span class="w"> </span>bvarscenario<span class="w"> </span>main<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>push<span class="w"> </span>gmapsmodel<span class="w"> </span>main<span class="w">   </span><span class="c1"># both websites (docs/UPDATE_MANUAL.md §8.2)</span>
 </code></pre></div>
 <p>The push to <code>bvarscenario</code> (<code>matyasfarkas/BVARScenarioTool</code>) triggers a GitHub Actions run that builds
 the static app (<code>BASE_PATH=/bvar-scenario</code>) and copies <code>app/out/*</code> into the
@@ -1895,11 +1898,11 @@ contract</strong> (§"What a country needs"). For a standalone single-country bl
 <code>pipeline/export_bvar_oecd_covid.m</code> / <code>export_bvar_country.m</code>; for a GVAR bloc use
 <code>export_bvar_gvar24_loop.m</code> (§B6). The exporter produces <code>companion_mean</code>, <code>baseline</code> (growth) <strong>and</strong>
 <code>baseline_levels</code>, <code>historical</code> <strong>and</strong> <code>historical_levels</code>, <code>transformations</code>, and <code>companion_draws</code>.
-Standard config: the 2020 COVID quarters are NaN'd (window self-calibrated to the 2020Q2 GDP trough,
-searched within 2019Q4–2021Q1) and DK (Durbin–Koopman)-imputed; <code>lambda</code>/<code>mu</code> are empirical-Bayes (MH (Metropolis–Hastings) on the
+Standard config: the COVID quarters 2020Q2–2020Q4 (a fixed window) are set missing in the macro columns, with
+the financial series kept observed, and DK (Durbin–Koopman)-imputed; <code>lambda</code>/<code>mu</code> are empirical-Bayes (MH (Metropolis–Hastings) on the
 completed-data marginal likelihood); <code>'sur',0,'noc',1,'Ndraws',1000,'Ndrawsdiscard',500</code>. The
-macro COVID window here is self-calibrated and may differ from the fixed 2020Q2–2021Q4 window the
-fiscal SFA builder NaNs (§A1); they serve different purposes.</p>
+macro COVID window here (2020Q2–2020Q4) differs from the 2020Q2–2021Q4 window the fiscal SFA builder sets
+missing (§A1); they serve different purposes.</p>
 <blockquote>
 <p>If the estimator returns a singular/<code>NaN</code> <code>SIGMA</code>, the data is the cause: a <code>NaN</code> in a discontinued
 series, or near-collinear national-accounts identities. Drop the offending leading-<code>NaN</code> rows and/or
@@ -1912,9 +1915,10 @@ well-behaved (estimated ~0.24–0.56), so a fixed <code>lamfix</code> is no long
 <span class="nb">cd</span><span class="w"> </span>app
 <span class="c1"># (if XX is a GVAR bloc, regenerate the artifact — see B6.4)</span>
 <span class="c1"># npx vite-node scripts/precompute_gvar_coupling.mjs</span>
+node<span class="w"> </span>scripts/pack-build.mjs<span class="w"> </span>--pack-id<span class="w"> </span>&lt;new<span class="w"> </span>id&gt;<span class="w">        </span><span class="c1"># re-stamp the pack: the build refuses unlisted files</span>
 npx<span class="w"> </span>tsc<span class="w"> </span>--noEmit<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npx<span class="w"> </span>vitest<span class="w"> </span>run<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">BASE_PATH</span><span class="o">=</span>/bvar-scenario<span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>build
-<span class="nb">cd</span><span class="w"> </span>..<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>add<span class="w"> </span>app/public/data/bvar/XX<span class="w"> </span>app/src/lib/data/countries.ts<span class="w"> </span>pipeline/*.py<span class="w"> </span>pipeline/country_specs.ts
-git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Add XX country model&quot;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>push<span class="w"> </span>bvarscenario<span class="w"> </span>main
+<span class="nb">cd</span><span class="w"> </span>..<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>add<span class="w"> </span>app/public/data<span class="w"> </span>app/src/lib/data/countries.ts<span class="w"> </span>pipeline/*.py<span class="w"> </span>pipeline/country_specs.ts
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Add XX country model&quot;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>push<span class="w"> </span>bvarscenario<span class="w"> </span>main<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>push<span class="w"> </span>gmapsmodel<span class="w"> </span>main
 </code></pre></div>
 <h3 id="b6-optional-gvar-integration">B6. (Optional) GVAR integration<a class="headerlink" href="#b6-optional-gvar-integration" title="Permanent link">&para;</a></h3>
 <p>To link the new country into the <strong>35-bloc coupled GVAR</strong> (a Rest-of-World bloc rather than a
@@ -2074,7 +2078,7 @@ node<span class="w"> </span>scripts/build_coverage_manifest.mjs<span class="w"> 
 <code>node scripts/stamp_calendar.mjs</code> (each history gets its <code>firstQuarter</code>), nowcast the ragged edge
 (<code>scripts/nowcast_complete.mjs</code>), regenerate baselines and bands, and re-stamp the data pack under a new
 pack id — the ★ chain in <code>REESTIMATING_MODELS.md</code>. (If the export ends before the latest published quarter,
-<code>npm run data:model-update -- --then-shift</code> dates it and shifts it forward instead.) Remember that a brand-new
+run the chain, <code>app/scripts/model_update_chain.sh</code>, then the quarterly shift, <code>npm run data:shift -- --asof &lt;Q&gt; --commit</code>.) Remember that a brand-new
 country also needs a new app version (the country list is compiled in). Finish with the <strong>green gate</strong> (§A5) and deploy
 <strong>only on user confirm</strong> — prod is <code>bvarscenario/main</code>, and the coupling + weights swap overwrites every
 live bloc.</p>
