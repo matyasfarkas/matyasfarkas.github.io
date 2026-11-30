@@ -992,6 +992,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#unreleased-2026-11-30-web-app-an-unselected-scenario-keeps-its-global-solve-and-looks-as-it-does-when-selected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [Unreleased] - 2026-11-30 - WEB APP: AN UNSELECTED SCENARIO KEEPS ITS GLOBAL SOLVE AND LOOKS AS IT DOES WHEN SELECTED
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#unreleased-2026-11-29-third-release-web-app-reset-clears-a-fiscal-target-manual-checked-against-the-live-site" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1835,6 +1846,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#unreleased-2026-11-30-web-app-an-unselected-scenario-keeps-its-global-solve-and-looks-as-it-does-when-selected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [Unreleased] - 2026-11-30 - WEB APP: AN UNSELECTED SCENARIO KEEPS ITS GLOBAL SOLVE AND LOOKS AS IT DOES WHEN SELECTED
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#unreleased-2026-11-29-third-release-web-app-reset-clears-a-fiscal-target-manual-checked-against-the-live-site" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2664,6 +2686,65 @@
 <p><em>The detailed changelog. The repository root <code>CHANGELOG.md</code> carries the same releases as short release
 notes. Since 4.0.0, a model or data update ships as a data pack and is listed by its pack id; app versions are
 listed by version number.</em></p>
+<h2 id="unreleased-2026-11-30-web-app-an-unselected-scenario-keeps-its-global-solve-and-looks-as-it-does-when-selected">[Unreleased] - 2026-11-30 - WEB APP: AN UNSELECTED SCENARIO KEEPS ITS GLOBAL SOLVE AND LOOKS AS IT DOES WHEN SELECTED<a class="headerlink" href="#unreleased-2026-11-30-web-app-an-unselected-scenario-keeps-its-global-solve-and-looks-as-it-does-when-selected" title="Permanent link">&para;</a></h2>
+<p><strong>The rule.</strong> A scenario that is not selected is drawn exactly as it looks when selected on the same page, on every chart:
+growth and rate charts, % vs base, the price-level charts, the fiscal and external charts and the World panel. On a
+global-model economy that is its own stored global solve where that solve drives the page (the switch on, or no own pins
+there, and no fiscal target), mapped as the selected scenario's (<code>mapGvarSolvedToForecast</code>); otherwise its own
+single-economy line from its own saved pins, through the same engine (<code>computeConditionalForecast</code>). On a euro-member
+page the member line is computed from the scenario's own stored solve with the member functions the page uses (the
+member solve's channel cells, else <code>buildForeignPins</code> on the euro-area slice). New module
+<code>app/src/lib/compute/scenarioOverlay.ts</code>; the member-pin restore and the member's own level deviation are shared with
+the page, so the selected and the unselected lines come from one rule. The engine runs for unselected scenarios (Node,
+20 quarters: US 260 ms, euro area 82, Germany 57, Korea 87) run after the selected line, one per task, cached by a
+signature of their inputs.</p>
+<p><strong>Why it failed before (live site, measured).</strong> Session: US GDP −1 pp for four quarters, "Solve full GVAR" on the US page.
+- An unselected scenario was drawn from a copy of the selected scenario's single-economy result (<code>condForecastRaw</code>),
+  written only on the page where it was selected and erased on every economy switch; and the chart read its pins from
+  the scenario fields, which an economy switch wipes for every scenario but the selected one. Euro-area GDP growth: 0.937
+  off the baseline while selected, 0 after "+ Add Scenario"; Japan 0.499 to 0; Germany 0.867 to 0; Korea 0.507 to 0.
+  On the US page after "+ Add Scenario" the line equalled the US-only solve exactly, which differs from the global solve
+  by up to 0.337 pp in GDP growth and 0.963 pp in debt-to-GDP; after a round trip to another economy it sat on the
+  baseline on its own US page. Price-level charts drew it on the baseline; the fiscal and external charts did not draw
+  it.
+- One global solve was kept (the latest). Two scenarios (US GDP −1 and −2 for four quarters) both solved on the
+  euro-area page: selecting the first again showed the baseline until a new solve.
+- Bands: the live band was not tied to its scenario or economy. After Compute on Scenario 1 (US page) and a switch to
+  Scenario 2, Scenario 2 showed a band on 45 charts; on the euro-area page both scenarios showed the US band on 31
+  charts.
+- Three readers of the stored solve (the euro-member hook, its engage guard, the World panel) built its key without the
+  imported-forecast stamp when there was no member pin, so with an import they never found it. US GDP pin + "Load WEO" +
+  "Solve full GVAR": German GDP growth did not move (largest gap 0), and the World panel showed the partial path (largest
+  gap 0.534); the euro-area page was right (2.840).</p>
+<p><strong>What changed.</strong>
+- <code>useStore.ts</code>: <code>gvarSolves</code>, every converged solve by solve key (<code>solveFor</code>), pruned to the scenarios' current keys
+  plus the four most recent others; cleared on Reset, a session import and a model load; not in session files.
+  <code>scenarioBandCache</code>: bands by scenario and economy, tagged with the line they were centred on.
+- <code>useGvarForecast.ts</code>: one key function (<code>solveKey</code>: every bloc's pins, the member part and the import stamp) for
+  the writer and every reader. A solve that lands after a newer request is still stored under the key that asked for it,
+  and only a solve for the pins on screen replaces the line on screen; the selected scenario picks up its own stored
+  solve when it lands.
+- <code>ChartGrid.tsx</code>: the unselected lines (<code>scenarioPlans</code>, <code>overlayLines</code>) feed the line, % vs base, level, fiscal,
+  external and World readers; the scenario's <code>cachedForecasts</code>/<code>cachedBands</code> copies are no longer written or read; the
+  World panel's per-scenario path cache is gone (it also served a solve from before a session import). The live band is
+  owned by the scenario, economy and line it was computed for; a band is kept per scenario and economy and shown again
+  there for the same line.
+- Unchanged on purpose: the selected scenario's live band still stays after a pin edit until the next Compute; the
+  counterfactual and the optimal-policy lines are drawn for the selected scenario only.</p>
+<p><strong>Tests.</strong> Unit: <code>scenarioOverlay.test.ts</code> (11: the member restore rule, the member's level deviation, a stored solve
+mapped exactly as the selected one, the key, and on the US and German models that rate and spending adjustments, the
+counterfactual and the optimal mode leave the scenario outputs unchanged) and <code>store/gvarSolves.test.ts</code> (7).
+Browser (headless, local build, <code>overlay_gate.mjs</code>): the same scenario unselected and selected, largest difference 0 on
+every chart: euro area 760 values, Japan 723 (never opened with it selected), Germany 645, France 668 (never opened),
+Korea 723, US 1,082 after a round trip; % vs base 682 and the 3-year view 504 (euro area); with the switch off (US and
+euro area); two scenarios both solved (each reselected with no new solve: 0.937 and 1.874, no "computing" badge); the first
+scenario selected again before its solve lands, after the second was solved (each shows its own global path once both
+land: 0.937 and 1.874); two
+US-only scenarios before and after a round trip; a German pin made on the German page (Germany, euro area, Italy); after
+a session import; Compute on Scenario 1: its band on 45 charts, kept when unselected and after a round trip, none on
+Scenario 2 and none on the euro-area page. Single-scenario sessions (US, euro area, Japan, Germany; after import, after
+the global solve, after Compute): every line equal to the live site (difference 0), every band present with the same
+shape (band values come from random draws).</p>
 <h2 id="unreleased-2026-11-29-third-release-web-app-reset-clears-a-fiscal-target-manual-checked-against-the-live-site">[Unreleased] - 2026-11-29 (third release) — WEB APP: RESET CLEARS A FISCAL TARGET; MANUAL CHECKED AGAINST THE LIVE SITE<a class="headerlink" href="#unreleased-2026-11-29-third-release-web-app-reset-clears-a-fiscal-target-manual-checked-against-the-live-site" title="Permanent link">&para;</a></h2>
 <p><strong>Reset</strong> (<code>ControlPanel.tsx</code>, <code>handleReset</code>) clears, besides the pins and the rate adjustment, the rate-adjustment
 quarters, the government-spending adjustment and a debt or primary-balance target: the set a country switch clears
