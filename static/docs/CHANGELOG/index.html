@@ -992,6 +992,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#unreleased-2026-11-29-third-release-web-app-reset-clears-a-fiscal-target-manual-checked-against-the-live-site" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [Unreleased] - 2026-11-29 (third release) — WEB APP: RESET CLEARS A FISCAL TARGET; MANUAL CHECKED AGAINST THE LIVE SITE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#unreleased-2026-11-29-second-release-web-app-the-5-year-run-is-the-baseline-on-every-page-compute-in-the-3-year-view-fixed" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1824,6 +1835,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#unreleased-2026-11-29-third-release-web-app-reset-clears-a-fiscal-target-manual-checked-against-the-live-site" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [Unreleased] - 2026-11-29 (third release) — WEB APP: RESET CLEARS A FISCAL TARGET; MANUAL CHECKED AGAINST THE LIVE SITE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#unreleased-2026-11-29-second-release-web-app-the-5-year-run-is-the-baseline-on-every-page-compute-in-the-3-year-view-fixed" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2642,6 +2664,45 @@
 <p><em>The detailed changelog. The repository root <code>CHANGELOG.md</code> carries the same releases as short release
 notes. Since 4.0.0, a model or data update ships as a data pack and is listed by its pack id; app versions are
 listed by version number.</em></p>
+<h2 id="unreleased-2026-11-29-third-release-web-app-reset-clears-a-fiscal-target-manual-checked-against-the-live-site">[Unreleased] - 2026-11-29 (third release) — WEB APP: RESET CLEARS A FISCAL TARGET; MANUAL CHECKED AGAINST THE LIVE SITE<a class="headerlink" href="#unreleased-2026-11-29-third-release-web-app-reset-clears-a-fiscal-target-manual-checked-against-the-live-site" title="Permanent link">&para;</a></h2>
+<p><strong>Reset</strong> (<code>ControlPanel.tsx</code>, <code>handleReset</code>) clears, besides the pins and the rate adjustment, the rate-adjustment
+quarters, the government-spending adjustment and a debt or primary-balance target: the set a country switch clears
+(<code>useStore.ts</code>, <code>setCountry</code>). Before, a target and the spending sliders survived Reset, against the manual's "Reset
+clears the active scenario for the current country". Browser (local build, session export before and after Reset): US
+with a GDP pin: no pin, and the cross-country copy (<code>gvarPins.US</code>) empty; Germany with a GDP pin and a primary-balance
+target: no pin, no target, the member-pin store for Germany empty.</p>
+<p><strong>The manual against the code and the live site.</strong> Fable audited the user-facing text against <code>app/src</code> and the
+shipped data; each point below was checked in the code or the browser before the text was changed.
+- Soft imported forecasts: solved by the network solve (route (c)) and exact, as the coupling section already said; the
+  paragraph that still described a 12-sweep cap is replaced (<code>runGvarSolve.ts</code>: soft imports go to
+  <code>solveGVARClosedForm</code> when the US is endogenous, which it is in the shipped pack).
+- Level-display series: US house prices left that list on 4 November 2026 (<code>displayUnits.ts</code>); they are growth rates.
+- Consensus anchors: on by default except in the United States (<code>CONSENSUS_ANCHORS_OFF_BY_DEFAULT</code>).
+- Architecture caption: the live solve is the shipped inverse when nothing is pinned and the network solve (GMRES)
+  otherwise; Gauss-Seidel serves the per-draw bands.
+- Cookbook: ten recipes for the United States, nine of them also for the euro area and China
+  (<code>data/cookbook/cookbook.json</code>); other economies show none.
+- The panel layout is kept in the browser (<code>chartLayout.ts</code>, localStorage): all panels on a first visit.
+- Timings, measured in the browser: Compute with Quick about ten seconds (9.3 to 9.7 s); Solve full GVAR without member
+  pins 10 to 15 seconds (8.4 to 14.5 s).
+- The model-range read-out under the default CMR rule, read on the live site: "the moves the 139 models would make
+  under the CMR rule", "the picked move (−3.99 pp) in each of the 139 models" (US, GDP pin −1 for four quarters).
+- Reset: the sentence now lists what it clears.
+- Figure 1 is a new screenshot of the screen at load (app 4.2.0; the US opens model-based, scenario US_CMR14/CMR); the
+  caption says so. The other five screenshots show actions, not defaults, and their captions still hold.
+- Left as they are: the worked numbers stated "at the 2026Q1 vintage" or "in the 2026Q1 pack" (they say when they were
+  measured).</p>
+<p><strong>Online test of both websites</strong> (headless Chromium, <code>gmapsmodel.com</code> and <code>matyasfarkas.github.io/bvar-scenario</code>,
+commit 32bddd91):
+- Every economy in the Country list (52): loads in about 5 seconds, 20 to 48 charts, every baseline line finite, no
+  error banner, no page or console error.
+- Features (US unless stated): the default counterfactual US_CMR14/CMR; the manual and Docs links (HTTP 200); About
+  (version 4.2.0, pack 2026Q2-reest-20261108-consistent); Data &amp; coverage; a session import and Solve full GVAR (14 s);
+  Compute with Quick in the 5-year and 3-year views and with Full (bands on 45 charts); the policy counterfactual (no
+  line until a rate adjustment, then 46 lines, all finite, after +0.5 pp in Q1); Optimal (B&amp;M); Drivers (CMR14, policy
+  rate, Forecast); Apply consensus anchors (2 variables anchored); Load WEO; all ten cookbook recipes in both stages;
+  a session export and import (identical charts); the Excel template; a second scenario; the monitor page (HTTP 200).
+  All pass on both sites; no page error and no console error.</p>
 <h2 id="unreleased-2026-11-29-second-release-web-app-the-5-year-run-is-the-baseline-on-every-page-compute-in-the-3-year-view-fixed">[Unreleased] - 2026-11-29 (second release) — WEB APP: THE 5-YEAR RUN IS THE BASELINE ON EVERY PAGE; COMPUTE IN THE 3-YEAR VIEW FIXED<a class="headerlink" href="#unreleased-2026-11-29-second-release-web-app-the-5-year-run-is-the-baseline-on-every-page-compute-in-the-3-year-view-fixed" title="Permanent link">&para;</a></h2>
 <p><strong>What changed.</strong> The author's decision of 29 November 2026: the 5-year run is the baseline. Every forecast on a page is
 computed over the full forecast (<code>computeH</code> in <code>ChartGrid.tsx</code>, 20 quarters) whatever the view; the 3-year view shows
