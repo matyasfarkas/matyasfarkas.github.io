@@ -1465,7 +1465,7 @@ note it runs the heavy suites with default parallelism (slower, can over-subscri
 globs. The excluded (heavy) patterns are
 <code>gvar-us-endogenous</code>, <code>gvar-direct-channel</code>, <code>gvar-band-solve</code>, <code>gvar-band-solve-levelunits</code>,
 <code>gvar-nowcast-completion</code>, <code>gvar-closed-form-*</code>, <code>affine-blockernels-parity</code>,
-<code>gvar-kernel-affine-independence</code>, <code>gvar-external-spillover</code>, <code>gvar-anderson</code>.
+<code>gvar-kernel-affine-independence</code>, <code>gvar-external-spillover</code>, <code>gvar-anderson</code>, <code>gvar-network-solve</code>.
 <code>npm run test:heavy</code> runs <strong>exactly those</strong> (matched by <code>vitest run &lt;name…&gt;</code>), one fork at a
 time. A change that only <code>npm test</code> covers leaves the full-panel solver paths (dim 2180 in the
 deployed pack) <strong>unverified</strong> — both halves are mandatory before deploy. (<code>npm run test:watch</code> is <code>vitest</code> — the interactive watcher, never a CI gate.)</p>
@@ -1494,7 +1494,7 @@ deployed pack) <strong>unverified</strong> — both halves are mandatory before 
   (scaling differencing, WYSIWYG conditioning, counterfactual recovery, …).</li>
 </ul>
 <h3 id="fast-npm-test-vs-heavy-npm-run-testheavy-which-is-which">Fast (<code>npm test</code>) vs heavy (<code>npm run test:heavy</code>) — which is which<a class="headerlink" href="#fast-npm-test-vs-heavy-npm-run-testheavy-which-is-which" title="Permanent link">&para;</a></h3>
-<p><code>npm test</code> excludes ten heavy patterns; <code>npm run test:heavy</code> runs <strong>exactly those</strong>,
+<p><code>npm test</code> excludes eleven heavy patterns; <code>npm run test:heavy</code> runs <strong>exactly those</strong>,
 serialised to one fork. The three <strong>deploy-blocking canaries</strong>
 (<code>scenario-scale-convention</code>, <code>gvar-convergence</code>, <code>gvar-coupling-artifact</code>) are all in
 the <strong>fast</strong> suite. The <strong>heavy</strong> suite is the multi-second full-panel solver and the
@@ -1558,12 +1558,17 @@ affine-kernel/coupling perf-parity gates:</p>
 <td><code>gvar-anderson.test.ts</code></td>
 <td>the Anderson-accelerated soft (external-forecast) solve reaches the same fixed point (≈5 min alone)</td>
 </tr>
+<tr>
+<td><code>gvar-network-solve</code></td>
+<td><code>gvar-network-solve.test.ts</code></td>
+<td>the live network solve (2026-11) on the shipped pack: soft kernels = smoother differences, network = Anderson to 1e-10 on a mixed hard+soft scenario, the ρ ≥ 1 guard, soft/hard cache separation, the app route</td>
+</tr>
 </tbody>
 </table>
 <p>The fast/heavy split is keyed on <strong>glob patterns</strong>, not a fixed file list: <code>npm test</code> <code>--exclude</code>s the
-ten patterns above and <code>npm run test:heavy</code> selects <code>gvar-us-endogenous gvar-direct-channel
+eleven patterns above and <code>npm run test:heavy</code> selects <code>gvar-us-endogenous gvar-direct-channel
 gvar-band-solve gvar-closed-form affine-blockernels gvar-kernel-affine gvar-nowcast-completion
-gvar-external-spillover gvar-anderson</code> (<code>app/package.json</code> is authoritative) — so a new
+gvar-external-spillover gvar-anderson gvar-network-solve</code> (<code>app/package.json</code> is authoritative) — so a new
 <code>gvar-closed-form-*</code> file is auto-routed to the heavy half. Everything <strong>else</strong>
 in <code>app/src/__tests__/</code> runs under <code>npm test</code>. <strong>Both halves are part of the gate</strong> — a heavy suite
 that only <code>test:heavy</code> runs still blocks a release if red. (Under heavy machine load some vitest
@@ -1808,7 +1813,8 @@ correct response to a red licence test is to narrow what the interface offers; s
 <a href="../MAINTAINER_OPERATIONS/">MAINTAINER_OPERATIONS.md</a> §H4.</em></p>
 <hr />
 <h2 id="deploy-chain">Deploy chain<a class="headerlink" href="#deploy-chain" title="Permanent link">&para;</a></h2>
-<p>The source repo is <code>matyasfarkas/BVAR-Policy-Calibration-Tool</code> (the <code>origin</code> remote).
+<p>The source is one git repository with two remotes and no <code>origin</code>: <code>bvarscenario</code> (<code>matyasfarkas/BVARScenarioTool</code>)
+and <code>gmapsmodel</code> (<code>gmapsmodel/GMAPS</code>). Both are private.
 There are <strong>two deploy targets, built from the same commit of <code>main</code></strong> — push it to both:</p>
 <table>
 <thead>
@@ -1890,7 +1896,8 @@ https://gmapsmodel.com/data/manifest.json</code> should show the new <code>packI
 <h3 id="the-desktop-installer-tauri">The desktop installer (Tauri)<a class="headerlink" href="#the-desktop-installer-tauri" title="Permanent link">&para;</a></h3>
 <p>Built locally, not in CI: <code>npm run build:tauri</code> (= <code>next build</code> with <code>TAURI_BUILD=1</code> and an empty
 <code>BASE_PATH</code>, then <code>prune-redundant-json.mjs desktop</code>), then <code>npx tauri build</code> (Windows cross-build
-steps in <code>app/src-tauri/README.md</code>). <code>build:tauri</code> has <strong>no</strong> <code>prebuild</code>, so run <code>npm run data:verify</code>
+steps in <code>app/src-tauri/README.md</code>). <code>tauri build</code> runs <code>build:tauri</code> again itself (<code>beforeBuildCommand</code> in
+<code>tauri.conf.json</code>), so the first call is only needed to check the web part on its own. <code>build:tauri</code> has <strong>no</strong> <code>prebuild</code>, so run <code>npm run data:verify</code>
 (<code>verify_cutoffs</code> + <code>pack-verify --full</code>) first. The installer carries the data pack that was in the
 tree as its built-in pack; record it with <code>npm run pack:record-release -- --version &lt;x.y.z&gt;</code> so later
 update packs can be cut against it. Full steps: <code>UPDATE_MANUAL.md</code> §8.</p>

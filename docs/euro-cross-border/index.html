@@ -543,6 +543,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#5-member-pins-reach-the-whole-euro-area-since-29-november-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Member pins reach the whole euro area (since 29 November 2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#using-it-step-by-step" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1162,6 +1173,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#5-member-pins-reach-the-whole-euro-area-since-29-november-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Member pins reach the whole euro area (since 29 November 2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#using-it-step-by-step" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1213,7 +1235,7 @@ full bloc of the coupled <strong>GVAR</strong> (Global VAR) (it trades and co-mo
 <strong>not</strong> in the GVAR coupling — they hang off the EA.</p>
 <p>That design is deliberate (a member's domestic detail — its fiscal block, its house prices, its
 sovereign spread — lives in the member model, while cross-border transmission is carried by the
-aggregate). But it creates three gaps that this feature set closes:</p>
+aggregate). But it creates four gaps that this feature set closes:</p>
 <ol>
 <li>A <strong>US or EA scenario</strong> you build would never reach a member, because the member isn't in the
    coupled solve.</li>
@@ -1221,6 +1243,8 @@ aggregate). But it creates three gaps that this feature set closes:</p>
    model, so it came out different across members.</li>
 <li>There was <strong>no direct handle</strong> on the euro-area risk-free curve or a country's <strong>sovereign spread</strong>
    in the member view.</li>
+<li>A <strong>pin on a member</strong> reached the euro area only crudely: as a fixed area pin of the member's weight times the pin,
+   for GDP, inflation and the spread only (section 5).</li>
 </ol>
 <hr />
 <h2 id="1-cross-border-spillover-a-usea-scenario-reaches-the-members">1. Cross-border spillover: a US/EA scenario reaches the members<a class="headerlink" href="#1-cross-border-spillover-a-usea-scenario-reaches-the-members" title="Permanent link">&para;</a></h2>
@@ -1233,10 +1257,21 @@ model transmits the area-wide shock into its domestic GDP, inflation, and rates.
   scenario not yet computed"</em> — with a <strong>▶ Solve full GVAR</strong> button, until you run the solve. This is
   deliberate: the full coupled solve takes a few seconds, so it runs <strong>only when you ask for it</strong>
   (pressing the button, or <strong>Compute</strong>), never automatically on every click.</li>
-<li>The transmission uses the <strong>deviation</strong> of the EA path from the member's own baseline (not the raw
-  EA level), so it never injects the gap between the EA and the member's baseline — at a zero scenario
-  it is an exact no-op.</li>
+<li>The transmission uses the <strong>deviation</strong> of the EA path from its baseline (not the raw EA level), added
+  to the member's <strong>displayed</strong> baseline — the member's model re-solved on the common ECB rate (section 2).
+  So it never injects the gap between the EA and the member's baseline, and at a zero scenario it is an
+  exact no-op.</li>
 </ul>
+<div class="admonition note">
+<p class="admonition-title">Fixed 6 November 2026: what a member's response is measured against</p>
+<p>Until 6 November 2026 the area deviation was added to the member's <strong>own forecast before the common
+rate</strong> — a path the displayed baseline does not follow (the common rate moves the member's 3-month
+rate, its Bund yield and the rest of its block). The scenario then first undid that move and showed
+it as a "response": a euro-area shock of 0.000001 moved members by up to 11 % of GDP, and euro-area
+GDP −1 % for a year <em>raised</em> Germany's GDP by 0.98 % (it now lowers it by 0.81 %). A response is now
+always the difference between two forecasts that hold the same variables in the same quarters, both
+measured from the baseline on the screen. The displayed member baselines did not change.</p>
+</div>
 <h2 id="2-the-ecb-policy-rate-is-common-across-ea-and-members">2. The ECB policy rate is common across EA and members<a class="headerlink" href="#2-the-ecb-policy-rate-is-common-across-ea-and-members" title="Permanent link">&para;</a></h2>
 <p><strong>The problem.</strong> The euro area has one policy rate, set by the ECB. But because every member was a
 separate BVAR forecasting its <em>own</em> <code>POLRATE</code> column, the common rate came out <strong>different</strong> across
@@ -1281,6 +1316,17 @@ domestic block <strong>in response to the common rate</strong>. So:</p>
 <li><strong>Scenario deviations are unchanged</strong> where you don't touch the rate: because the same common-rate
   pin sits under both the baseline and the scenario, it cancels in <em>(scenario − baseline)</em>. Only the
   <em>level</em> baseline shifts.</li>
+<li><strong>Every pin you set on a member page is measured from this baseline</strong> (since 6 November 2026): a pin
+  is solved exactly where the chart draws it. Before, a pin on a member's ECB rate replaced the common
+  rate in the pinned quarters and was added to the member's own rate forecast, so "+1 pp" was solved
+  0.3 to 2.5 pp above the displayed baseline (France +2.35 pp, Estonia +0.33 pp after a year).</li>
+<li><strong>The uncertainty band (Compute) is centred on the line the page draws</strong> (fixed 6 November 2026). Before, it was
+  shifted by the gap between the member's own forecast and this baseline: on Germany's ECB-rate chart it was off
+  by up to 2.3 pp, and the line fell outside the 68 % band in 12 of 16 quarters.</li>
+<li><strong>The DSGE counterfactual on a member page</strong> (fixed 6 November 2026): a different ECB path reaches the member's
+  3-month rate, Bund and corporate yield through its own model. The policy effect is the same with or without a
+  euro-area scenario. Before, with a euro-area scenario, the counterfactual first undid the area channels, by up to
+  5 pp of consumption growth.</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">One consequence worth knowing</p>
@@ -1297,6 +1343,21 @@ behaviour for a single area-wide policy rate — the ECB does not set a Germany-
 <li>Your pin is mirrored onto the EA aggregate's <code>POLRATE_EA</code>, the coupled system re-solves, and the new
   rate propagates to the <strong>EA aggregate and every other member</strong>.</li>
 <li>It is one shared rate — editing it on DE then FR edits the same underlying ECB path (last edit wins).</li>
+<li><strong>An ECB pin survives opening a member page</strong> (since 6 November 2026). Set the ECB rate on the EA page,
+  open Germany: the pin stays on the EA aggregate. Germany's own ECB chart shows no pin dot of its own;
+  after <strong>▶ Solve full GVAR</strong> its ECB line and its whole block show the area move. Before, merely opening
+  a member page with no ECB pin of its own deleted the area's ECB pin.</li>
+<li><strong>Removing it from a member page</strong> works only on the member page that set it: un-pin the ECB rate there
+  and the area pin is withdrawn. A pin set on the EA page is removed on the EA page. (Last edit wins: if a
+  member page overwrote the area pin and you then un-pin it there, the channel is cleared, not restored to
+  the earlier area value.)</li>
+<li>The same rule holds for the <strong>EA Long Yield (Bund)</strong> and the spread contagion channel below.</li>
+<li><strong>Pins survive going back and forth</strong> (fixed 6 November 2026). Before, going from any GVAR economy (the
+  EA, the US, …) to a member page and back lost the pins set on that economy's page, and going back to a
+  member page lost the GDP and inflation pins set on that member, whether you came back from the euro area or
+  from another member. Measured in the browser on the published version: an EA ECB-rate pin and an EA GDP pin
+  (EA → DE → EA), a US policy-rate pin (US → DE → US), and a German GDP pin (DE → EA → DE and DE → FR → DE).
+  The same code path carries every pin of these pages, so other pins were affected the same way.</li>
 </ul>
 <h2 id="4-the-euro-risk-free-curve-bund-and-the-country-spread">4. The euro risk-free curve (Bund) and the country spread<a class="headerlink" href="#4-the-euro-risk-free-curve-bund-and-the-country-spread" title="Permanent link">&para;</a></h2>
 <p>Members carry their long rate as <strong>Bund + spread</strong>: a common risk-free benchmark (the German 10-year,
@@ -1307,14 +1368,124 @@ draggable charts:</p>
   <strong>one-for-one</strong> onto the area long yield and propagates to every member's risk-free reference.</li>
 <li><strong>Sovereign Spread (vs Bund).</strong> Conditioning a member's spread is a <strong>country-specific stress</strong>, and
   it is <strong>contagious</strong>: it feeds the euro-area long yield in proportion to that country's <strong>share of
-  euro-area GDP</strong>. Formally, <code>Δ YIELD10_EA = w_member · Δ spread_member</code>, which is exactly the
+  euro-area GDP</strong>. Formally, <code>Δ YIELD10_EA = r + Σ_m w_m · Δ spread_m</code>, where <code>r</code> is the area yield's deviation in
+  the same scenario without member pins (a Bund pin, copied one-for-one, is part of it). This follows the
   mechanical identity for a GDP-weighted area yield (<code>YIELD10_EA ≈ Bund + Σᵢ wᵢ · spreadᵢ</code>). So a
   widening <strong>Italian</strong> spread (weight ≈ 14%) transmits far more to the area than an <strong>Estonian</strong> one
-  (≈ 0.3%).</li>
+  (≈ 0.3%). Since 29 November 2026 the spread is a member pin of the euro-area member solve (section 5): the rise is
+  added on the member side, so it is not lost when the member page closes and Italy's own response is not counted
+  twice. Before, the member page copied <code>w_member · spread</code> onto the area as a fixed pin. A session saved before on the
+  member page is converted when that page opens: the old copy is replaced by the new rule (measured in the browser:
+  the result equals a session made under the new rule). A session saved before on the euro-area page holds only the
+  area copy, because the old version did not keep the member's spread pin once you left its page; it opens as it was
+  saved, as a pin on the area 10-year (measured: the same numbers as the live version gave).</li>
 </ul>
 <p>The GDP weights are <strong>real Eurostat data</strong> (current-price GDP, 4-quarter-trailing share of the 20-member euro area (EA20),
 <code>app/public/data/bvar/gvar/ea_gdp_weights.json</code>) — not assumed. If both a Bund pin and a spread pin are
-set, their effects <strong>add</strong> on the area yield.</p>
+set, their effects <strong>add</strong> on the area yield. A member without a weight is left out of the solve and named in a red
+note; it is never given an invented weight.</p>
+<h2 id="5-member-pins-reach-the-whole-euro-area-since-29-november-2026">5. Member pins reach the whole euro area (since 29 November 2026)<a class="headerlink" href="#5-member-pins-reach-the-whole-euro-area-since-29-november-2026" title="Permanent link">&para;</a></h2>
+<p>Every pin set on a member page now enters <strong>one euro-area solve</strong> when you press <strong>▶ Solve full GVAR</strong>. The tool finds
+the area path on which the members and the euro-area bloc agree:</p>
+<ul>
+<li><strong>In the quarters where some member pin is active</strong>, each of the 17 members is conditioned on its own pins, on the
+  area's financial columns (ECB rate, 3-month rate, corporate yield, the Bund) at their solved path, and on a
+  rest-of-area aggregate built from the <em>other</em> members. Area GDP is pinned at
+  <code>g_t + Σ_k w_k · GDP_k,t</code>. The members respond to each other and add up to the area.</li>
+<li><strong>The wedge <code>g_t</code></strong> is what the area does in the same scenario without any member pin, minus the members' weighted
+  response to it. It carries every shock from outside the area (a US pin, oil, an ECB pin) into those quarters, so a
+  member pin adds to them instead of replacing them. A member pin that asks for nothing new changes nothing.</li>
+<li><strong>Inflation</strong> is added up the same way, but only in the quarters where some member pins its inflation. Elsewhere area
+  inflation comes from the euro-area model.</li>
+<li><strong>After the pinned quarters</strong> the euro-area model leads, and each member's rest-of-area columns follow the area path.</li>
+<li><strong>Croatia, Cyprus and Malta</strong> have no member model (about 1% of area GDP together); they move with the area.</li>
+</ul>
+<p>Some pins are treated differently:</p>
+<table>
+<thead>
+<tr>
+<th>Pin on a member page</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GDP, inflation, spending, any domestic column</td>
+<td>A member pin: it counts in the solve.</td>
+</tr>
+<tr>
+<td>ECB rate, Bund</td>
+<td>An area pin: copied one-for-one onto the euro area, never a window of its own. It also holds in that member's model.</td>
+</tr>
+<tr>
+<td>Sovereign spread</td>
+<td>Raises the area 10-year by the member's weight × the spread (section 4). In those quarters the area yield is held there and does not also respond to the other member pins.</td>
+</tr>
+<tr>
+<td>3-month rate, euro corporate yield, rest-of-area GDP or inflation</td>
+<td>Holds in that member's model only; the area series is not pinned. An amber note says so.</td>
+</tr>
+<tr>
+<td>Zero</td>
+<td>Holds the member at its baseline while other shocks move the rest.</td>
+</tr>
+<tr>
+<td>A pin on the euro area's own GDP or HICP</td>
+<td>Wins at its quarters.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What you see.</strong> A grey note above the grid of the euro-area page and of every member page lists the member pins in
+the scenario. A member page shows the solve's result exactly: it conditions on the area paths the solve returned, over
+all 20 quarters, in both views (every page computes the full five years; the 3-year view shows the first three). Pins set on a member page are kept when you switch
+pages; an ECB-rate or Bund pin comes back only while the euro area still carries it.</p>
+<p><strong>Measured</strong> (pack 2026Q2-reest-20261108-consistent, in the browser and in the tests):</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Euro-area GDP after 1 year / 3 years</th>
+<th>Before this change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>German GDP −1 pp for four quarters</td>
+<td>−0.47 % / −0.51 % (France −0.26 % after 1 year)</td>
+<td>−0.28 % / −0.31 %</td>
+</tr>
+<tr>
+<td>US GDP −1 pp, then German GDP −1 pp</td>
+<td>−0.96 % / −1.36 %</td>
+<td>−0.28 % / −0.72 %</td>
+</tr>
+<tr>
+<td>German primary spending +1 pp of GDP</td>
+<td>+0.11 % / +0.12 %</td>
+<td>0 (did not reach the area)</td>
+</tr>
+<tr>
+<td>Italian spread +1 pp</td>
+<td>−0.19 % / −0.63 % (area 10-year +0.14 pp)</td>
+<td>+0.03 % / −0.35 %</td>
+</tr>
+<tr>
+<td>German inflation +1 pp</td>
+<td>area inflation +0.70 pp in the first quarter</td>
+<td></td>
+</tr>
+<tr>
+<td>A US scenario with no member pin</td>
+<td>unchanged (identical to before)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Time.</strong> The first press with a member pin runs one global solve per pinned quarter plus one or two more: about 15 to
+25 seconds in a browser. Pressing again after changing only pin values reuses that work.</p>
+<p><strong>Uncertainty bands.</strong> Compute works with member pins; press <strong>▶ Solve full GVAR</strong> first, so the band is centred on the
+member solve's result. The experimental per-draw band is not used with member pins (its draws would not re-run the member solve); the default band
+is drawn, and on the euro-area page it holds the area paths the member solve imposed.</p>
 <hr />
 <h2 id="using-it-step-by-step">Using it, step by step<a class="headerlink" href="#using-it-step-by-step" title="Permanent link">&para;</a></h2>
 <ol>
@@ -1322,10 +1493,12 @@ set, their effects <strong>add</strong> on the area yield.</p>
 <li>Area-wide monetary or curve shock → condition <strong>ECB Policy Rate</strong> or <strong>EA Long Yield (Bund)</strong> on
     <em>any</em> euro bloc.</li>
 <li>Country-specific sovereign stress → condition <strong>Sovereign Spread (vs Bund)</strong> on that member.</li>
+<li>A shock to one member's economy (its GDP, inflation, spending, …) → condition it on that member's page; it
+    reaches the area and the other members through the member solve (section 5).</li>
 <li>A global/US shock → condition the <strong>US</strong> or <strong>EA aggregate</strong>.</li>
 </ul>
 </li>
-<li><strong>Press ▶ Solve full GVAR</strong> (or <strong>Compute</strong>). The coupled system solves and the shock propagates to
+<li><strong>Press ▶ Solve full GVAR</strong> (or <strong>Compute</strong> with Scenario spillovers on; with member pins, press Solve full GVAR). The coupled system solves and the shock propagates to
    the EA aggregate and every member. On a member, the amber prompt tells you when a solve is pending.</li>
 <li><strong>Switch blocs to read the transmission.</strong> View the EA aggregate and the other members to see the
    propagated paths; the policy-rate chart will read the same everywhere.</li>
@@ -1337,6 +1510,9 @@ set, their effects <strong>add</strong> on the area yield.</p>
   a two-decimal tooltip can very occasionally show e.g. 2.24 vs 2.25.</li>
 <li><strong>Spread contagion is a modelling choice</strong>, not an estimated equation: a country's spread feeds the
   area yield by its GDP weight. It is a transparent, data-grounded pass-through, deliberately simple.</li>
+<li><strong>The member solve identifies nothing new.</strong> It makes the members and the area agree; how a member's shock moves the
+  others comes from the estimated member models and the euro-area bloc. A scenario led by one member is a conditional
+  projection, not a structural experiment.</li>
 <li><strong>Germany is the risk-free anchor</strong>: its <code>YIELD10_DE</code> <em>is</em> the Bund, so DE carries a Bund chart but no
   sovereign-spread chart (its spread is zero by construction).</li>
 <li>Everything here is <strong>forecast conditioning</strong> (the Durbin–Koopman smoother), layered on top of the
@@ -1344,7 +1520,8 @@ set, their effects <strong>add</strong> on the area yield.</p>
 </ul>
 <hr />
 <p><em>Implementation: <code>app/src/components/charts/ChartGrid.tsx</code> (the member→EA pin mirror, the rate-driven
-baseline, the Bund/spread channels), <code>app/src/lib/compute/eaMemberSpillover.ts</code> and
+baseline, the Bund channel, the member-pin store), <code>app/src/lib/compute/eaNestedSolve.ts</code> and
+<code>runEuroNestedSolve.ts</code> (the euro-area member solve, in the worker), <code>app/src/lib/compute/eaMemberSpillover.ts</code> and
 <code>useEaMemberSpillover.ts</code> (the EA→member mapping), <code>app/public/data/bvar/gvar/ea_gdp_weights.json</code> (the
 GDP weights). See also the <a href="../fiscal-block-methodology/">Fiscal Block</a> and
 <a href="../external-block-methodology/">External Block</a> methodology pages.</em></p>
