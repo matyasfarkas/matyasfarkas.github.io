@@ -911,6 +911,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="6. baseline.json / baseline_levels.json — the baseline fan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-how-the-coupled-economies-baselines-are-built-since-420" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 How the coupled economies' baselines are built (since 4.2.0)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1735,6 +1752,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="6. baseline.json / baseline_levels.json — the baseline fan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-how-the-coupled-economies-baselines-are-built-since-420" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 How the coupled economies' baselines are built (since 4.2.0)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2212,7 +2246,7 @@ upgrade; today the format only leaves room for it).</p>
 <tr>
 <td><code>minToolVersion</code></td>
 <td>string</td>
-<td>oldest app version that may read this pack (<code>"4.0.0"</code>); an older app shows a full-screen block</td>
+<td>oldest app version that may read this pack (<code>"4.0.0"</code>; <code>"4.2.0"</code> for a pack with consistent baselines, below); an older app shows a full-screen block</td>
 </tr>
 <tr>
 <td><code>packId</code></td>
@@ -2248,6 +2282,11 @@ upgrade; today the format only leaves room for it).</p>
 <td><code>gvar.coupling</code></td>
 <td><code>{path, sha256, bytes, inputs:{weightsSha256, companionSig}}</code></td>
 <td>the coupling artifact and the weights it was built from (<code>pack-verify</code> requires <code>inputs.weightsSha256</code> = <code>gvar.weights.sha256</code>; the app ignores a mismatched coupling)</td>
+</tr>
+<tr>
+<td><code>gvar.baselineConsistency</code></td>
+<td>object, optional (since 4.2.0)</td>
+<td>how the coupled economies' baselines were built, copied by <code>pack-build</code> from <code>bvar/gvar/baseline_consistency.json</code>: <code>{mode, commonsFixed, core, hOne}</code>. Absent or <code>mode: "deviations"</code>: national baselines (every pack before November 2026). <code>mode: "levels"</code>: one consistent world (§6.1); the app then takes each economy's scenario reference from its shipped baseline and the US reference from its forecast with the stars on the shipped path and the commons free. <code>pack-verify</code> [8] checks the shipped files against the definition; [2d] refuses an update pack that changes it</td>
 </tr>
 <tr>
 <td><code>files.&lt;logical&gt;</code></td>
@@ -2898,6 +2937,22 @@ horizon <code>H</code> (currently 20 quarters). Two files, identical shape, diff
 <p><code>baseline_levels.json</code> has the same keys but in level space — e.g.
 <code>mean[0] = [1010.69, 973.587, 673.278, …]</code> (100·log levels for <code>log</code> vars; values rounded here).</p>
 <hr />
+<h3 id="61-how-the-coupled-economies-baselines-are-built-since-420">6.1 How the coupled economies' baselines are built (since 4.2.0)<a class="headerlink" href="#61-how-the-coupled-economies-baselines-are-built-since-420" title="Permanent link">&para;</a></h3>
+<p>A pack declares it in <code>bvar/gvar/baseline_consistency.json</code> (copied to the manifest's <code>gvar.baselineConsistency</code>):</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">&quot;mode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;levels&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;commonsFixed&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;core&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;US&quot;</span><span class="p">,</span><span class="s2">&quot;EA&quot;</span><span class="p">,</span><span class="s2">&quot;CN&quot;</span><span class="p">,</span><span class="s2">&quot;JP&quot;</span><span class="p">,</span><span class="s2">&quot;UK&quot;</span><span class="p">,</span><span class="s2">&quot;IN&quot;</span><span class="p">,</span><span class="s2">&quot;CA&quot;</span><span class="p">,</span><span class="s2">&quot;KR&quot;</span><span class="p">,</span><span class="s2">&quot;MX&quot;</span><span class="p">,</span><span class="s2">&quot;BR&quot;</span><span class="p">],</span><span class="w"> </span><span class="nt">&quot;hOne&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;nsa-basis-first-quarter&quot;</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><code>mode: "levels"</code>: the <code>mean</code> of each coupled economy's <code>baseline_levels.json</code> is one consistent world: its star
+  columns (<code>block: "row"</code>) equal the trade-weighted aggregate of the partners' baselines; its commons (<code>block: "global"</code>)
+  equal the US national path; the rest of the path is the economy's forecast given those. A receiver in <code>core</code> holds
+  every non-core partner at that partner's national baseline. Built by <code>solveConsistentBaseline</code> (<code>gvarSolve.ts</code>) via
+  <code>src/lib/compute/baselineConstruction.ts</code>, the only constructor the pipeline uses.</li>
+<li>Each coupled economy then also ships <code>baseline_levels_national.json</code> (<code>{construction, mean}</code>, level space, <code>[H][n]</code>):
+  the national baseline the consistent one is built from (the economy's own forecast, stars free, commons on the US
+  path). The band generator, <code>pack-verify</code> and <code>/monitor</code> read it; the app does not.</li>
+<li>The bands (<code>q05…q95</code>) of a consistent pack are the national predictive density translated onto the consistent mean.</li>
+<li><code>mode: "deviations"</code> or no file: national baselines, no national files (<code>pack-verify</code> refuses stale ones).</li>
+</ul>
 <h2 id="7-historicaljson-historical_levelsjson-recent-actuals">7. <code>historical.json</code> / <code>historical_levels.json</code> — recent actuals<a class="headerlink" href="#7-historicaljson-historical_levelsjson-recent-actuals" title="Permanent link">&para;</a></h2>
 <p>The last 40 quarters of data (in pack <code>2026Q2-reest-20261008b</code>: 2016Q3–2026Q2 for
 every economy), used to anchor the charts. Two files,
@@ -2954,7 +3009,14 @@ level path. A cell with no value in the file (unpublished, or a COVID-withheld m
 never 0. The last rows of a
 series that ends early are filled by the coupled nowcast and flagged in
 <code>nowcast_provenance.json</code> / <code>coverage_manifest.json</code> (<code>imputedThrough</code>,
-<code>imputedQuarters</code>), which is what draws them amber in the charts.</p>
+<code>imputedQuarters</code>), which is what draws them amber in the charts. A flag is never
+inherited by accident: at every data shift the cells the previous shift filled are re-opened
+(set <code>null</code>) and filled again — by a realized pin where <code>realized_pins.mjs</code> covers the series
+(HICP, GDP, policy rates, the four globals), by a fresh model estimate otherwise (<code>nowcast_complete.mjs
+--revert-imputed</code>, since 2026-11-01; <code>revertImputed</code> in <code>nowcast_provenance.json</code> records the
+count and the cells kept because real data had been written there). Euro-member cells, which the
+one-row member extension cannot re-estimate, keep their model-implied flag instead
+(<code>memberLabelsCarried</code>).</p>
 <h3 id="71-estimation_maskjson-cells-the-estimator-drew-as-missing-data">7.1 <code>estimation_mask.json</code> — cells the estimator drew as missing data<a class="headerlink" href="#71-estimation_maskjson-cells-the-estimator-drew-as-missing-data" title="Permanent link">&para;</a></h3>
 <p>Written by the estimators under <code>GVAR_NOFILL=1</code> (<code>export_bvar_gvar24_loop.m</code> <code>estmask</code>,
 <code>export_bvar_euro_redesign.m</code>) and shipped for every economy since the Oct 2026
@@ -3105,7 +3167,15 @@ reads from the level path (<code>computeFiscalBlock</code> in <code>fiscalAccoun
 app's own budget identity on the completed history, keeping the published value in
 <code>d0_observed*</code>. Where a flow it uses is model-implied (nowcast), the rolled <code>d0</code> is a
 model estimate. Example (AT): <code>d0_observed = 82.66</code> at 2026-Q1, <code>d0 = 83.18</code> at
-2026-Q2.</p>
+2026-Q2. The quarterly shift (<code>auto_update.mjs --shift</code>, step 5b) runs the same roll
+after the completion steps, and <code>verify_cutoffs.mjs</code> check (7) requires every
+<code>d0_quarter</code> to equal the bloc's last history quarter. For the US, <code>refresh-quarter.mjs</code>
+anchors the seed on the quarter's published debt ratio (FRED <code>GFDEGDQ188S</code>) when it is
+out — stamping all four fields, <code>d0_quarter = d0_observed_quarter</code> — and, when the prior
+quarter's debt has been published since its seed was rolled, re-anchors that quarter:
+its SFA becomes the residual of the identity on the published ratio and <code>d0</code> the
+published value. The identity itself is one function, <code>app/scripts/lib/fiscal-identity.mjs</code>,
+shared by both scripts.</p>
 <blockquote>
 <p>The legacy <code>idx.debtService</code> key was <strong>removed</strong>; <code>idx.sfa</code> (the estimated SFA
 column) replaced it. With <code>idx.sfa</code> set and <code>idx.debtService</code> unset,

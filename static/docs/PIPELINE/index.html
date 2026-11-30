@@ -1820,7 +1820,7 @@ write <code>pipeline/fiscal_raw/</code>.</p>
 <td><code>oecd_fred_probe.json</code></td>
 </tr>
 <tr>
-<td><code>build_gvar_2025q4.py</code></td>
+<td><code>build_gvar_2025q4.py</code> (not in this repository's <code>main</code>; a copy is in commit <code>06e3987f</code>, branch <code>firstdiff-rgdp-price</code>)</td>
 <td><strong>Not used since Oct 2026</strong> (its WEO-Denton fills break the no-fill rule). Extended every bloc's domestic series to a <strong>common 2025Q4</strong> endpoint via IMF WEO annual + proportional-Denton disaggregation (balanced panel)</td>
 <td><code>DataRaw_&lt;CC&gt;.json</code> + IMF WEO (<code>requests</code>)</td>
 <td><code>country_rawdata/DataRaw_&lt;CC&gt;_2025q4.json</code></td>
@@ -1832,7 +1832,7 @@ write <code>pipeline/fiscal_raw/</code>.</p>
 <td><code>country_rawdata/DataRaw_&lt;CC&gt;_glob.json</code></td>
 </tr>
 <tr>
-<td><code>build_gvar_data.py</code></td>
+<td><code>build_gvar_data.py</code> (archived: <code>archive/pipeline/</code>)</td>
 <td>Build the 3 RoW <strong>star</strong> blocks for the legacy 6-bloc GVAR (trade-weighted foreign demand/inflation/rate)</td>
 <td><code>DataRaw_&lt;CC&gt;.json</code> + <code>weights_6bloc.json</code></td>
 <td>edits <code>DataRaw_&lt;CC&gt;.json</code></td>
@@ -1850,13 +1850,13 @@ write <code>pipeline/fiscal_raw/</code>.</p>
 <td>edits <code>DataRaw_&lt;CC&gt;_glob.json</code></td>
 </tr>
 <tr>
-<td><code>build_polrate_hp_group.py</code></td>
+<td><code>build_polrate_hp_group.py</code> (not in this repository's <code>main</code>; a copy is in commit <code>06e3987f</code>, branch <code>firstdiff-rgdp-price</code>)</td>
 <td>Add <code>POLRATE_&lt;CC&gt;</code> (BIS CBPOL) + <code>HP_&lt;CC&gt;</code> to the SE/PL/DK/CZ/HU/NO/IS/CH/IL/TR blocs</td>
 <td>BIS CBPOL</td>
 <td>edits <code>DataRaw_&lt;CC&gt;_glob.json</code></td>
 </tr>
 <tr>
-<td><code>build_polrate_hp_emg.py</code></td>
+<td><code>build_polrate_hp_emg.py</code> (not in this repository's <code>main</code>; a copy is in commit <code>06e3987f</code>, branch <code>firstdiff-rgdp-price</code>)</td>
 <td>Same, for the emerging-market BVARs</td>
 <td>BIS CBPOL</td>
 <td>edits <code>DataRaw_&lt;CC&gt;_glob.json</code></td>
@@ -1880,7 +1880,7 @@ write <code>pipeline/fiscal_raw/</code>.</p>
 <td>edits <code>weights_full.json</code> (mirrors <code>weights_24bloc.json</code>)</td>
 </tr>
 <tr>
-<td><code>validate_and_promote_weights.py</code></td>
+<td><code>validate_and_promote_weights.py</code> (not in this repository's <code>main</code>; a copy is in commit <code>06e3987f</code>, branch <code>firstdiff-rgdp-price</code>)</td>
 <td>Sanity-check the full weights (rows sum to 1, no NaN/negatives, US has no row) and <strong>promote</strong> <code>weights_full.json</code> → <code>weights_24bloc.json</code></td>
 <td><code>weights_full.json</code></td>
 <td><code>weights_24bloc.json</code> (<code>--check-only</code> to validate only)</td>
@@ -2608,15 +2608,14 @@ and <code>data/meta-column-indices.test.ts</code> catch stale indices — run th
 </blockquote>
 <p><strong>After the port</strong> the deployed chain continues in <code>app/</code> (all scripts in <code>app/scripts/</code>, see
 <code>docs/reest-2026/runs/stageA.sh</code>, <code>stageB.sh</code>): <code>stamp_calendar.mjs</code> (writes each history's
-<code>firstQuarter</code>) → <code>build_coverage_manifest.mjs --panel-quarter &lt;Q&gt;</code> → the coupling (§7) →
+<code>firstQuarter</code>) → <code>build_coverage_manifest.mjs --panel-quarter &lt;Q&gt;</code> → <code>pack-build.mjs --pack-id &lt;id&gt;-interim</code> (the
+next steps read the dating from <code>manifest.json</code>) → the coupling (§7) →
 <code>nowcast_complete.mjs --write --baselines</code> (the coupled nowcast of the ragged edge; check it converged)
 → <code>apply_member_completion.mjs</code> → <code>roll_d0_forward.mjs</code> → <code>regen_gr_baselines_via_loader.mjs</code> →
 <code>regen_gvar_bands.mjs</code> → <code>gzip_companion_draws.mjs</code> → <code>build_coverage_manifest.mjs</code> →
 <code>vintages_publish.mjs</code> → <code>pack-build.mjs --pack-id &lt;new id&gt;</code> → <code>verify_cutoffs.mjs --allow-ragged
---dating-only</code> → <code>pack-verify.mjs --full</code>. <code>npm run data:model-update -- --then-shift</code>
-(<code>UPDATE_MANUAL.md</code> §7) wraps the dating, re-stamping and verification and then shifts the panel to
-the latest published quarter; the Oct 2026 run called the steps one by one instead (its panels already
-ended at the latest quarter, with a ragged edge to nowcast).</p>
+--dating-only</code> → <code>pack-verify.mjs --full</code>. These steps, in this order, are <code>app/scripts/model_update_chain.sh</code> (<code>UPDATE_MANUAL.md</code> §7.3). <code>npm run
+data:model-update</code> only re-dates, re-stamps and verifies; it does not port, nowcast or regenerate bands.</p>
 <hr />
 <h2 id="7-coupling-precompute_gvar_couplingmjs-the-pre-shipped-inverse">7. Coupling (<code>precompute_gvar_coupling.mjs</code>) — the pre-shipped inverse<a class="headerlink" href="#7-coupling-precompute_gvar_couplingmjs-the-pre-shipped-inverse" title="Permanent link">&para;</a></h2>
 <p>The browser solves the cross-country fixed point <code>x = (I−M)⁻¹ d</code> from a <strong>pre-shipped</strong> coupling
@@ -2702,10 +2701,10 @@ npm<span class="w"> </span>run<span class="w"> </span>test:heavy<span class="w">
 <span class="nv">BASE_PATH</span><span class="o">=</span>/bvar-scenario<span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>build<span class="w"> </span><span class="c1"># static export (next build, output:&#39;export&#39;)</span>
 </code></pre></div>
 <p>Tests live in <code>app/src/__tests__/</code> (<code>compute/</code>, <code>data/</code>, …). The suite is <strong>split</strong>: <code>npm test</code> is
-<code>vitest run</code> minus ten heavy <code>--exclude</code> globs (<code>gvar-us-endogenous</code>, <code>gvar-direct-channel</code>,
+<code>vitest run</code> minus eleven heavy <code>--exclude</code> globs (<code>gvar-us-endogenous</code>, <code>gvar-direct-channel</code>,
 <code>gvar-band-solve</code>, <code>gvar-band-solve-levelunits</code>, <code>gvar-nowcast-completion</code>, <code>gvar-closed-form-*</code>,
 <code>affine-blockernels-parity</code>, <code>gvar-kernel-affine-independence</code>, <code>gvar-external-spillover</code>,
-<code>gvar-anderson</code>); <code>npm run test:heavy</code> runs exactly those, serialised to one fork; <code>npm run test:all</code>
+<code>gvar-anderson</code>, <code>gvar-network-solve</code>); <code>npm run test:heavy</code> runs exactly those, serialised to one fork; <code>npm run test:all</code>
 sweeps everything (see <a href="../BUILD_AND_CI/">BUILD_AND_CI.md</a>). <strong>The deploy workflows do not run tests</strong> —
 running them is the maintainer's gate. <strong>Key canaries (all in the fast suite):</strong></p>
 <ul>
@@ -2770,21 +2769,11 @@ python3<span class="w"> </span>-B<span class="w"> </span>pipeline/sources/build_
 <span class="w">  </span>matlab<span class="w"> </span>-batch<span class="w"> </span><span class="s2">&quot;run(&#39;pipeline/export_bvar_euro_redesign.m&#39;)&quot;</span>
 <span class="k">done</span>
 
-<span class="c1"># 4. port (§6): GVAR raw copy + members via the porter + meta indices by id</span>
-<span class="c1">#    (docs/reest-2026/runs/port_to_app.sh does exactly this)</span>
-node<span class="w"> </span>pipeline/fix_fiscal_meta_indices.mjs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>node<span class="w"> </span>pipeline/fix_external_meta_indices.mjs
-
-<span class="c1"># 5. calendar, coupling, nowcast of the ragged edge, completion, baselines, bands, pack (§6 &quot;After the port&quot;)</span>
+<span class="c1"># 4–5. port, date, interim pack, coupling (check: rho &lt; 1), coupled nowcast (check: converged), member</span>
+<span class="c1">#    completion, debt start, baselines, bands, gzip, coverage, vintages, pack under a NEW id, cut-off check,</span>
+<span class="c1">#    pack-verify --full — one script, the October 2026 chain (runs/port_to_app.sh, stageA.sh, stageB.sh) in order</span>
+app/scripts/model_update_chain.sh<span class="w"> </span><span class="nv">$RUN</span>/gvar35<span class="w"> </span><span class="nv">$RUN</span>/members<span class="w"> </span>&lt;Q&gt;-reest-&lt;yyyymmdd&gt;<span class="w"> </span>&lt;log<span class="w"> </span>dir<span class="w"> </span>outside<span class="w"> </span>the<span class="w"> </span>repo&gt;
 <span class="nb">cd</span><span class="w"> </span>app
-node<span class="w"> </span>scripts/stamp_calendar.mjs
-npx<span class="w"> </span>vite-node<span class="w"> </span>scripts/build_coverage_manifest.mjs<span class="w"> </span>--panel-quarter<span class="w"> </span>&lt;Q&gt;
-npx<span class="w"> </span>vite-node<span class="w"> </span>scripts/precompute_gvar_coupling.mjs<span class="w">                </span><span class="c1"># check: rho &lt; 1</span>
-npx<span class="w"> </span>vite-node<span class="w"> </span>scripts/nowcast_complete.mjs<span class="w"> </span>--write<span class="w"> </span>--baselines<span class="w"> </span>--out<span class="w"> </span><span class="nv">$RUN</span>/nowcast_stage<span class="w">   </span><span class="c1"># check: converged</span>
-<span class="c1">#    … publish the staged blocs, then apply_member_completion, roll_d0_forward, regen_gr_baselines_via_loader,</span>
-<span class="c1">#    regen_gvar_bands, gzip_companion_draws, build_coverage_manifest, vintages_publish (runs/stageB.sh)</span>
-node<span class="w"> </span>scripts/pack-build.mjs<span class="w"> </span>--pack-id<span class="w"> </span>&lt;Q&gt;-reest-&lt;yyyymmdd&gt;<span class="w">       </span><span class="c1"># a NEW id — packs are immutable</span>
-node<span class="w"> </span>scripts/verify_cutoffs.mjs<span class="w"> </span>--allow-ragged<span class="w"> </span>--dating-only
-npx<span class="w"> </span>vite-node<span class="w"> </span>scripts/pack-verify.mjs<span class="w"> </span>--full
 
 <span class="c1"># 6. green gate (BOTH halves) + the real build</span>
 npx<span class="w"> </span>tsc<span class="w"> </span>--noEmit<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>test:heavy<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">BASE_PATH</span><span class="o">=</span>/bvar-scenario<span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>build

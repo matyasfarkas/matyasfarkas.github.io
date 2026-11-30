@@ -1736,13 +1736,10 @@ SHA-256 and size and dates every economy. The tool reads every data file through
 data is compiled in except the list of economies the UI knows. A new pack (a quarterly data shift or a
 re-estimated model) therefore needs no new app version: the web build serves whatever pack it was
 built with, and the desktop app reads an update pack dropped into its data folder. See §2a. The live
-pack is <code>2026Q2-reest-20261016b</code> = the Oct 2026 genuine-data re-estimation <code>2026Q2-reest-20261008b</code> (data to
-2026Q2) with <code>world_gdp_weights.json</code> rebuilt over the 35 coupled blocs (<code>pipeline/build_world_gdp_weights.py</code>,
-pack 20261011), the nine <code>dsge/opp/</code> optimal-move tables and 20 replaced DSGE response files (15 Oct, pack
-20261015b), one more replaced response file from the sweep of the other 141 models and <code>inflation_targets.json</code>,
-the official inflation target per bloc = the default π* of the optimal move (17 Oct; <code>DATA_SCHEMA.md</code> §16–17).
-The intermediate ids 20261015 and 20261016 were never published. Both sites serve it since 17 Oct 2026
-(gmapsmodel.com, built by Netlify, had skipped the pushes of 11 and 15 Oct and followed later on 17 Oct;
+pack is <code>2026Q2-reest-20261108-consistent</code> (app 4.2.0, both sites since 8 Nov 2026): the Oct 2026 genuine-data
+re-estimation <code>2026Q2-reest-20261008b</code> (data to 2026Q2) with the later corrections listed in <code>CHANGELOG.md</code> (world GDP
+weights over the 35 coupled blocs, the <code>dsge/opp/</code> optimal-move tables, 21 replaced DSGE response files,
+<code>inflation_targets.json</code>, bands around their own line, and the consistent baseline of 4.2.0;
 deploy notes further down).</p>
 <p>The economic content is a <strong>three-layer methodology</strong>:</p>
 <ol>
@@ -2265,12 +2262,16 @@ is <strong>AUGMENTED</strong> (<code>buildLinearSystemEndo</code>):</p>
    the stars of the receivers that have <code>j</code> as a partner (weight <code>w_rj</code>; US excluded — it has no global pins).</p>
 <p><code>d</code> then carries <strong>only</strong> the exogenous own-pin contributions (each bloc's own scenario pins moving its
 linked series at zero partner/global delta) plus the US's own-pin global delta; the US-as-partner term is
-in <code>M</code> (1), the US-global term in <code>M</code> (2)+(3). <code>solveGVARClosedFormEndo</code> solves <code>x = (I−M)⁻¹d</code> — using
-the hydrated artifact inverse when present, otherwise an <strong>inverse-free Neumann</strong> fixed-point
-<code>x ← d + Mx</code> (the in-JS <code>O(dim³)</code> inverse at <code>dim≈2060</code> was ~46 min — the deployed <code>dim</code> is 2180 — and is
-NEVER built live; the Neumann path converges because ρ(M) &lt; 1, in a few hundred cheap matvecs at the
-earlier ρ≈0.92 and more at the deployed ρ≈0.97) — then reconstructs each bloc's full level with
-one final <code>conditionalForecast</code>.</p>
+in <code>M</code> (1), the US-global term in <code>M</code> (2)+(3). <code>solveGVARClosedForm</code> routes: when the hydrated artifact
+inverse fits the pin structure (nothing pinned, hard), <code>solveGVARClosedFormEndo</code> solves <code>x = (I−M)⁻¹d</code> by one
+matvec and reconstructs each bloc's full level with one final <code>conditionalForecast</code> (unchanged). Every other
+structure — hard or SOFT pins — goes to the <strong>network solve</strong> <code>solveGVARNetworkEndo</code> (since 2026-11): restarted
+GMRES on <code>(I−M)x = d</code> (Krylov 100, tol 1e-12; ~85 matvecs at the deployed ρ≈0.97 where the inverse-free Neumann
+<code>x ← d + Mx</code> it replaced needed ~600), then every bloc rebuilt from its kernels, <code>path = Sc + ΣK·x (+ drift)</code> —
+the smoother's affine identity — with no smoother pass. The in-JS <code>O(dim³)</code> inverse (dim 2180) is NEVER built
+live. Soft own pins (external forecasts, trust &lt; 1) thread <code>condVar</code> into <code>affineBlocKernels</code> (kalman.ts) and the
+own-pin <code>conditionalForecast</code>; soft kernels and the soft <code>M</code> are cached under the variance values (<code>condVarSig</code>).
+Evidence: <code>docs/network-solve/</code>.</p>
 <p><strong>Affine-kernel perf (<code>blocKernels</code> + <code>affineBlocKernels</code>).</strong> A bloc's response kernels — <code>K[v][tp]</code>
 (star-pin IRFs) and <code>Kg[p][tp]</code> (global-pin IRFs) — depend ONLY on that bloc's params + its OWN pin
 STRUCTURE (which cells are pinned), <strong>not</strong> on partner data, the global topology, or pin VALUES. So:
@@ -2282,7 +2283,14 @@ STRUCTURE (which cells are pinned), <strong>not</strong> on partner data, the gl
   dominant flow (the user pins ONLY the US) all 34 other blocs keep an empty own-pin structure ⇒ their
   kernels are reused ⇒ only the US re-probes. <code>prewarmGVARKernels</code>/<code>prewarmGVARKernelsChunk</code> warm the
   empty-structure kernels off the critical path (in the worker right after load); <code>prewarmGVARKernels</code>
-  also caches the empty-structure assembled <code>M</code> so the first US-pin solve reuses it.</p>
+  also caches the empty-structure assembled <code>M</code> so the first US-pin solve reuses it.
+- Network solve (2026-11): a SOFT bloc's key also carries its variance values (<code>~condVarSig</code>; soft entries capped
+  at 48, oldest evicted), and the soft coupling key <code>##soft:…</code>. For a bloc with NO own pin the entry also stores
+  the probe mean <code>Sc</code> (the reconstruction base) with its source (<code>scSrc</code>: params and history objects + the
+  baseline values at the star/global columns). <code>Sc</code>, unlike <code>K</code>, depends on values, and the cache is keyed by the
+  coefficient-only <code>modelSig</code>, so a hit from another model set with the same coefficients (national vs consistent
+  baselines in one process) recomputes <code>Sc</code> with one smoother pass — caught by <code>consistent-baseline.test.ts</code> (4)
+  and <code>gvar-network-solve.test.ts</code> (6).</p>
 <p><strong>Two-tier UX (<code>solveGVARDirect</code> + the "Solve full GVAR" button).</strong> The full fixed point pays smoother
 reconstructions and an <code>(I−M)</code> solve. To stay reactive on a drag, <code>solveGVARDirect</code> returns a
 <strong>first-order preview</strong>: <code>x_direct = d</code> (the US scenario's one-hop spillover, no RoW↔RoW or RoW→US
@@ -2440,7 +2448,7 @@ canary asserts every deployed bloc's derived debt path stays bounded, and
   <code>idx.debtService</code>, which the current deployment does not. With <code>idx.debtService</code> unset,
   <code>computeFiscalBlock</code> uses the effective-rate interest form and the structural SFA passed in by the caller.
 - There is a checkable Excel walkthrough <code>docs/fiscal_accounting_walkthrough_US_UK.xlsx</code> (and the
-  user's source <code>docs/Fiscal_Accounting_US_UK_NSA.xlsx</code>).</p>
+  user's source <code>docs/Temp/Fiscal_Accounting_US_UK_NSA(1).xlsx</code>).</p>
 </blockquote>
 <p>See <a href="../fiscal-block-methodology/"><code>fiscal-block-methodology.md</code></a> for the full derivation.</p>
 <hr />
@@ -2882,7 +2890,7 @@ five. Every other bloc runs at three, where no menu configuration licenses a cla
   (<code>--poolOptions.forks.maxForks=1</code>): <code>gvar-us-endogenous</code>, <code>gvar-direct-channel</code>,
   <code>gvar-band-solve</code> (incl. <code>-levelunits</code>), <code>gvar-closed-form-*</code>, <code>affine-blockernels-parity</code>,
   <code>gvar-kernel-affine-independence</code>, <code>gvar-nowcast-completion</code>, <code>gvar-external-spillover</code>,
-  <code>gvar-anderson</code> — the multi-second endogenous solves (dim 2180 in the deployed pack) + the
+  <code>gvar-anderson</code>, <code>gvar-network-solve</code> — the multi-second endogenous solves (dim 2180 in the deployed pack) + the
   affine-kernel parity gates. (<code>app/package.json</code> <code>test</code> / <code>test:heavy</code> are authoritative.)</li>
 <li><code>npm run test:all</code> (= <code>npx vitest run</code>) sweeps everything in one pass (slower).</li>
 </ul>
@@ -2956,8 +2964,8 @@ not match its manifest (or whose dating or weights↔coupling link is wrong) fai
   (e.g. <code>curl https://gmapsmodel.com/data/manifest.json</code> shows the new <code>packId</code>).
 This workflow has <strong>no Hugo step</strong>; any Hugo pin (<strong>0.122.0</strong> — Hugo 0.123+
 removed <code>getCSV</code> and broke the wowchemy theme, so do <strong>not</strong> bump it) lives in the
-<code>starter-hugo-academic</code> repo, not here. The <code>origin</code> remote
-(<code>matyasfarkas/BVAR-Policy-Calibration-Tool</code>) is the source repo, not the deploy target.</p>
+<code>starter-hugo-academic</code> repo, not here. There is no <code>origin</code> remote: the two remotes <code>bvarscenario</code> and
+<code>gmapsmodel</code> are both deploy targets (one per site).</p>
 <p>Commit only deploy-relevant files; leave <code>pipeline/</code> scratch (diagnostics, staging, raw CSVs)
 untracked. Never commit <code>app/.env.local</code> / <code>FRED_API_KEY</code>.</p>
 <h3 id="12a-re-estimation-coupling-artifact-runbook-the-data-refresh-path">12a. Re-estimation + coupling-artifact runbook (the data refresh path)<a class="headerlink" href="#12a-re-estimation-coupling-artifact-runbook-the-data-refresh-path" title="Permanent link">&para;</a></h3>
@@ -3091,10 +3099,11 @@ carries the file:line detail; the short forms:</p>
    former entropic tilt did not filter non-finite moments: an unstable draw's non-finite long-run
    moment NaN-poisoned the softmax weights and silently emptied the anchor band. The <code>driftSetter.ts</code>
    display translation does no per-draw reweighting and is not subject to this failure mode.</li>
-<li><strong>Only a console-level <code>ρ(M) &lt; 1</code> divergence guard on the live closed-form solve.</strong> When the endogenous
-   Neumann iteration does not converge, <code>solveGVARClosedFormEndo</code> computes ρ(M) and <code>runGvarSolve</code> treats
-   ρ ≥ 1 (or a non-finite residual) as DIVERGED: it logs a console warning and does not cache the result
-   (<code>gvarSolve.ts</code> ~1801–1808, <code>runGvarSolve.ts</code> ~269). There is still <strong>no on-screen warning</strong>, so a refit
+<li><strong>Only a console-level <code>ρ(M) &lt; 1</code> divergence guard on the live closed-form solve.</strong> The network solve
+   estimates ρ(M) by 60 Arnoldi steps once per pin structure (cached on the coupling; GMRES itself solves any
+   invertible <code>I−M</code>, so ρ must be checked explicitly) and reports <code>converged=false</code> when ρ ≥ 1; <code>runGvarSolve</code>
+   treats ρ ≥ 1 (or a non-finite residual) as DIVERGED: it logs a console warning and does not cache the result
+   (<code>solveGVARNetworkEndo</code>, <code>runGvarSolve.ts</code>). There is still <strong>no on-screen warning</strong>, so a refit
    with ρ(M) ≥ 1 would show a wrong path to the user. ρ is shipped in the artifact (0.971875 in the deployed
    pack) and must be checked when the coupling is rebuilt (§12a step 4).</li>
 <li><strong>Conditional band uses the FILTERED, not DK-smoothed, covariance.</strong> <code>conditionalForecast</code> returns the

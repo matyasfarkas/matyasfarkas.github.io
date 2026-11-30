@@ -1216,7 +1216,7 @@ procedure — including the model-update step that re-applies the shift after a 
 <p>Status: <strong>the quarterly-shift procedure is ESTABLISHED and has shipped to production.</strong> The 2026 Q1 rebase
 went live on <code>bvarscenario/main</code> (US observed + cross-bloc nowcast for the rest, per-cell provenance,
 <code>/monitor</code> release-impact page). This file is the canonical operator runbook for moving the display origin
-forward one quarter. It complements the design in <code>docs/data-refresh-2026q1-feasibility.md</code> (read that first
+forward one quarter. It complements the design in <code>archive/docs/data-refresh-2026q1-feasibility.md</code> (read that first
 for the <em>why</em>); this file is the <em>how to run it</em> and the <em>what to check before merge</em>.</p>
 <blockquote>
 <p><strong>Branch note (historical — <code>effi-even-seasonal-dummies</code>, the seasonal-v2 testing ground):</strong> when this
@@ -1290,7 +1290,7 @@ and since 4.0 there is no date override of any kind — every history carries it
 <hr />
 <h2 id="1-the-shift-chain-copy-paste">1. The shift chain (copy-paste)<a class="headerlink" href="#1-the-shift-chain-copy-paste" title="Permanent link">&para;</a></h2>
 <p>The whole shift is orchestrated by <code>auto_update.mjs --shift</code>. From <code>app/</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># 0) what&#39;s due? (probes the release calendar; exits 10 = data shift due, 11 = annual re-estimation due)</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># 0) what&#39;s due? (probes the release calendar; exits 10 = data shift due, 11 = annual re-estimation due, 12 = a sentinel is stale / overdue (still at the panel &gt; 5 months after that quarter ended) / unreachable, cannot tell)</span>
 npm<span class="w"> </span>run<span class="w"> </span>data:check
 
 <span class="c1"># 1) DRY-RUN the whole shift (refresh gates run, NOTHING is written) — e.g. to 2026Q3</span>
@@ -1304,18 +1304,36 @@ as <code>npx vite-node scripts/auto_update.mjs --check|--shift --asof 2026Q1 [--
 <p><code>--shift --commit</code> runs, in order (each step is a script you can also run by hand — §2):</p>
 <ol>
 <li><strong>archive</strong> the current shipped vintage → <code>pipeline/vintages/&lt;lastQuarter&gt;_shipped/</code> (idempotent);</li>
-<li><strong>pre-release counterfactual</strong> — <code>nowcast_complete.mjs --to 2026Q1 --write --baselines</code> on the <em>old</em>
-   data → <code>pipeline/vintages/pre_2026Q1_counterfactual/</code> (the baseline <code>/monitor</code> diffs against);</li>
-<li><strong>refresh-quarter.mjs</strong> for each WIRED bloc (<code>WIRED = ['US']</code>, <code>--accept-revisions</code>) — genuine observed
-   2026 Q1 rows. A gate failure leaves the bloc untouched (its new quarter is nowcast cross-block instead);</li>
+<li><strong>pre-release counterfactual</strong> — <code>nowcast_complete.mjs --to 2026Q1 --revert-imputed --shipped-ref &lt;archive&gt; --write --baselines</code>
+   on the <em>old</em> data → <code>pipeline/vintages/pre_2026Q1_counterfactual/</code> (the baseline <code>/monitor</code> diffs against;
+   it re-opens last shift's model-filled cells exactly as step 5 does, so pre/post differ by the new data only);</li>
+<li><strong>refresh-quarter.mjs</strong> for each WIRED bloc (<code>WIRED = ['US']</code>, <code>--accept-revisions --partial</code>) — genuine observed
+   rows, PER CELL since 2026-10-30: published cells observed, late cells (US compensation, Case-Shiller, Z.1
+   debt, federal receipts/debt — 2 to 10 weeks behind GDP) written null and imputed + flagged in step 5; the debt
+   seed is anchored on published debt when it is out, else rolled in step 7b. A gate failure leaves the bloc
+   untouched (its new quarter is nowcast cross-block instead);</li>
 <li><strong>realized_pins.mjs</strong> — harvest any published cells for the window as level pins (realized trumps
    imputation);</li>
-<li><strong>nowcast_complete.mjs <code>--to 2026Q1 [--realized …] --write --baselines</code></strong> — one coupled solve completes
-   every ragged cell → staged in <code>pipeline/nowcast_staging/</code>;</li>
+<li><strong>nowcast_complete.mjs <code>--to 2026Q1 --revert-imputed --shipped-ref &lt;archive&gt; [--realized …] --write --baselines</code></strong> —
+   first RE-OPENS (nulls) every cell the shipped <code>nowcast_provenance.json</code> marks model-implied, in every bloc,
+   unless its value changed since shipping (the US refresh's realized replacements are kept — the step-1
+   archive is the reference); then one coupled solve completes every ragged cell → staged in
+   <code>pipeline/nowcast_staging/</code>. Since 2026-11-01: before, the completion rebuilt its mask from the numbers, so
+   last shift's nowcasts (finite numbers) were relabelled observed and conditioned the solve as data. Known
+   property: the GVAR stars are model-implied in every completed row, so re-opening them holds the floor at the
+   first row the previous completion filled — the window grows by one quarter per within-year shift (8 rows in
+   the Oct-2026 panel, then 9, 10, …) until the yearly re-estimation; the solve is longer and every model-filled
+   value is re-estimated, and moves, at each shift;</li>
 <li><strong>publish</strong> — copy staging → <code>app/public/data/bvar/</code> + <code>nowcast_provenance.json</code> (a deliberate second
    step; the engine never writes <code>public/data</code> directly);</li>
-<li><strong>member_extend.mjs <code>--asof 2026Q1</code></strong> — the 17 euro members follow the shift (one EA-channel-pinned row
-   each);</li>
+<li><strong>member_extend.mjs <code>--asof 2026Q1 --shipped-ref &lt;archive&gt;</code></strong> — the 17 euro members follow the shift (one
+   EA-channel-pinned row each). A member cell last shift left model-implied and still holding its shipped value
+   KEEPS that label (the one-row extension cannot re-estimate single cells of an earlier, partly observed row —
+   the values are not redone, only the label is honest; the shipped masks come from the step-1 archive because
+   step 6 replaced the live provenance with the staging copy, which carries no member masks);
+7b. <strong>roll_d0_forward.mjs</strong> — every fiscal bloc's debt seed (<code>fiscal_meta.d0</code>) rolled to the new panel end with the
+   budget identity on the completed history (<code>d0_observed</code> keeps the published value). Added 2026-10-30; before,
+   it ran only in the re-estimation runbook, so a within-year shift left every non-US seed one quarter behind;</li>
 <li><strong>regen_gvar_bands.mjs</strong> — re-simulate predictive bands for all GVAR blocs from the new origin;</li>
 <li><strong>build_coverage_manifest.mjs</strong> — rebuild <code>public/data/coverage_manifest.json</code> (drives the amber
    model-implied overlay);</li>
@@ -1415,13 +1433,13 @@ file serves 200 with the expected content.</p>
 </tr>
 <tr>
 <td>5</td>
-<td>new quarter not fully published yet for this bloc</td>
-<td>wait for the data; do not partial-write</td>
+<td>new quarter not fully published for this bloc and <code>--partial</code> not given (or nothing published at all)</td>
+<td>wait for the data, or pass <code>--partial</code> (the shift chain does): published cells are appended, late ones written null for the completion step</td>
 </tr>
 <tr>
 <td>6</td>
-<td>fiscal: debt/GDP series missing at as-of</td>
-<td>fix the fiscal source id</td>
+<td>fiscal: debt/GDP series missing at as-of without <code>--partial</code>; or the debt seed (<code>fiscal_meta.d0_quarter</code>) does not sit one quarter before as-of</td>
+<td>fix the fiscal source id; roll the seed (<code>roll_d0_forward.mjs</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -1440,9 +1458,19 @@ diffs it against the shipped panel. How a diff is treated depends on <code>--acc
   a plausible vintage revision — remains fatal (exit 1, writes nothing). The gross ceiling is
   dimension-aware: log columns use an absolute ceiling in 100·log space = <code>--gross-tol</code> (default 20 ≈ 22%
   q/q); volatile global price series (<code>GLB_OIL</code> / <code>GLB_USEQ</code> / <code>GSNE</code>) get a wider <code>VOLATILE_GROSS = 50</code>
-  (≈ 65% q/q); lin ratios/rates (fiscal shares, policy &amp; market rates) use a RELATIVE ceiling of 50% of the
-  column's own level (floored). So on the normal orchestrated path a column does NOT have to match the
-  shipped value — only stay within the gross ceiling.</li>
+  (≈ 65% q/q); lin ratios/rates (fiscal shares) use a RELATIVE ceiling of 50% of the column's own level
+  (floored). <strong>Never-revised series</strong> (<code>stableGross</code> in the registry, since 1 November 2026: the policy rate,
+  the 2y/5y/10y Treasury and Aaa/Baa yields, the VIX, the BIS effective exchange rate <code>FXTWM</code>) get a TIGHT
+  ceiling instead — <code>STABLE_GROSS_LIN = 0.1</code> in the column's own units, <code>STABLE_GROSS_LOG = 1</code> log-point —
+  because their publisher never revises them: anything beyond storage rounding means the live source is no
+  longer the one the panel was built from. (That is exactly what happened on 30 October 2026: <code>FXTWM</code> was
+  still re-derived from the Fed dollar index while the panel used the BIS index; the 9.1 log-point gap passed
+  the default ceiling as a "revision".) A stable-ceiling breach is fatal in both modes and is a
+  configuration error: fix <code>SOURCES</code> against <code>pipeline/sources/registry/US.json</code>, never widen the ceiling.
+  The ceilings and the per-column verdict are pure functions in <code>app/scripts/lib/refresh-row.mjs</code>
+  (<code>grossCeiling</code>, <code>columnVerdict</code>), unit-tested in <code>src/__tests__/data/refresh-row.test.ts</code>. So on the
+  normal orchestrated path a column does NOT have to match the shipped value — only stay within its gross
+  ceiling.</li>
 </ul>
 <hr />
 <h2 id="2-running-the-chain-by-hand-step-by-step">2. Running the chain by hand (step by step)<a class="headerlink" href="#2-running-the-chain-by-hand-step-by-step" title="Permanent link">&para;</a></h2>
@@ -1459,14 +1487,15 @@ re-run after a fix). All from <code>app/</code>:</p>
 
 <span class="c1"># 5. cross-block nowcast completion → STAGES to pipeline/nowcast_staging (report-only first, no --write,</span>
 <span class="c1">#    to eyeball the per-bloc imputed-cell counts, then re-run with --write)</span>
-npx<span class="w"> </span>vite-node<span class="w"> </span>scripts/nowcast_complete.mjs<span class="w"> </span>--to<span class="w"> </span>2026Q1<span class="w"> </span>--realized<span class="w"> </span>../pipeline/realized_pins_2026Q1.json<span class="w"> </span>--write<span class="w"> </span>--baselines
+<span class="c1">#    --revert-imputed re-opens last shift&#39;s model-filled cells; --shipped-ref = the step-1 archive (keeps realized data written since)</span>
+npx<span class="w"> </span>vite-node<span class="w"> </span>scripts/nowcast_complete.mjs<span class="w"> </span>--to<span class="w"> </span>2026Q1<span class="w"> </span>--revert-imputed<span class="w"> </span>--shipped-ref<span class="w"> </span>../pipeline/vintages/2025Q4_shipped<span class="w"> </span>--realized<span class="w"> </span>../pipeline/realized_pins_2026Q1.json<span class="w"> </span>--write<span class="w"> </span>--baselines
 
 <span class="c1"># 6. publish the staged panel into public/data (review the diff first)</span>
 cp<span class="w"> </span>-r<span class="w"> </span>../pipeline/nowcast_staging/*/<span class="w"> </span>public/data/bvar/<span class="w">                       </span><span class="c1"># per-bloc historical*/baseline*</span>
 cp<span class="w"> </span>../pipeline/nowcast_staging/nowcast_provenance.json<span class="w"> </span>public/data/
 
-<span class="c1"># 7. euro members follow the shift (one EA-channel-pinned row each)</span>
-npx<span class="w"> </span>vite-node<span class="w"> </span>scripts/member_extend.mjs<span class="w"> </span>--asof<span class="w"> </span>2026Q1<span class="w"> </span>--realized<span class="w"> </span>../pipeline/realized_pins_2026Q1.json
+<span class="c1"># 7. euro members follow the shift (one EA-channel-pinned row each); --shipped-ref keeps last shift&#39;s model-implied labels</span>
+npx<span class="w"> </span>vite-node<span class="w"> </span>scripts/member_extend.mjs<span class="w"> </span>--asof<span class="w"> </span>2026Q1<span class="w"> </span>--shipped-ref<span class="w"> </span>../pipeline/vintages/2025Q4_shipped<span class="w"> </span>--realized<span class="w"> </span>../pipeline/realized_pins_2026Q1.json
 
 <span class="c1"># 8. re-simulate predictive bands for all GVAR blocs from the new origin</span>
 npx<span class="w"> </span>vite-node<span class="w"> </span>scripts/regen_gvar_bands.mjs
@@ -1585,7 +1614,7 @@ cross-bloc nowcast. To add one:</p>
   the regenerated per-bloc display/state files.
 - <code>app/public/data/{nowcast_provenance.json, coverage_manifest.json}</code> — per-cell model-implied flags + panel vintage.
 - <code>pipeline/vintages/&lt;lastQuarter&gt;_shipped/</code> — the archived pre-shift vintage (reversible); <code>pipeline/nowcast_staging/</code> — the review-before-publish stage.
-- <code>docs/data-refresh-2026q1-feasibility.md</code> — the design and the R1–R8 risk register.</p>
+- <code>archive/docs/data-refresh-2026q1-feasibility.md</code> — the design and the R1–R8 risk register.</p>
 <hr />
 <h2 id="6-monthly-data-check-action-the-automated-reminder">6. Monthly data-check action — the automated reminder<a class="headerlink" href="#6-monthly-data-check-action-the-automated-reminder" title="Permanent link">&para;</a></h2>
 <p>The shift above is run by hand, on purpose (it ships data, so a human reviews it first). But remembering

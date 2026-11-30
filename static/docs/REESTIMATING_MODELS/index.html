@@ -1629,16 +1629,18 @@ the estimation end and carries no dates. Skipping the dating is exactly what hap
 re-exports silently undid the July 2026Q1 shift and every chart was dated one quarter late. There is no
 <code>DEFAULT_LAST_HIST_DATE</code> any more — never set a date by hand.
 - <strong>Export that ends at an older quarter than the latest published one</strong> (the pre-2026 practice: estimate to a
-  year end, then shift): <code>npm run data:model-update -- --then-shift</code> dates the histories from the estimation
-  panels, re-stamps and verifies the pack, and shifts to the latest published quarter.
+  year end, then shift): run the model-update chain (<code>app/scripts/model_update_chain.sh</code>, <a href="../UPDATE_MANUAL/"><code>UPDATE_MANUAL.md</code></a>
+  §7.3), then the quarterly shift to the latest published quarter (<code>npm run data:shift -- --asof &lt;Q&gt; --commit</code>).
+  <code>npm run data:model-update -- --then-shift</code> alone only re-dates, re-stamps and shifts; it does not port,
+  nowcast or regenerate the bands.
 - <strong>Export fitted to the latest published data</strong> (the October 2026 practice — ragged edge, no shift needed):
   <code>node scripts/stamp_calendar.mjs</code>, then the chain in the <strong>★ section</strong> below (nowcast of the ragged edge,
   baselines, bands, data pack under a new pack id).</p>
 <p>Operator guide: <a href="../UPDATE_MANUAL/"><code>UPDATE_MANUAL.md</code></a> §7.</p>
 </blockquote>
 <p>This is the operational runbook for <strong>re-estimating the GVAR macro blocs and rebuilding the fiscal
-block</strong>, then porting, verifying, and deploying. The platform today (data pack <code>2026Q2-reest-20261008b</code>,
-deployed 2026-10-08): an <strong>endogenous-US, 35-bloc GVAR</strong> estimated by an iterative GVAR-EM loop (coupling
+block</strong>, then porting, verifying, and deploying. The platform today (the October 2026 re-estimation, pack <code>2026Q2-reest-20261008b</code>
+of 2026-10-08, live since 2026-11-08 as pack <code>2026Q2-reest-20261108-consistent</code>): an <strong>endogenous-US, 35-bloc GVAR</strong> estimated by an iterative GVAR-EM loop (coupling
 <code>ρ(M) = 0.971875</code>), the <strong>17 euro members</strong> estimated one at a time, and a <strong>4-variable fiscal block</strong> (with
 an exact-residual SFA) in <strong>41 economies</strong>. Every panel is rebuilt from published sources with <strong>no fills</strong>,
 to 2026Q2. <strong>The ★ section below is the current procedure; §0–§6 keep the older detail</strong> and are marked
@@ -1683,7 +1685,9 @@ giving the order). Run times on the 4-core workstation: GVAR about 1 h 40 min; m
    (converges in ~6 sweeps; gate: sweep 4 below ~1, final max star change &lt; 0.03).</li>
 <li><strong>Euro members (17)</strong> — <code>CC=&lt;CC&gt; BVAR_DIFF_GP=1 GVAR_NOFILL=1 CGL_FIXED_COMPANION=1
    EURO_DUMMY_MEMBERS="&lt;all 17&gt;" EURO_OUTDIR=&lt;run&gt;/members matlab -batch "run('pipeline/export_bvar_euro_redesign.m')"</code>.</li>
-<li><strong>App chain</strong> (<code>docs/reest-2026/runs/port_to_app.sh</code>, <code>stageA.sh</code>, <code>stageB.sh</code>; from <code>app/</code>): port (GVAR raw +
+<li><strong>App chain</strong>, one script since 2026-11-12: <code>app/scripts/model_update_chain.sh &lt;GVAR run&gt; &lt;members run&gt; &lt;pack id&gt; &lt;log dir&gt;</code>
+   (<a href="../UPDATE_MANUAL/"><code>UPDATE_MANUAL.md</code></a> §7.3). It runs the October steps (<code>docs/reest-2026/runs/port_to_app.sh</code>, <code>stageA.sh</code>,
+   <code>stageB.sh</code>) in this order: port (GVAR raw +
    members sig6 + <code>estimation_mask.json</code> + fiscal_meta; <code>pipeline/fix_fiscal_meta_indices.mjs</code> must report 0
    corrections; then <code>pipeline/fix_external_meta_indices.mjs</code> — added after the 2026 review found 35 stale
    exchange-rate indices) → <code>scripts/stamp_calendar.mjs</code>
@@ -1798,8 +1802,10 @@ endogenous.</p>
   loop and re-estimated <strong>with</strong> its own 3 RoW stars (n=40 today: domestic + fiscal + globals + 3 <code>ROW*_US</code>). It drives RoW
   <em>and</em> receives RoW→US feedback. A no-stars bootstrap still runs first only to seed partners' iter-1
   stars (it is discarded, not exported).</li>
-<li><strong>COVID window</strong> is the argmin of <code>ΔGDP</code> restricted to <strong>2019Q4–2021Q1</strong> (a global argmin misfires,
-  e.g. KR's 2008Q4 GFC drop), then <code>±</code> quarters around it are NaN'd → DK-imputed.</li>
+<li><strong>COVID window</strong> is fixed at <strong>2020Q2–2020Q4</strong> (three quarters; <code>export_bvar_gvar24_loop.m</code>, where the panel is
+  loaded). Only the macro columns are set missing there; the domestic financial series (rates, yields, equity,
+  house prices, corporate) stay observed, so the smoother imputes the macro holes conditioned on them. (An
+  earlier version searched for the GDP trough within 2019Q4–2021Q1; that is no longer the code.)</li>
 <li><strong><code>MAXIT=12</code>, <code>TOL=0.03</code></strong> (MC noise floor ≈0.13 — <strong>unless <code>GVAR_FIXHYPER=1</code></strong>, production since Oct 2026,
   which holds (λ, μ) at the mode with aligned random numbers during the sweeps so the loop really converges;
   the 2026 run used <code>MAXIT=30</code> and converged at sweep 6, then ran one full-MH pass). <code>MAXIT=1</code> ⇒
@@ -2170,7 +2176,7 @@ data changed, the fiscal SFA still must be rebuilt so the residual stays exact a
 <h3 id="22-optional-refresh-the-human-checkable-walkthrough">2.2 (Optional) refresh the human-checkable walkthrough<a class="headerlink" href="#22-optional-refresh-the-human-checkable-walkthrough" title="Permanent link">&para;</a></h3>
 <p>A reviewer-facing Excel walkthrough of the US/UK fiscal accounting lives at
 <code>docs/fiscal_accounting_walkthrough_US_UK.xlsx</code> (the user's source is
-<code>docs/Fiscal_Accounting_US_UK_NSA.xlsx</code>). Regenerate it after a fiscal rebuild:</p>
+<code>docs/Temp/Fiscal_Accounting_US_UK_NSA(1).xlsx</code>). Regenerate it after a fiscal rebuild:</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>pipeline/build_fiscal_walkthrough_xlsx.py
 </code></pre></div>
 <h3 id="23-even-coupon-effi-rebuild-coupon-lumpy-row-fiscal-blocs">2.3 Even-coupon EFFI rebuild (coupon-lumpy RoW fiscal blocs)<a class="headerlink" href="#23-even-coupon-effi-rebuild-coupon-lumpy-row-fiscal-blocs" title="Permanent link">&para;</a></h3>
@@ -2320,7 +2326,8 @@ npx<span class="w"> </span>vite-node<span class="w"> </span>scripts/nowcast_comp
 </code></pre></div></li>
 <li><strong>4.0: there is no date to set.</strong> The appended row is dated by the history's own calendar
    (<code>firstQuarter + rows − 1</code>). In practice run the whole chain instead of the two scripts:
-   <code>npm run data:model-update -- --then-shift</code> (after the re-export), or <code>npm run data:shift -- --asof 2026Q1 --commit</code>.</li>
+   <code>app/scripts/model_update_chain.sh</code> after a re-export (<a href="../UPDATE_MANUAL/"><code>UPDATE_MANUAL.md</code></a> §7.3), or
+   <code>npm run data:shift -- --asof 2026Q1 --commit</code> for a quarterly shift.</li>
 </ol>
 <p>These scripts guard the seasonal <code>k = 1 + nsr + n·lags</code> betahat layout and re-phase <code>qoyNext</code> on the app's
 own grid (§1.3 phase rule). Full quarterly-shift procedure (provenance, vintages archive, member-extend):
