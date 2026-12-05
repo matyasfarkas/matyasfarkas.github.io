@@ -1,9 +1,9 @@
 {
  "schemaVersion": "2.0",
  "minToolVersion": "4.2.0",
- "packId": "2026Q2-reest-20261108-consistent",
- "previousPackId": "2026Q2-reest-20261103",
- "generatedAt": "2026-11-08T23:16:43.950Z",
+ "packId": "2026Q2-reest-20261203-cmr14",
+ "previousPackId": "2026Q2-reest-20261108-consistent",
+ "generatedAt": "2026-12-03T14:52:55.458Z",
  "generatedBy": "pack-build.mjs v0",
  "panel": {
   "lastHistQuarter": "2026Q2"
@@ -3537,8 +3537,8 @@
   },
   "dsge/census/index.json": {
    "path": "dsge/census/index.json",
-   "sha256": "b65459bb7b41b6ac4029b5830918eb7de01066232dc5af0d4ceaf4feef13b6fc",
-   "bytes": 36484
+   "sha256": "a34b442ed4a8fb28e5725af6d8ecf88206ac0069c64fd7c7226545b49de5dab9",
+   "bytes": 43219
   },
   "dsge/irfs/BRA_SAMBA08/CEE.json": {
    "path": "dsge/irfs/BRA_SAMBA08/CEE.json",
@@ -7739,6 +7739,16 @@
    "path": "dsge/irfs/US_CMR14/CMR.json",
    "sha256": "52527d3a9648a266ad40c5e97f583bcd484da52bdc204ef5f512810d42de4586",
    "bytes": 357244
+  },
+  "dsge/irfs/US_CMR14/CMR14_full.json": {
+   "path": "dsge/irfs/US_CMR14/CMR14_full.json",
+   "sha256": "1c6532af229b39795efa3e62e55cd5da201f7f112bf599b49e762dcdf9b43607",
+   "bytes": 195792
+  },
+  "dsge/irfs/US_CMR14/CMR14_full.meta.json": {
+   "path": "dsge/irfs/US_CMR14/CMR14_full.meta.json",
+   "sha256": "74d91cb3ec903b639349d14d4adabee9b93f4c58c766859e91cc94370cfd63c6",
+   "bytes": 1205
   },
   "dsge/irfs/US_CMR14/Coenen.json": {
    "path": "dsge/irfs/US_CMR14/Coenen.json",
