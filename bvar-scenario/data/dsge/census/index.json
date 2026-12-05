@@ -1,6 +1,6 @@
 {
  "schema": "gmaps-drivers-index/1",
- "generated": "2026-08-04",
+ "generated": "2026-12-03",
  "horizonQuarters": 12,
  "commonObservables": [
   "output",
@@ -11,7 +11,7 @@
  "note": "Model-conditional decomposition metadata (experimental Drivers feature). Collinear pairs use |cos|>0.95 between unit-normalised stacked 3-obs H=12 response paths, exactly as pipeline/bench_simple_decomp.m. Zero-response shocks are dropped and listed. clusters (FRB/US census models) are connected components of that collinearity graph — empirical structure, not economic classes. shockClasses is pipeline/_shockbench/class_maps.json copied verbatim (the single source of truth for class membership); the class VIEW is licensed ONLY where bench_class_recovery.m passes (docs/paper/class_recovery_results.txt): US_SW07 at the full extended observable set.",
  "shockClasses": {
   "schema": "gmaps-shock-classes/1",
-  "note": "Single source of truth for the universal shock-class layer (Drivers feature + bench_class_recovery.m). Classes: Monetary, Demand, Supply, Financial, Other. SW07/CMR14 assignments follow the papers' own shock descriptions; census-generic follows the injected shock semantics; FRB/US assignments are RULE-BASED on the equation each _aerr residual attaches to (basis field = equation name from aerr_equation_map.json) — spending-block equations to Demand, price/wage/productivity/labour equations to Supply, premia/asset-price/FX equations to Financial, accounting and trend identities to Other. Amend here, not in the app.",
+  "note": "US_CMR14_full (the faithful CMR14 lens; proposed 2026-12-02, ACCEPTED by the author 2026-12-03): the nine US_CMR14 assignments are carried over unchanged (with e_xp for interest_ and e_g for fiscal_), the risk-news shocks e_xi1..e_xi8 join e_sigma as one risk shock (his decision), and the three shocks the old file lacked are placed by their role in the model: e_pitarget (inflation target) Monetary, e_epsil (transitory technology) Supply, e_term (term-structure shock) Financial. Single source of truth for the universal shock-class layer (Drivers feature + bench_class_recovery.m). Classes: Monetary, Demand, Supply, Financial, Other. SW07/CMR14 assignments follow the papers' own shock descriptions; census-generic follows the injected shock semantics; FRB/US assignments are RULE-BASED on the equation each _aerr residual attaches to (basis field = equation name from aerr_equation_map.json) — spending-block equations to Demand, price/wage/productivity/labour equations to Supply, premia/asset-price/FX equations to Financial, accounting and trend identities to Other. Amend here, not in the app.",
   "censusGeneric": {
    "interest_": "Monetary",
    "fiscal_": "Demand",
@@ -56,6 +56,36 @@
     "Financial": [
      "e_sigma",
      "e_gamma"
+    ]
+   },
+   "US_CMR14_full": {
+    "Monetary": [
+     "e_xp",
+     "e_pitarget"
+    ],
+    "Demand": [
+     "e_g",
+     "e_zetac",
+     "e_zetai"
+    ],
+    "Supply": [
+     "e_epsil",
+     "e_muzstar",
+     "e_muup",
+     "e_lambdaf"
+    ],
+    "Financial": [
+     "e_sigma",
+     "e_xi1",
+     "e_xi2",
+     "e_xi3",
+     "e_xi4",
+     "e_xi5",
+     "e_xi6",
+     "e_xi7",
+     "e_xi8",
+     "e_gamma",
+     "e_term"
     ]
    },
    "US_FRB22_mcap": {
@@ -154,8 +184,376 @@
    "collinearPairs": []
   },
   "US_CMR14": {
+   "file": "/data/dsge/irfs/US_CMR14/CMR14_full.json",
+   "source": "app/public/data/dsge/irfs/US_CMR14/CMR14_full.json",
+   "title": "CMR14 (Christiano, Motto and Rostagno 2014): own rule, published mode, all 20 shocks",
+   "sourceNote": "his CMR14.mod (MMB real-time forecasting platform), Dynare 6.0",
+   "classMapKey": "US_CMR14_full",
+   "method": "smoother",
+   "sha256": "1c6532af229b39795efa3e62e55cd5da201f7f112bf599b49e762dcdf9b43607",
+   "sha256Source": "sha256(app/public/data/dsge/irfs/US_CMR14/CMR14_full.json)",
+   "shocks": [
+    "e_epsil",
+    "e_g",
+    "e_gamma",
+    "e_lambdaf",
+    "e_muup",
+    "e_muzstar",
+    "e_pitarget",
+    "e_sigma",
+    "e_xi1",
+    "e_xi2",
+    "e_xi3",
+    "e_xi4",
+    "e_xi5",
+    "e_xi6",
+    "e_xi7",
+    "e_xi8",
+    "e_term",
+    "e_xp",
+    "e_zetac",
+    "e_zetai"
+   ],
+   "dropped": [],
+   "hasOutput": true,
+   "collinearPairs": [
+    {
+     "a": "e_gamma",
+     "b": "e_muzstar",
+     "cos": 0.982514
+    },
+    {
+     "a": "e_gamma",
+     "b": "e_sigma",
+     "cos": 0.998349
+    },
+    {
+     "a": "e_gamma",
+     "b": "e_xi1",
+     "cos": 0.998385
+    },
+    {
+     "a": "e_gamma",
+     "b": "e_xi2",
+     "cos": 0.998532
+    },
+    {
+     "a": "e_gamma",
+     "b": "e_xi3",
+     "cos": 0.998763
+    },
+    {
+     "a": "e_gamma",
+     "b": "e_xi4",
+     "cos": 0.998914
+    },
+    {
+     "a": "e_gamma",
+     "b": "e_xi5",
+     "cos": 0.99867
+    },
+    {
+     "a": "e_gamma",
+     "b": "e_xi6",
+     "cos": 0.997561
+    },
+    {
+     "a": "e_gamma",
+     "b": "e_xi7",
+     "cos": 0.994966
+    },
+    {
+     "a": "e_gamma",
+     "b": "e_xi8",
+     "cos": 0.990098
+    },
+    {
+     "a": "e_gamma",
+     "b": "e_zetai",
+     "cos": 0.992636
+    },
+    {
+     "a": "e_muzstar",
+     "b": "e_sigma",
+     "cos": 0.988557
+    },
+    {
+     "a": "e_muzstar",
+     "b": "e_xi1",
+     "cos": 0.988415
+    },
+    {
+     "a": "e_muzstar",
+     "b": "e_xi2",
+     "cos": 0.987654
+    },
+    {
+     "a": "e_muzstar",
+     "b": "e_xi3",
+     "cos": 0.98594
+    },
+    {
+     "a": "e_muzstar",
+     "b": "e_xi4",
+     "cos": 0.983062
+    },
+    {
+     "a": "e_muzstar",
+     "b": "e_xi5",
+     "cos": 0.978773
+    },
+    {
+     "a": "e_muzstar",
+     "b": "e_xi6",
+     "cos": 0.972698
+    },
+    {
+     "a": "e_muzstar",
+     "b": "e_xi7",
+     "cos": 0.964304
+    },
+    {
+     "a": "e_muzstar",
+     "b": "e_xi8",
+     "cos": 0.952864
+    },
+    {
+     "a": "e_muzstar",
+     "b": "e_zetai",
+     "cos": 0.961469
+    },
+    {
+     "a": "e_sigma",
+     "b": "e_xi1",
+     "cos": 0.999982
+    },
+    {
+     "a": "e_sigma",
+     "b": "e_xi2",
+     "cos": 0.999859
+    },
+    {
+     "a": "e_sigma",
+     "b": "e_xi3",
+     "cos": 0.999497
+    },
+    {
+     "a": "e_sigma",
+     "b": "e_xi4",
+     "cos": 0.998679
+    },
+    {
+     "a": "e_sigma",
+     "b": "e_xi5",
+     "cos": 0.997065
+    },
+    {
+     "a": "e_sigma",
+     "b": "e_xi6",
+     "cos": 0.994173
+    },
+    {
+     "a": "e_sigma",
+     "b": "e_xi7",
+     "cos": 0.989374
+    },
+    {
+     "a": "e_sigma",
+     "b": "e_xi8",
+     "cos": 0.981876
+    },
+    {
+     "a": "e_sigma",
+     "b": "e_zetai",
+     "cos": 0.988084
+    },
+    {
+     "a": "e_xi1",
+     "b": "e_xi2",
+     "cos": 0.999935
+    },
+    {
+     "a": "e_xi1",
+     "b": "e_xi3",
+     "cos": 0.999634
+    },
+    {
+     "a": "e_xi1",
+     "b": "e_xi4",
+     "cos": 0.998875
+    },
+    {
+     "a": "e_xi1",
+     "b": "e_xi5",
+     "cos": 0.997315
+    },
+    {
+     "a": "e_xi1",
+     "b": "e_xi6",
+     "cos": 0.994475
+    },
+    {
+     "a": "e_xi1",
+     "b": "e_xi7",
+     "cos": 0.989726
+    },
+    {
+     "a": "e_xi1",
+     "b": "e_xi8",
+     "cos": 0.982276
+    },
+    {
+     "a": "e_xi1",
+     "b": "e_zetai",
+     "cos": 0.988536
+    },
+    {
+     "a": "e_xi2",
+     "b": "e_xi3",
+     "cos": 0.999865
+    },
+    {
+     "a": "e_xi2",
+     "b": "e_xi4",
+     "cos": 0.999289
+    },
+    {
+     "a": "e_xi2",
+     "b": "e_xi5",
+     "cos": 0.997925
+    },
+    {
+     "a": "e_xi2",
+     "b": "e_xi6",
+     "cos": 0.99529
+    },
+    {
+     "a": "e_xi2",
+     "b": "e_xi7",
+     "cos": 0.990759
+    },
+    {
+     "a": "e_xi2",
+     "b": "e_xi8",
+     "cos": 0.98354
+    },
+    {
+     "a": "e_xi2",
+     "b": "e_zetai",
+     "cos": 0.989652
+    },
+    {
+     "a": "e_xi3",
+     "b": "e_xi4",
+     "cos": 0.99976
+    },
+    {
+     "a": "e_xi3",
+     "b": "e_xi5",
+     "cos": 0.99878
+    },
+    {
+     "a": "e_xi3",
+     "b": "e_xi6",
+     "cos": 0.996573
+    },
+    {
+     "a": "e_xi3",
+     "b": "e_xi7",
+     "cos": 0.992511
+    },
+    {
+     "a": "e_xi3",
+     "b": "e_xi8",
+     "cos": 0.985802
+    },
+    {
+     "a": "e_xi3",
+     "b": "e_zetai",
+     "cos": 0.991325
+    },
+    {
+     "a": "e_xi4",
+     "b": "e_xi5",
+     "cos": 0.999609
+    },
+    {
+     "a": "e_xi4",
+     "b": "e_xi6",
+     "cos": 0.998082
+    },
+    {
+     "a": "e_xi4",
+     "b": "e_xi7",
+     "cos": 0.99478
+    },
+    {
+     "a": "e_xi4",
+     "b": "e_xi8",
+     "cos": 0.988911
+    },
+    {
+     "a": "e_xi4",
+     "b": "e_zetai",
+     "cos": 0.993278
+    },
+    {
+     "a": "e_xi5",
+     "b": "e_xi6",
+     "cos": 0.999409
+    },
+    {
+     "a": "e_xi5",
+     "b": "e_xi7",
+     "cos": 0.99718
+    },
+    {
+     "a": "e_xi5",
+     "b": "e_xi8",
+     "cos": 0.992507
+    },
+    {
+     "a": "e_xi5",
+     "b": "e_zetai",
+     "cos": 0.995126
+    },
+    {
+     "a": "e_xi6",
+     "b": "e_xi7",
+     "cos": 0.999157
+    },
+    {
+     "a": "e_xi6",
+     "b": "e_xi8",
+     "cos": 0.996054
+    },
+    {
+     "a": "e_xi6",
+     "b": "e_zetai",
+     "cos": 0.996367
+    },
+    {
+     "a": "e_xi7",
+     "b": "e_xi8",
+     "cos": 0.998844
+    },
+    {
+     "a": "e_xi7",
+     "b": "e_zetai",
+     "cos": 0.996375
+    },
+    {
+     "a": "e_xi8",
+     "b": "e_zetai",
+     "cos": 0.99438
+    }
+   ]
+  },
+  "US_CMR14_SWrule": {
    "file": "/data/dsge/irfs/US_CMR14/SW.json",
    "source": "app/public/data/dsge/irfs/US_CMR14/SW.json",
+   "menuHidden": true,
+   "classMapKey": "US_CMR14",
    "sha256": "45551ddff41893d68647cc11dab7b9385a9d9e6ee3386d1b35fb666da863749c",
    "sha256Source": "sha256(app/public/data/dsge/irfs/US_CMR14/SW.json)",
    "shocks": [
