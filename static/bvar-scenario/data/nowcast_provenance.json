@@ -5,10 +5,28 @@
  "gridRows": 40,
  "windowRows": 8,
  "converged": true,
- "sweeps": 115,
- "finalResidual": 0.000009605926891254057,
+ "sweeps": 112,
+ "finalResidual": 0.00000960655796689025,
  "maskFile": null,
  "baselinesReprojected": true,
+ "baselineConstruction": {
+  "mode": "levels",
+  "core": [
+   "US",
+   "EA",
+   "CN",
+   "JP",
+   "UK",
+   "IN",
+   "CA",
+   "KR",
+   "MX",
+   "BR"
+  ],
+  "commonsFixed": true,
+  "hOne": "nsa-basis-first-quarter"
+ },
+ "revertImputed": null,
  "summary": {
   "US": {
    "imputedCells": 27,

@@ -9,5 +9,61 @@
   "primaryExp": 17,
   "effRate": 18,
   "sfa": 19
+ },
+ "fxValuation": {
+  "alpha": 0.04518936393438987,
+  "alphaQuarter": "2026-Q2",
+  "sfaOtherDefault": -0.01,
+  "fxVar": "NEER_BR",
+  "debtCurrency": "USD",
+  "window": [
+   "2012-Q2",
+   "2026-Q2"
+  ],
+  "sfaColumnIsOther": true,
+  "fxEopUnit": "BRL per USD, end of period (BIS WS_XRU)",
+  "recent": {
+   "quarters": [
+    "2024-Q3",
+    "2024-Q4",
+    "2025-Q1",
+    "2025-Q2",
+    "2025-Q3",
+    "2025-Q4",
+    "2026-Q1",
+    "2026-Q2"
+   ],
+   "alpha": [
+    0.0520622874006343,
+    0.05829362470904453,
+    0.05231337165465042,
+    0.04832635676767296,
+    0.04630053635379885,
+    0.04779131653893185,
+    0.04604261155084566,
+    0.04518936393438987
+   ],
+   "fxEop": [
+    5.4040728831726,
+    6.1847146019829,
+    5.7796578825705,
+    5.4935153583618,
+    5.317434630781,
+    5.4777872340426,
+    5.2239519916507,
+    5.1784272424083
+   ],
+   "debt": [
+    77.0929533236763,
+    76.27171686347957,
+    75.55305167624586,
+    76.30232546969692,
+    77.83523824522223,
+    78.6424419823026,
+    79.87578039639203,
+    81.95077910961547
+   ]
+  },
+  "note": "The model's SFA column is SFA_other (the exchange-rate valuation of foreign-currency debt removed) on 2012-Q2..2026-Q2, missing outside it. The debt projection adds val_t = alpha * d_{t-1} * eps_t / (1+gQ) with eps_t = exp(-d(fxVar)/100) - 1 (the effective-rate index as a declared proxy for the bilateral rate against the debt currency; alpha held at its last observed value, 2026-Q2) and the constant sfaOtherDefault in place of sfaDefault. History: pipeline/country_rawdata/fiscal_valuation_BR.json (fxval_all/code/build_all.m (MATLAB); copied by pipeline/sources/write_fxval_meta.py); block written by pipeline/sources/write_fxval_meta.py."
  }
 }

@@ -974,7 +974,7 @@
         },
         {
           "id": "SFA",
-          "displayName": "BR Stock-Flow Adjustment (% of GDP, ann.)",
+          "displayName": "BR Stock-Flow Adjustment excl. FX valuation (% of GDP, ann.)",
           "source": "derived:fiscal block (registry fiscal inputs; EFFI direct)",
           "coverageStart": "2012Q2",
           "coverageEnd": "2026Q2",
@@ -2365,7 +2365,7 @@
         },
         {
           "id": "SFA",
-          "displayName": "CO Stock-Flow Adjustment (% of GDP, ann.)",
+          "displayName": "CO Stock-Flow Adjustment excl. FX valuation (% of GDP, ann.)",
           "source": "derived:fiscal block (registry fiscal inputs; EFFI trailing4)",
           "coverageStart": "2006Q1",
           "coverageEnd": "2026Q2",
@@ -5591,7 +5591,7 @@
         },
         {
           "id": "SFA",
-          "displayName": "HU Stock-Flow Adjustment (% of GDP, ann.)",
+          "displayName": "HU Stock-Flow Adjustment excl. FX valuation (% of GDP, ann.)",
           "source": "derived:fiscal block (registry fiscal inputs; EFFI direct)",
           "coverageStart": "2000Q1",
           "coverageEnd": "2026Q2",
@@ -5881,7 +5881,7 @@
         },
         {
           "id": "SFA",
-          "displayName": "ID Stock-Flow Adjustment (% of GDP, ann.)",
+          "displayName": "ID Stock-Flow Adjustment excl. FX valuation (% of GDP, ann.)",
           "source": "derived:fiscal block (registry fiscal inputs; EFFI trailing4)",
           "coverageStart": "2015Q4",
           "coverageEnd": "2026Q2",
@@ -8576,7 +8576,7 @@
         },
         {
           "id": "SFA",
-          "displayName": "MX Stock-Flow Adjustment (% of GDP, ann.)",
+          "displayName": "MX Stock-Flow Adjustment excl. FX valuation (% of GDP, ann.)",
           "source": "derived:fiscal block (registry fiscal inputs; EFFI trailing4)",
           "coverageStart": "2001Q4",
           "coverageEnd": "2026Q2",
@@ -12603,7 +12603,7 @@
         },
         {
           "id": "SFA",
-          "displayName": "TR Stock-Flow Adjustment (% of GDP, ann.)",
+          "displayName": "TR Stock-Flow Adjustment excl. FX valuation (% of GDP, ann.)",
           "source": "derived:fiscal block (registry fiscal inputs; EFFI trailing4)",
           "coverageStart": "2006Q4",
           "coverageEnd": "2026Q2",
@@ -13836,7 +13836,7 @@
         },
         {
           "id": "SFA",
-          "displayName": "ZA Stock-Flow Adjustment (% of GDP, ann.)",
+          "displayName": "ZA Stock-Flow Adjustment excl. FX valuation (% of GDP, ann.)",
           "source": "derived:fiscal block (registry fiscal inputs; EFFI trailing4)",
           "coverageStart": "2005Q1",
           "coverageEnd": "2026Q2",
