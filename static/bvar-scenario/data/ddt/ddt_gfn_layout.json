@@ -1,0 +1,188 @@
+{
+ "schema": "gmaps-ddt-layout/1",
+ "title": "IMF Debt Dynamics Tool, GFN input layout",
+ "source": "Layout of the IET \"DDT GFN input\" workbook (sheet <Country>_GFN); the identity the export closes is the DDT's own (ICD Public Debt Dynamics Tool, 7 Sept 2021, sheet Baseline, column L). Values are pasted into the DDT's \"Input - Data\" sheet.",
+ "about": "DATA, not platform: the GMAPS platform computes the values of the row keys below (src/lib/export/ddtExport.ts) and writes them where this file says, with these labels and texts. A new DDT layout ships as a data update. Placeholders: {name} is a value the platform supplies; {?cond:text} keeps text when cond holds, {!cond:text} when it does not. The parser (src/lib/export/ddtLayout.ts) refuses an unknown row key, placeholder or condition, so a layout that needs a newer platform is refused, never half-written.",
+ "sheet": {
+  "name": "{countryName}_GFN",
+  "nameOtherPath": "{countryName}_GFN_{pathLabel}",
+  "cells": [
+   {
+    "cell": "A1",
+    "text": "Historical Data and Forecasts. Variables in percent or percent of GDP, unless otherwise indicated."
+   },
+   {
+    "cell": "A2",
+    "text": "{countryName}"
+   },
+   {
+    "cell": "L4",
+    "text": "First Year of Projection"
+   },
+   {
+    "cell": "A5",
+    "text": "Year/Variable"
+   }
+  ],
+  "mergeTitleRows": [
+   1,
+   2
+  ],
+  "labelColumn": "A",
+  "years": {
+   "row": 5,
+   "firstColumn": "B",
+   "before": 10,
+   "after": 10
+  },
+  "columnWidths": {
+   "label": 104,
+   "year": 9
+  }
+ },
+ "rows": [
+  {
+   "key": "d",
+   "row": 6,
+   "label": "dt (debt including uncalled guarantees): Stock of total gross public debt, percent of GDP"
+  },
+  {
+   "key": "guarLC",
+   "row": 7,
+   "label": "o/w stock of local-currency guarantees (uncalled): Stock of uncalled guarantees in local currency included in total debt, percent of GDP"
+  },
+  {
+   "key": "guarFC",
+   "row": 8,
+   "label": "o/w stock of foreign-currency guarantees (uncalled): Stock of uncalled guarantees in foreign currency included in total debt, percent of GDP"
+  },
+  {
+   "key": "alpha",
+   "row": 9,
+   "label": "αt (share excl. guarantees): Share of foreign currency denominated debt in total debt, percent of total debt"
+  },
+  {
+   "key": "eAvg",
+   "row": 10,
+   "label": "et (LCU/FCU, avg): Nominal average exchange rate, local currency per unit of foreign currency"
+  },
+  {
+   "key": "eEop",
+   "row": 11,
+   "label": "et (LCU/FCU, eop): Nominal end-of-period exchange rate, local currency per unit of foreign currency"
+  },
+  {
+   "key": "iD",
+   "row": 12,
+   "label": "itd: Nominal effective interest rate on local currency denominated debt, percent"
+  },
+  {
+   "key": "iF",
+   "row": 13,
+   "label": "itf: Nominal effective interest rate on foreign currency denominated debt, percent"
+  },
+  {
+   "key": "pi",
+   "row": 14,
+   "label": "πt: GDP deflator inflation, percent"
+  },
+  {
+   "key": "g",
+   "row": 15,
+   "label": "gt: Real GDP growth, percent"
+  },
+  {
+   "key": "pb",
+   "row": 16,
+   "label": "pbt: Primary balance, percent of GDP"
+  },
+  {
+   "key": "of",
+   "row": 17,
+   "label": "oft: Other net debt-creating flows, percent of GDP"
+  },
+  {
+   "key": "amtD",
+   "row": 18,
+   "label": "amtd: nominal effective amortization rate of local currency denominated debt, percent"
+  },
+  {
+   "key": "amtF",
+   "row": 19,
+   "label": "amtf: nominal effective amortization rate of foreign currency denominated debt, percent "
+  },
+  {
+   "key": "piF",
+   "row": 20,
+   "label": "πft: Foreign GDP deflator inflation, percent (used in fan chart)"
+  },
+  {
+   "key": "pr",
+   "row": 21,
+   "label": "prₜ : Primary revenue, percent of GDP"
+  },
+  {
+   "key": "pe",
+   "row": 22,
+   "label": "peₜ : Primary expenditure, percent of GDP"
+  }
+ ],
+ "texts": {
+  "notesTitle": "GMAPS → IMF Debt Dynamics Tool (GFN input layout): how this table was built",
+  "pasteInstruction": "Paste the values into the DDT's \"Input - Data\" sheet (rows 9-21 there; rows 6-22 here in the GFN layout).",
+  "launchDebtPublished": "the published debt/GDP at {launchQuarter} (the fiscal block's debt series in the data pack){?backRollKnown:; GMAPS's own back-roll over {launchRollFrom}..{lastHist} gives {backRolled}, and the difference ({backRollDiff}) sits in row 17 of {firstYear}}",
+  "launchDebtSeed": "the GMAPS debt seed at {lastHist}",
+  "launchDebtRolledBack": "the GMAPS debt seed at {lastHist} rolled back over {launchRollFrom}..{lastHist} with the budget identity on the history (the inverse of how the seed was rolled forward)",
+  "launchDebtBlank": "blank: a fiscal input of the history quarters of the first projection year is missing",
+  "fxUnitFallback": "local currency per {debtCurrency}",
+  "debtCurrencyFallback": "unit of the debt currency"
+ },
+ "notes": [
+  {
+   "text": "First projection year {firstYear}: the first year with a forecast quarter (history ends {lastHist}, the forecast runs {firstForecast}..{lastForecast})."
+  },
+  {
+   "text": "Forecast years filled: {firstYear}..{lastFilledYear}. Years after {lastFilledYear} are blank: the GMAPS forecast does not cover them in full (no extrapolation)."
+  },
+  {
+   "text": "History columns are blank except the launch cells of {launchYear} the DDT's first projection year needs: debt ({launchDebtSource}), guarantees (0){?hasFx:, the foreign-currency share and the exchange rates}."
+  },
+  {
+   "text": "Debt (row 6): filled for {launchYear} only, the DDT's starting stock; the DDT projects debt itself from the other rows, and GMAPS's own year-end debt for the forecast years is on the GMAPS_check sheet. Debt is debt/GDP at Q4 (end-year debt over the year's nominal GDP), on the GMAPS debt perimeter of this economy. If you paste history from another source, check that its debt perimeter is the same."
+  },
+  {
+   "text": "Primary revenue, primary expenditure, primary balance: the Q4 value of the GMAPS ratios (four-quarter sums over four-quarter nominal GDP), i.e. calendar-year ratios."
+  },
+  {
+   "text": "Real GDP growth and GDP deflator inflation: from annual sums of the GMAPS quarterly levels (real GDP; nominal GDP = real GDP × deflator).{?gdpIsNominal: This economy's GDP column is nominal: real GDP = nominal GDP / the price index of the fiscal block.}"
+  },
+  {
+   "text": "Effective interest rate: interest paid during the year divided by debt at the end of the previous year, both from the GMAPS quarterly debt roll (EFFI). GMAPS does not split interest by currency: rows 12 and 13 both carry it (declared proxy)."
+  },
+  {
+   "text": "Guarantees (rows 7–8): 0. GMAPS debt has no separate guarantee stock (declared)."
+  },
+  {
+   "text": "Amortization rates (rows 18–19) and foreign GDP deflator inflation (row 20): blank, GMAPS has no such series."
+  },
+  {
+   "text": "Other net debt-creating flows (row 17): the residual that makes the DDT identity land exactly on the GMAPS year-end debt, given the other rows. The GMAPS_check sheet shows it next to GMAPS's own stock-flow terms: the difference reflects annual against quarterly compounding, the annual growth definitions above, and timing: GMAPS rolls debt every quarter with that quarter's four-quarter ratios, so when the primary balance changes sharply between two years part of the change reaches GMAPS's debt in the following year, while the DDT applies the calendar-year balance in full."
+  },
+  {
+   "when": "hasFx",
+   "text": "Foreign-currency debt: share {sharePct}% held over the forecast at its last observed value{?alphaQuarterKnown: ({alphaQuarter})}, as in the GMAPS projection; {launchYear}: {?launchSharePublished:the published share at {launchQuarter}}{!launchSharePublished:not published for {launchQuarter}, the held share is used}."
+  },
+  {
+   "when": "hasFx",
+   "text": "Exchange rates (rows 10–11): {fxUnit}{?fxAnchorKnown: through {fxAnchor}}, then chained with the model's effective exchange rate ({fxVar}) as a declared proxy for the bilateral rate, as in the GMAPS debt projection. The average rate is set equal to the end-of-period rate (declared), which switches off the DDT's intra-year exchange-rate term; GMAPS has no such term."
+  },
+  {
+   "when": "valuedNoRate",
+   "text": "Foreign-currency share and exchange rates (rows 9–11): blank. The GMAPS projection of this economy carries an exchange-rate valuation term, but the data pack has no bilateral exchange rate for it, so the valuation stays inside row 17 (other flows)."
+  },
+  {
+   "when": "notValued",
+   "text": "Foreign-currency share and exchange rates (rows 9–11): blank. GMAPS carries no measured foreign-currency share for this economy; the DDT then treats the debt as all in local currency."
+  }
+ ]
+}
