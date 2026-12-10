@@ -992,6 +992,39 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#430-2026-12-10-on-the-websites-and-as-desktop-release-desktop-v430-data-pack-2026q2-reest-20261209-fxval-exchange-rate-valuation-for-seven-economies-re-estimated-and-the-ddt-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [4.3.0] - 2026-12-10 - on the websites and as desktop release desktop-v4.3.0 - DATA PACK 2026Q2-reest-20261209-fxval — EXCHANGE-RATE VALUATION FOR SEVEN ECONOMIES, RE-ESTIMATED, AND THE DDT EXPORT
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#430-first-stage-2026-12-08-built-on-a-branch-never-on-the-websites-by-itself-superseded-by-the-430-entry-above-exchange-rate-valuation-of-foreign-currency-debt-turkiye-and-mexico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [4.3.0, first stage] - 2026-12-08 - BUILT ON A BRANCH, NEVER ON THE WEBSITES BY ITSELF (SUPERSEDED BY THE 4.3.0 ENTRY ABOVE): EXCHANGE-RATE VALUATION OF FOREIGN-CURRENCY DEBT, TÜRKIYE AND MEXICO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#unreleased-2026-12-05-data-pack-2026q2-reest-20261203-cmr14-the-faithful-cmr14-drivers-lens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [Unreleased] - 2026-12-05 - DATA PACK 2026Q2-reest-20261203-cmr14: THE FAITHFUL CMR14 DRIVERS LENS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#unreleased-2026-11-30-web-app-an-unselected-scenario-keeps-its-global-solve-and-looks-as-it-does-when-selected" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1846,6 +1879,39 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#430-2026-12-10-on-the-websites-and-as-desktop-release-desktop-v430-data-pack-2026q2-reest-20261209-fxval-exchange-rate-valuation-for-seven-economies-re-estimated-and-the-ddt-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [4.3.0] - 2026-12-10 - on the websites and as desktop release desktop-v4.3.0 - DATA PACK 2026Q2-reest-20261209-fxval — EXCHANGE-RATE VALUATION FOR SEVEN ECONOMIES, RE-ESTIMATED, AND THE DDT EXPORT
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#430-first-stage-2026-12-08-built-on-a-branch-never-on-the-websites-by-itself-superseded-by-the-430-entry-above-exchange-rate-valuation-of-foreign-currency-debt-turkiye-and-mexico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [4.3.0, first stage] - 2026-12-08 - BUILT ON A BRANCH, NEVER ON THE WEBSITES BY ITSELF (SUPERSEDED BY THE 4.3.0 ENTRY ABOVE): EXCHANGE-RATE VALUATION OF FOREIGN-CURRENCY DEBT, TÜRKIYE AND MEXICO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#unreleased-2026-12-05-data-pack-2026q2-reest-20261203-cmr14-the-faithful-cmr14-drivers-lens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [Unreleased] - 2026-12-05 - DATA PACK 2026Q2-reest-20261203-cmr14: THE FAITHFUL CMR14 DRIVERS LENS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#unreleased-2026-11-30-web-app-an-unselected-scenario-keeps-its-global-solve-and-looks-as-it-does-when-selected" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2686,6 +2752,188 @@
 <p><em>The detailed changelog. The repository root <code>CHANGELOG.md</code> carries the same releases as short release
 notes. Since 4.0.0, a model or data update ships as a data pack and is listed by its pack id; app versions are
 listed by version number.</em></p>
+<h2 id="430-2026-12-10-on-the-websites-and-as-desktop-release-desktop-v430-data-pack-2026q2-reest-20261209-fxval-exchange-rate-valuation-for-seven-economies-re-estimated-and-the-ddt-export">[4.3.0] - 2026-12-10 - on the websites and as desktop release desktop-v4.3.0 - DATA PACK 2026Q2-reest-20261209-fxval — EXCHANGE-RATE VALUATION FOR SEVEN ECONOMIES, RE-ESTIMATED, AND THE DDT EXPORT<a class="headerlink" href="#430-2026-12-10-on-the-websites-and-as-desktop-release-desktop-v430-data-pack-2026q2-reest-20261209-fxval-exchange-rate-valuation-for-seven-economies-re-estimated-and-the-ddt-export" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Scope and decision.</strong> Extends the 8 December pilot (Türkiye, Mexico) to Hungary, Colombia, Indonesia, South Africa
+  and Brazil, and re-estimates the models on <code>SFA_other</code> ("Route B", author's decision 9 Dec). The review folder is
+  <code>gmaps-review-2026-12/fiscal-fx-live/routeB</code> (acceptance criteria written before the results, <code>REPORT.md</code>).</li>
+<li><strong>History (pipeline).</strong></li>
+<li>New: <code>pipeline/country_rawdata/fiscal_valuation_{HU,CO,ID,ZA,BR}.json</code> (the MATLAB split of
+    <code>gmaps-review-2026-12/fxval_all</code>, which reproduced the two pilot files from raw inputs to 2.1e-13) and
+    <code>pipeline/sources/write_fxval_meta.py</code>, which writes the <code>fxValuation</code> block of the seven <code>fiscal_meta_&lt;CC&gt;.json</code>
+    from those files (share, <code>sfaOtherDefault</code>, <code>sfaColumnIsOther</code>, and the last eight published quarters of share and
+    bilateral rate) and checks them against each file's own diagnostics.</li>
+<li>SFA variance, SFA to SFA_other (outside the COVID quarters): Türkiye 76.6 to 23.4, Mexico 8.06 to 6.45, Hungary 84.8
+    to 55.0, Colombia 37.5 to 20.0, Indonesia 7.25 to 6.04, South Africa 15.9 to 12.2, Brazil 29.3 to 26.4.</li>
+<li><strong>Re-estimation.</strong> The October 2026 production run (flags, weights, estimator byte-identical), with the seven SFA
+  columns replaced by <code>SFA_other</code> (missing outside each split window) and every other panel byte-identical. Converged
+  at EM sweep 6 (star change 0.0107; October 0.0109); 35 economies exported, all draws finite and positive definite;
+  every spectral radius within max(October, 1) + 0.01. SFA residual s.d. against October: Türkiye 0.45, Colombia 0.61,
+  South Africa 0.73, Hungary 0.84, Mexico 0.86, Indonesia 0.87, Brazil 0.99.</li>
+<li><strong>Accepted fit costs.</strong> Türkiye: RATE_TR residual s.d. +12.0 percent (<code>SFA_other</code> is observed from 2017 only); every
+  other Türkiye variable within +3.1 percent. Sweden: all 27 residual s.d. +5.7 to +13.5 percent and its explosive root
+  gone (1.0175 to 1.0000), although its data are unchanged and its foreign inputs moved by at most 0.23 percent of their
+  s.d.: the final hyperparameter pass gave a posterior-mean lambda of 0.487 against 0.775 in October. Costa Rica's
+  lambda moved too (1.288 to 1.013), within the fit limit.</li>
+<li><strong>Pack.</strong> <code>model_update_chain.sh</code> replayed first on the live models (<code>2026Q2-reest-20261209-control</code>): baseline means
+  bit-identical to live, bands within 2.1e-13, so the new pack differs from live through the models alone. New pack:
+  <code>pack-verify --full</code> 4,324 checks passed; rho(M) 0.9733 (live 0.9719). The debt seeds of the seven roll forward with
+  the valuation term (<code>roll_d0_forward.mjs</code>).</li>
+<li><strong>Projected debt against live</strong> (percent of GDP, after 1 / 3 / 5 years): Türkiye −1.28 / −0.07 / +0.97, Mexico −0.90
+  / −1.58 / −2.21, Hungary −0.39 / −1.58 / −3.05, Colombia +1.40 / −0.55 / −2.76, Indonesia +0.43 / +0.32 / +0.45,
+  South Africa +0.56 / +0.65 / −0.31, Brazil +0.06 / +0.42 / +0.72. Euro members identical (their models are not
+  re-estimated). The 17 other re-estimated fiscal economies: median 0.10 / 0.11 / 0.56, largest China +2.84, Japan
+  −1.63, Denmark +1.36, Sweden +1.18 after five years. Both the economies' own re-estimated models and the consistent
+  world baseline contribute: China's own model alone moves its debt +4.68 after five years (its final-pass lambda
+  0.423 to 0.399, spectral radius 1.0024), Japan's +1.06 against −1.63 in the pack. These are the pack's raw baseline
+  paths; the app displays the path after its display adjustments (such as the steady-state anchor).</li>
+<li><strong>Depreciation scenario</strong> (effective rate 10 percent weaker in the first forecast quarter, single-economy solve), debt
+  on impact, new (live): Türkiye +0.70 (−0.34), Mexico +0.53 (−0.32), Hungary +1.75 (−0.71), Colombia +1.15 (−0.68),
+  Indonesia +1.21 (−0.01), South Africa +0.68 (−0.16), Brazil +0.73 (+0.36).</li>
+<li><strong>Proxy.</strong> The projection reads the depreciation off the effective-rate index. Its correlation with the bilateral
+  end-of-quarter depreciation on history: Türkiye 0.59, Mexico 0.68, Hungary 0.62, Colombia 0.60, Indonesia 0.10,
+  South Africa 0.41, Brazil 0.53.</li>
+<li><strong>Data shift.</strong> <code>refresh-quarter.mjs</code> leaves a new quarter's SFA null for these economies (the completion imputes it)
+  instead of writing the raw residual into the <code>SFA_other</code> column; the provenance note says so.</li>
+<li><strong>DDT export (new).</strong> The <strong>DDT</strong> button of the scenario bar (<code>app/src/lib/export/ddtExport.ts</code>) writes the IET "DDT
+  GFN input" layout: rows 6 to 22, forecast years only (2026 to 2030 with this pack), launch cells of 2025 (launch
+  debt: the published end-2025 ratio for TR, MX, HU, CO, ID, BR, from the new <code>fxValuation.recent.debt</code>; otherwise
+  the seed rolled back over 2026H1, which missed the published ratio by up to 0.84 points for these economies); sheets for
+  the scenario, the baseline, <code>GMAPS_check</code> and <code>GMAPS_notes</code>. Declared proxies: guarantees 0, both interest rows the
+  effective rate, average rate equal to end-of-period rate, foreign-currency share blank (not 0) where unmeasured.
+  Row 17 is the residual that lands the DDT identity exactly on GMAPS's year-end debt. Tests: the identity reproduces
+  the DDT's Macroland cells (<code>L9:M9</code> to 1e-10, <code>L68:M68</code> to 1e-12) and, for every fiscal economy, GMAPS's Q4 debt to
+  1e-9.</li>
+<li><strong>DDT layout as data (author, 10 Dec: "treat the DDT as data").</strong> The sheet layout, row map, labels and note texts
+  moved from <code>ddtExport.ts</code> into the pack file <code>ddt/ddt_gfn_layout.json</code> (schema <code>gmaps-ddt-layout/1</code>, <code>DATA_SCHEMA.md</code>
+  §9.2), parsed by <code>app/src/lib/export/ddtLayout.ts</code> (no imports; also <code>pack-verify</code> check [9]) and loaded per export
+  through the manifest (<code>ddtLayoutLoader.ts</code>). The platform keeps the computation (<code>DDT_ROW_KEYS</code>, the identity,
+  GMAPS's own check sheet). Unknown key, placeholder, condition or schema major: refused with the reason. No layout in
+  the pack: button disabled with the reason. Equivalence: the grid, notes, check rows and launch text of all 41 fiscal
+  economies identical before and after the move. <code>ddt-layout.test.ts</code> (15): the pack's file is the IET sheet; a
+  shifted layout moves the values; changed texts appear as written; the refusals.</li>
+<li><strong>Version 4.3.0 and the pack's requirement.</strong> <code>app/package.json</code>, <code>package-lock.json</code>, <code>src-tauri/tauri.conf.json</code>,
+  <code>Cargo.toml</code>, <code>Cargo.lock</code>. <code>pack-build.mjs</code>: <code>MIN_TOOL_VERSION_FXVAL_DDT</code> 4.3.0 for a pack with <code>fxValuation</code> metas
+  or the DDT layout (manifest now <code>minToolVersion</code> 4.3.0, <code>previousPackId</code> 2026Q2-reest-20261203-cmr14, 2046 files).
+  <code>pack-verify</code> [9] fails such a pack below 4.3.0 (it did fail the 4.2.0 stamp). Before: a 4.2.0 desktop would have
+  accepted this pack and projected the seven economies' debt without the valuation term.</li>
+<li><strong>Euro-area snapshot pins (author's decision).</strong> <code>ea-nested-solve.test.ts</code> G2a–G3 now pin this solver's numbers on
+  the new pack (structure unchanged, all assertions passing): area GDP after German GDP −1 pp −0.469 / −0.525 after 1 /
+  3 years (pack 20261108: −0.468 / −0.507); Germany −1 with France +1 −0.134 / −0.151; US GDP −1 pp −0.792; US then
+  Germany −0.985 (−0.958). The prototype references are kept in the test header; the 8 November entry below keeps
+  the numbers measured on its pack.</li>
+<li><strong>Tests.</strong> <code>fiscal-golden-main.test.ts</code> is now a code gate on main's frozen inputs (<code>fiscal_golden_main_inputs.json</code>,
+  <code>make_fiscal_golden_inputs.mjs</code>): all 41 fiscal economies bit-identical to main. <code>fiscal-valuation.test.ts</code> covers the
+  seven; <code>ddt-export.test.ts</code> is new.</li>
+<li>
+<p><strong>Open.</strong> Debt currency assumed (US dollar) for Türkiye and Mexico; South Africa's share held at its 2024Q2 value;
+  Poland, Denmark and Norway hold material foreign-currency debt but have no quarterly currency split, so their SFA
+  keeps the valuation; Costa Rica's debt currency is not established.</p>
+</li>
+<li>
+<p><strong>Pre-deploy review (10 Dec).</strong> An independent review of the whole change (code, data pack, docs) found no blocker;
+  each finding was checked against the code before it was acted on. Fixed:</p>
+</li>
+<li>DDT export in the 3-year view: the scenario sheet was cut to the 12 displayed quarters (2026 to 2028) while the
+    baseline sheet ran to 2030, and the notes described the first path only. Both paths now run over the whole forecast
+    (the full-length line the uncertainty band already uses, drifted exactly like the displayed one); paths that cover
+    different years get their own notes. The 5-year view is unchanged.</li>
+<li>Row 6 (debt): the notes, the methodology table and the manual said it holds the Q4 debt of each year; it holds the
+    launch year only (the DDT projects debt itself; GMAPS's own year-end debt is on <code>GMAPS_check</code>). Texts corrected. The
+    note is part of the layout (data), so the pack was re-stamped under the same id (it had not been released) and its
+    release record written again: <code>pack-verify --full</code> 4,335 checks passed, 7 more than the previous script on the same
+    data (one <code>fxVar</code> check per valued economy).</li>
+<li>The layout parser accepted layouts that would then fail at export: a placeholder in a field rendered without it
+    (<code>{pathLabel}</code> in the first sheet's name, any value in the notes title) and values that exist only for some
+    economies used without their condition (<code>{fxUnit}</code> for Poland). Each field now takes exactly the values it is
+    rendered with, such values must sit under their condition, a condition needs its text, the sheet is bounded (200
+    rows, 100 columns) and lists must be lists. Four new tests.</li>
+<li>The foreign-currency rows are filled only when the bilateral rate is known at every year end the table uses; a gap
+    at the launch year end would have written the rows while the check sheet closed the identity without them (not
+    reachable with this pack). One new test.</li>
+<li><code>pack-verify</code> check [9] fails a pack whose <code>fxValuation.fxVar</code> is not a column of the economy's model (the projection
+    would silently drop the valuation term); negative control on a copy of the pack. The check sheet takes the
+    residual's row number from the layout.</li>
+<li>The layout's <code>source</code> cites the IET "DDT GFN input" layout without the workbook's file name. Stale "pilot" code
+    comments and "not deployed" texts updated.</li>
+<li><strong>Desktop release <code>desktop-v4.3.0</code> (10 Dec).</strong> Windows x64, built and signed (self-signed certificate "Matyas
+  Farkas") from commit <code>ff1ee2a4</code>, with the pack above built in. Setup <code>28e4c1d3fd1c5567f435aff22c3dd7acfda79fde46a961c33a5bb8c468b8d9de</code>, portable <code>84ebe539d31c155be8e12b3784011e232b21cba869f8343465715d016551c0c5</code>.
+  Cross-compiled on Linux and checked there (embedded pack <code>pack-verify --full</code>, the pages the app embeds under the
+  app's security policy); not yet run on Windows.</li>
+<li><strong>Accessibility (10 Dec).</strong> The simplest fixes of the November 2026 accessibility plan, measured on a local build with
+  axe-core 4.11.4 and a keyboard script (each check failing before its fix): a skip link to the charts; named landmarks;
+  an accessible name for every slider, field and select (37 <code>label</code> and 37 <code>label-title-only</code> axe violations to 0), with
+  the quarter and value read out on the policy sliders; repeated buttons named by what they act on ("Reset interest
+  rate adjustment", "Condition on GDP"); decorative glyphs hidden; expanded state on Settings, Long-run targets (its
+  heading kept), Cookbook, the recipe rationales and the panel lists; the scenario chip's remove button a real button
+  reachable by keyboard, with focus moved to the remaining scenario; a chart's hide button visible when it has keyboard
+  focus; the coverage table captioned with row and column headers; status messages read aloud (deviations toggle, models
+  found, loading). Not changed yet, because they alter the look or need decisions: text and non-text contrast, 24-pixel
+  targets, chart text alternatives, dialog focus trap, the header at narrow widths, Cookbook focus order.</li>
+</ul>
+<h2 id="430-first-stage-2026-12-08-built-on-a-branch-never-on-the-websites-by-itself-superseded-by-the-430-entry-above-exchange-rate-valuation-of-foreign-currency-debt-turkiye-and-mexico">[4.3.0, first stage] - 2026-12-08 - BUILT ON A BRANCH, NEVER ON THE WEBSITES BY ITSELF (SUPERSEDED BY THE 4.3.0 ENTRY ABOVE): EXCHANGE-RATE VALUATION OF FOREIGN-CURRENCY DEBT, TÜRKIYE AND MEXICO<a class="headerlink" href="#430-first-stage-2026-12-08-built-on-a-branch-never-on-the-websites-by-itself-superseded-by-the-430-entry-above-exchange-rate-valuation-of-foreign-currency-debt-turkiye-and-mexico" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Why.</strong> The audit against the IMF Debt Dynamics Tool found that GMAPS has no exchange-rate valuation term: the
+  stock-flow adjustment (SFA) is the exact residual of the debt recursion, and the projection adds its historical
+  mean every quarter. A depreciation scenario could therefore not raise debt through foreign-currency debt.</li>
+<li><strong>The term.</strong> <code>val_t = alpha · d₋₁ · eps_t / (1 + gⁿ_t)</code>, the principal part of the DDT's <code>Baseline!L68</code> in
+  quarterly units; <code>SFA_other = SFA − 4·val</code>.</li>
+<li><strong>History (pipeline).</strong></li>
+<li>New: <code>pipeline/sources/build_fiscal_valuation.py</code>, <code>derived_fv.py</code>, <code>providers_fv.py</code> (World Bank/IMF QPSD adapter),
+    a <code>fiscal.valuation</code> block in the TR and MX registries, <code>pipeline/fiscal_raw/fiscal_MX_fxsplit.json</code> (SHCP
+    internal/external split, staged), <code>pipeline/country_rawdata/fiscal_valuation_&lt;CC&gt;.json</code> (the split series).</li>
+<li>Türkiye: QPSD general-government foreign-currency debt over the HMB EU-defined stock, 2017Q1 to 2026Q1 (37
+    quarters); share 51.0 percent in 2026Q1. Mexico: SHCP external share of federal gross debt, 2001Q4 to 2026Q1 (98
+    quarters); 16.8 percent. Exchange rate: BIS, local currency per US dollar, end of quarter.</li>
+<li>The estimation panels of both economies are byte-identical; identity error at most 8.9e-16.</li>
+<li>Outside the COVID quarters: Türkiye mean 5.31 to 0.53, variance 76.6 to 23.4, correlation with depreciation 0.81 to
+    −0.06; Mexico mean 0.52 to 0.37, variance 8.06 to 6.45, correlation 0.46 to 0.04.</li>
+<li><strong>Projection (app).</strong> <code>computeFiscalBlock</code> and <code>requiredPrimaryBalance</code> take the valuation inputs; one helper
+  (<code>fiscalProjectionOf</code>) decides per economy and every call site that rolls debt uses it (charts, overlays, fans, the
+  debt-target inversion, the GVAR band worker). The share is held at its last observed value. The depreciation is read
+  off the effective-rate index <code>NEER_&lt;CC&gt;</code>, a declared proxy: against the quarterly-average dollar depreciation its
+  correlation is 0.94 (Türkiye) and 0.98 (Mexico) with slope 1.03 and 1.07; against the end-of-quarter one 0.62 and 0.58
+  with slope 0.79 and 0.77.</li>
+<li><strong>Baseline debt, percent of GDP (main, then pilot), after 1, 3 and 5 years.</strong> Türkiye 23.22 / 24.75 / 32.92, then
+  22.17 / 25.02 / 34.31. Mexico 53.13 / 61.18 / 69.85, then 52.67 / 59.61 / 67.33. For Türkiye the constant falls from
+  2.43 to 0.53 while the baseline's own depreciation (4.6 percent a quarter on average) adds 10.7 points over five years.</li>
+<li><strong>Depreciation scenario</strong> (effective rate pinned 10 percent weaker in the first quarter only, single-economy solve):
+  debt response on impact +0.72 points of GDP for Türkiye and +0.53 for Mexico (main: −0.34 and −0.32); the DDT-style
+  arithmetic <code>alpha · d · 0.10 / (1 + g)</code> gives 1.08 and 0.83, and the model's other channels (growth, deflator) take
+  the difference.</li>
+<li><strong>DDT example (Macroland).</strong> The production function reproduces <code>Baseline!L9</code> and <code>M9</code> (56.639118652473,
+  61.138196630036) with the term; the DDT's exchange-rate stress test adds 3.28 points, the GMAPS form now 3.35
+  (principal 3.21, interest 0.14), against 0.14 before.</li>
+<li><strong>Gates.</strong> 39 other fiscal economies bit-identical to main (fixture frozen from main before the change); pack
+  re-stamped as 2026Q2-reest-20261208-fxval-pilot, <code>pack-verify --full</code> 4,324 checks passed; only the TR and MX
+  <code>fiscal_meta.json</code> and the manifest differ.</li>
+<li><strong>Open.</strong> The debt currency (US dollar) is a declared assumption. Türkiye's split starts in 2017. Indexation and
+  bond-price revaluation stay in the residual. The DDT's intra-year term stays in <code>SFA_other</code>.</li>
+</ul>
+<h2 id="unreleased-2026-12-05-data-pack-2026q2-reest-20261203-cmr14-the-faithful-cmr14-drivers-lens">[Unreleased] - 2026-12-05 - DATA PACK 2026Q2-reest-20261203-cmr14: THE FAITHFUL CMR14 DRIVERS LENS<a class="headerlink" href="#unreleased-2026-12-05-data-pack-2026q2-reest-20261203-cmr14-the-faithful-cmr14-drivers-lens" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>The lens.</strong> The menu's CMR14 lens is now the author's CMR14:</li>
+<li>his platform's <code>CMR14.mod</code> at the published mode;</li>
+<li>its own policy rule;</li>
+<li>all 20 shocks (risk and its news shown as one);</li>
+<li>the Kalman smoother (<code>decomposeSmoother</code>).</li>
+<li><strong>Observables, by a pre-registered test against his platform's series:</strong></li>
+<li>watched: GDP growth, deflator inflation, the funds rate, the real wage and the term spread;</li>
+<li>the Baa spread is borderline under the rule (counted by the author's decision of 3 December);</li>
+<li>credit, net worth, consumption, investment, hours and the relative price of investment are missing.</li>
+<li><strong>The family split is not identified</strong> (42% recovery, 38% leakage), and the drawer says so. Details in
+  <code>docs/drivers-decomposition.md</code> (last section) and <code>pipeline/cmr14_full/</code>.</li>
+<li><strong>The author's decisions of 3 December:</strong></li>
+<li>the Baa spread is counted, so the default has six observables;</li>
+<li>the family map is accepted;</li>
+<li>credit and hours are offered as off-by-default chips, labelled as failed proxies;</li>
+<li>a "Shocks" view shows each shock, with risk and its news summed.</li>
+<li><strong>The old reading</strong> (MMB version under the Smets-Wouters rule, 10 shocks, min-norm) stays as the hidden fixture
+  entry <code>US_CMR14_SWrule</code>.</li>
+<li><strong>Correction.</strong> Two earlier entries below (the Drivers release and the DSGE-response audit) say the CMR14 response
+  file carries its full native shock set. It carries 10 of the model's 20 shocks: the transitory technology,
+  inflation-target and eight risk-news shocks are absent.</li>
+</ul>
 <h2 id="unreleased-2026-11-30-web-app-an-unselected-scenario-keeps-its-global-solve-and-looks-as-it-does-when-selected">[Unreleased] - 2026-11-30 - WEB APP: AN UNSELECTED SCENARIO KEEPS ITS GLOBAL SOLVE AND LOOKS AS IT DOES WHEN SELECTED<a class="headerlink" href="#unreleased-2026-11-30-web-app-an-unselected-scenario-keeps-its-global-solve-and-looks-as-it-does-when-selected" title="Permanent link">&para;</a></h2>
 <p><strong>The rule.</strong> A scenario that is not selected is drawn exactly as it looks when selected on the same page, on every chart:
 growth and rate charts, % vs base, the price-level charts, the fiscal and external charts and the World panel. On a

@@ -588,6 +588,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#exchange-rate-valuation-of-foreign-currency-debt-turkiye-mexico-hungary-colombia-indonesia-south-africa-brazil" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exchange-rate valuation of foreign-currency debt (Türkiye, Mexico, Hungary, Colombia, Indonesia, South Africa, Brazil)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#export-to-the-imf-debt-dynamics-tool-the-ddt-button" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Export to the IMF Debt Dynamics Tool (the DDT button)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#even-coupon-effi-for-coupon-lumpy-blocs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1301,6 +1323,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#exchange-rate-valuation-of-foreign-currency-debt-turkiye-mexico-hungary-colombia-indonesia-south-africa-brazil" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exchange-rate valuation of foreign-currency debt (Türkiye, Mexico, Hungary, Colombia, Indonesia, South Africa, Brazil)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#export-to-the-imf-debt-dynamics-tool-the-ddt-button" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Export to the IMF Debt Dynamics Tool (the DDT button)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#even-coupon-effi-for-coupon-lumpy-blocs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1556,7 +1600,10 @@ implemented as the IMF FPP/DSA debt-dynamics recursion.</p>
 </table>
 <p>The <strong>debt recursion is the IMF DSA / DDT–DDT_GFN equation</strong> — same <code>(1+i)/(1+gⁿ)</code> snowball, same SFA
 term, same primary-vs-overall-balance distinction and sign convention (primary balance positive =
-surplus). Both frameworks require debt service to use the <strong>effective average rate on the stock</strong>, not
+surplus). This holds exactly for debt in local currency (checked on the DDT's own example to 7e-15). The DDT
+also has an exchange-rate valuation term for foreign-currency debt (<code>Baseline!L68</code>); in GMAPS that term sits
+inside the SFA, except for the seven economies described under "Exchange-rate valuation of
+foreign-currency debt" below. Both frameworks require debt service to use the <strong>effective average rate on the stock</strong>, not
 the policy/market rate — hence we estimate <code>EFFI</code> rather than reusing the 2Y.</p>
 <h2 id="the-debt-recursion-precisely">The debt recursion, precisely<a class="headerlink" href="#the-debt-recursion-precisely" title="Permanent link">&para;</a></h2>
 <p>This section pins the exact arithmetic the accounting module runs, so the manual and the code never
@@ -1591,9 +1638,11 @@ wired into the production forecast flow</strong> (the band/forecast path goes ex
   (<code>idx.debtService</code>, % of GDP) — when present that <strong>is</strong> the endogenous interest and the effective
   rate is backed out of it — but <code>idx.debtService</code> is <strong>not</strong> in the deployed <code>fiscal_meta.json</code> of
   any bloc, so the live path takes the effective-rate branch.</li>
-<li><strong>stock-flow adjustment</strong> <code>SFA</code> (<code>idx.sfa</code>, % of GDP annual ratio) — read per-quarter off the level
-  path when an <code>SFA</code> column is estimated, so the debt projection carries the deficit–debt discrepancy
-  forward <em>with its own dynamics and bands</em>; otherwise a constant <code>sfaDefault</code> (or zeros).</li>
+<li><strong>stock-flow adjustment</strong> <code>SFA</code> (<code>idx.sfa</code>, % of GDP annual ratio): estimated and forecast as its own
+  column, with its own chart and bands, but the debt projection does <strong>not</strong> read that column. The
+  roll-forward adds the constant <code>sfaDefault</code> (the mean of the SFA outside the COVID quarters) every
+  quarter; see "SFA closure and the inverse map". For the seven economies with exchange-rate valuation
+  data the constant is the mean of the SFA net of valuation, and the valuation term is added separately.</li>
 <li><strong>nominal GDP growth</strong> <code>gⁿ</code> — built from the level path as
   <code>gNomQ = Δ(real-GDP 100·log) + Δ(deflator 100·log)</code> (% per <strong>quarter</strong>), i.e.
   <code>((levelPaths[t][idx.gdp] − prev[idx.gdp]) + (levelPaths[t][idx.deflator] − prev[idx.deflator]))/100</code>
@@ -1644,6 +1693,351 @@ converge).</p>
 <p>The exact quarterly convention here is <strong>pinned by the historical back-cast test</strong> (reconstructed
 debt/GDP vs observed; fixture <code>app/src/__tests__/fixtures/us_fiscal_backcast.json</code>) — the identity
 error is ≈ 0 except for the modelled SFA, exactly the consistency check both CBO and FPP demand.</p>
+<h2 id="exchange-rate-valuation-of-foreign-currency-debt-turkiye-mexico-hungary-colombia-indonesia-south-africa-brazil">Exchange-rate valuation of foreign-currency debt (Türkiye, Mexico, Hungary, Colombia, Indonesia, South Africa, Brazil)<a class="headerlink" href="#exchange-rate-valuation-of-foreign-currency-debt-turkiye-mexico-hungary-colombia-indonesia-south-africa-brazil" title="Permanent link">&para;</a></h2>
+<p><em>Pilot for Türkiye and Mexico on 8 December 2026; extended to seven economies with a re-estimation of the 35-economy
+GVAR on 9 December 2026; on the websites since 10 December 2026 (app 4.3.0, data pack <code>2026Q2-reest-20261209-fxval</code>). It follows the audit of GMAPS against the IMF
+Debt Dynamics Tool (DDT).</em></p>
+<p><strong>What was missing.</strong> The SFA is the exact residual of the recursion, so everything that moves debt and is not
+interest, growth or the primary balance is inside it. For a government that borrows in foreign currency the
+largest such item is the revaluation of that debt when the currency moves. Because the projection adds a
+constant SFA, a depreciation scenario could not raise debt through this channel.</p>
+<p><strong>The term.</strong> With <code>alpha</code> the foreign-currency share of the debt stock (a fraction), <code>d</code> debt over GDP in
+percent, <code>eps_t</code> the depreciation of the local currency over the quarter (a fraction, positive for a
+depreciation) and <code>gⁿ_t</code> the quarterly nominal growth of the recursion:</p>
+<div class="highlight"><pre><span></span><code>val_t       = alpha₋₁ · d₋₁ · eps_t / (1 + gⁿ_t/100)          pp of GDP, this quarter
+SFA_other_t = SFA_t − 4 · val_t                                % of GDP, annualised, like SFA
+d_t         = d₋₁(1+i_t/400)/(1+gⁿ_t/100) − pb_t/4 + val_t + SFA_other_t/4
+</code></pre></div>
+<p><code>val_t</code> is the principal part of the DDT's exchange-rate row (<code>Baseline!L68</code>) in quarterly units. The
+interest part of that row is already in <code>EFFI</code>, which is interest paid over lagged debt. The DDT's separate
+intra-year term (<code>L72</code>) stays in <code>SFA_other</code>. <code>SFA_other + 4·val = SFA</code> to machine precision.</p>
+<p><strong>History (pipeline).</strong> The split series are <code>pipeline/country_rawdata/fiscal_valuation_&lt;CC&gt;.json</code>. For Türkiye and
+Mexico they come from <code>pipeline/sources/build_fiscal_valuation.py</code>, which rebuilds the fiscal block from the vintage
+of the shipped panel, refuses to continue unless the rebuilt SFA equals the shipped one, and fetches the inputs
+declared in the registry under <code>fiscal.valuation</code>. The other five were built by the same arithmetic in MATLAB
+(<code>gmaps-review-2026-12/fxval_all</code>, outside the repository), which first reproduced the two pilot files from their raw inputs to 2.1e-13; their
+debt and nominal GDP reproduce the panel SFA to better than 5e-13. <code>pipeline/sources/write_fxval_meta.py</code> writes the
+<code>fxValuation</code> block of each <code>fiscal_meta_&lt;CC&gt;.json</code> from these files. Nothing is filled or spliced.</p>
+<p><code>alpha</code> is foreign-currency debt (World Bank/IMF QPSD, by currency of denomination, unless stated) over the fiscal
+block's own debt stock, so that <code>alpha · d</code> is foreign-currency debt over GDP. The exchange rate is the BIS
+end-of-quarter rate (<code>WS_XRU</code>) against one debt currency per economy.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Split window (quarters used, after the withheld COVID quarters)</th>
+<th>Panel SFA quarters kept</th>
+<th><code>alpha</code>, last observed</th>
+<th>Debt currency</th>
+<th>Variance, SFA to SFA_other</th>
+<th>Correlation with depreciation, SFA to SFA_other</th>
+<th>Mean SFA_other</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Türkiye</td>
+<td>2017Q1 to 2026Q1 (33)</td>
+<td>33 of 74</td>
+<td>51.0% (2026Q1)</td>
+<td>USD, assumed</td>
+<td>76.6 to 23.4</td>
+<td>0.81 to −0.06</td>
+<td>0.53</td>
+</tr>
+<tr>
+<td>Mexico</td>
+<td>2001Q4 to 2026Q1 (94)</td>
+<td>94 of 94</td>
+<td>16.8% (2026Q1)</td>
+<td>USD, assumed</td>
+<td>8.06 to 6.45</td>
+<td>0.46 to 0.04</td>
+<td>0.37</td>
+</tr>
+<tr>
+<td>Hungary</td>
+<td>2000Q1 to 2026Q1 (101)</td>
+<td>101 of 101</td>
+<td>33.0% (2026Q1)</td>
+<td>EUR (Eurostat)</td>
+<td>84.8 to 55.0</td>
+<td>0.57 to 0.12</td>
+<td>0.14</td>
+</tr>
+<tr>
+<td>Colombia</td>
+<td>2008Q2 to 2025Q3 (66)</td>
+<td>66 of 75</td>
+<td>25.6% (2026Q1)</td>
+<td>USD (IDS)</td>
+<td>37.5 to 20.0</td>
+<td>0.67 to 0.11</td>
+<td>0.46</td>
+</tr>
+<tr>
+<td>Indonesia</td>
+<td>2015Q4 to 2025Q3 (36)</td>
+<td>36 of 36</td>
+<td>29.5% (2025Q4)</td>
+<td>USD (IDS)</td>
+<td>7.25 to 6.04</td>
+<td>0.41 to −0.11</td>
+<td>0.98</td>
+</tr>
+<tr>
+<td>South Africa</td>
+<td>2010Q2 to 2024Q2 (53)</td>
+<td>53 of 74</td>
+<td>10.6% (2024Q2)</td>
+<td>USD (IDS)</td>
+<td>15.9 to 12.2</td>
+<td>0.50 to 0.20</td>
+<td>0.34</td>
+</tr>
+<tr>
+<td>Brazil</td>
+<td>2012Q2 to 2026Q2 (53)</td>
+<td>53 of 53</td>
+<td>4.5% (2026Q2)</td>
+<td>USD (IDS)</td>
+<td>29.3 to 26.4</td>
+<td>0.28 to 0.06</td>
+<td>−0.01</td>
+</tr>
+</tbody>
+</table>
+<p>Statistics exclude 2020Q2 to 2020Q4 and each economy's own withheld COVID quarters. Points on the data:</p>
+<ul>
+<li><em>Denominator.</em> Where the QPSD total differs from the block's stock, taking the share over the block's stock assumes
+  the difference is local-currency debt: Türkiye (QPSD 11 to 22 percent higher), South Africa (7 to 28 percent
+  higher), Colombia (−10 to +24 percent) and Indonesia (−13 to +7 percent). For Türkiye this reading rests on two facts:
+  the share is continuous across the 2016 break, and with the block's stock as denominator the residual has no slope
+  left on the valuation term (−0.03), while with the QPSD total a slope of 0.12 remains.</li>
+<li><em>Mexico, classification.</em> SHCP splits by market of issue (internal, external), not by currency. The QPSD reports the
+  same amount as foreign-currency debt, within 1 million pesos over 2008Q1 to 2026Q1.</li>
+<li><em>Debt currency.</em> For Türkiye and Mexico the US dollar is the pilot's declared assumption (IDS external public debt,
+  a narrower perimeter, is 78.5 and 88.8 percent dollar in 2024). For Colombia, Indonesia, South Africa and Brazil
+  the IDS shares are the evidence that the dollar is the main currency. Hungary's foreign-currency debt is all in euro
+  in every year 1999 to 2025 (Eurostat <code>gov_10dd_dcur</code>); the forint/euro rate is the cross of two BIS dollar rates.</li>
+<li><em>Not covered.</em> Costa Rica (debt currency not established from a source), Thailand (share below 1.7 percent),
+  Poland, Denmark and Norway (material foreign-currency debt, but no quarterly currency split on the block's
+  perimeter: Eurostat's is annual and starts in 2020 or 2021), Sweden (QPSD perimeter does not match), and the
+  economies without a foreign-currency series. Their SFA keeps the valuation inside it.</li>
+</ul>
+<p><strong>Estimation on SFA_other.</strong> For the seven economies the model's SFA column is <code>SFA_other</code>; every other input of the
+35-economy GVAR is the October 2026 production panel, byte for byte, and the estimator, flags and weights are those of
+the October run. <code>SFA_other</code> is missing outside the split window, where the sampler draws it like any other missing
+observation: this shortens the observed fiscal sample for Türkiye (33 of 74 quarters), South Africa (53 of 74) and
+Colombia (66 of 75). <code>fiscal_meta.json</code> flags these economies with <code>fxValuation.sfaColumnIsOther</code>, so that rolling the
+debt seed forward (<code>roll_d0_forward.mjs</code>) adds the valuation, and the quarterly data shift (<code>refresh-quarter.mjs</code>)
+leaves a new quarter's SFA to the completion instead of writing the raw residual into the <code>SFA_other</code> column.</p>
+<p>The re-estimated models fit the seven SFA columns better: residual s.d. against the October models Türkiye 0.45,
+Colombia 0.61, South Africa 0.73, Hungary 0.84, Mexico 0.86, Indonesia 0.87, Brazil 0.99. Two costs were accepted by
+the author. Türkiye's money-market rate fits worse (residual s.d. +12 percent), because <code>SFA_other</code> is observed only
+from 2017. Sweden's model changed although its data did not: the final hyperparameter pass of the estimator gave a
+posterior-mean lambda of 0.487 against 0.775 in October, which raises its residual s.d. by 6 to 14 percent and removes
+its explosive root (Costa Rica's lambda moved too, 1.288 to 1.013, within the fit limit). The coupled operator stays
+contractive (rho(M) 0.973; live 0.972).</p>
+<p><strong>Projection (app).</strong> <code>computeFiscalBlock</code> and <code>requiredPrimaryBalance</code> carry the term when the economy's
+<code>fiscal_meta.json</code> has an <code>fxValuation</code> block (<code>fiscalProjectionOf</code> in <code>fiscalAccounting.ts</code>); every call site that
+rolls debt passes it. The constant is <code>sfaOtherDefault</code>, the mean of <code>SFA_other</code> outside the COVID quarters, in place
+of <code>sfaDefault</code>. Two declared assumptions:</p>
+<ul>
+<li><code>alpha</code> is held at its last observed value over the forecast. For South Africa that value dates from 2024Q2.</li>
+<li>The model has no bilateral exchange rate. The depreciation is read off the scenario path of the effective-rate index
+  <code>NEER_&lt;CC&gt;</code> (a rise is an appreciation): <code>eps_t = exp(−Δ NEER_t/100) − 1</code>. The index is a quarterly mean of a
+  basket; the historical term uses the end-of-quarter rate against the debt currency. How closely the proxy tracks it
+  on history, over the statistics quarters (review script <code>gmaps-review-2026-12/fiscal-fx-live/routeB/code/neer_proxy_check.m</code>, outside the repository;
+  outside the repository):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Quarters</th>
+<th>Correlation, proxy with bilateral end-of-quarter depreciation</th>
+<th>Variance of SFA net of the bilateral term</th>
+<th>Variance of SFA net of the proxy term</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Türkiye</td>
+<td>33</td>
+<td>0.59</td>
+<td>23.4</td>
+<td>39.6</td>
+</tr>
+<tr>
+<td>Mexico</td>
+<td>93</td>
+<td>0.68</td>
+<td>6.51</td>
+<td>7.16</td>
+</tr>
+<tr>
+<td>Hungary</td>
+<td>100</td>
+<td>0.62</td>
+<td>55.5</td>
+<td>69.9</td>
+</tr>
+<tr>
+<td>Colombia</td>
+<td>66</td>
+<td>0.60</td>
+<td>20.0</td>
+<td>34.2</td>
+</tr>
+<tr>
+<td>Indonesia</td>
+<td>36</td>
+<td>0.10</td>
+<td>6.04</td>
+<td>7.17</td>
+</tr>
+<tr>
+<td>South Africa</td>
+<td>53</td>
+<td>0.41</td>
+<td>12.2</td>
+<td>14.5</td>
+</tr>
+<tr>
+<td>Brazil</td>
+<td>52</td>
+<td>0.53</td>
+<td>26.5</td>
+<td>29.3</td>
+</tr>
+</tbody>
+</table>
+<p>The sample also requires a proxy value, so it can be a quarter shorter than in the table above and the variances
+  differ slightly (Mexico 6.51 against 6.45, Hungary 55.5 against 55.0).</p>
+<p>Much of the gap is timing within the quarter, not the basket: in the pilot, the proxy tracked the quarterly-average
+  dollar depreciation closely (correlation 0.94 for Türkiye and 0.98 for Mexico), and the average and end-of-quarter
+  dollar rates correlate loosely with each other (0.69 and 0.63). Indonesia is the exception: there the effective
+  rate is a poor guide to the rupiah-dollar rate on history, and its valuation term in a scenario should be read with
+  that in mind.</p>
+<p>Every economy without <code>fxValuation</code> takes the old expressions; on the inputs of the previous version their fiscal
+outputs are bit-identical to it (<code>fiscal-golden-main.test.ts</code>, all 41 economies on main's frozen inputs).</p>
+<p><strong>Scope.</strong> Inflation indexation of principal, bond-price revaluation, moves of currencies other than the main one,
+and the DDT's intra-year term remain in <code>SFA_other</code>.</p>
+<h2 id="export-to-the-imf-debt-dynamics-tool-the-ddt-button">Export to the IMF Debt Dynamics Tool (the DDT button)<a class="headerlink" href="#export-to-the-imf-debt-dynamics-tool-the-ddt-button" title="Permanent link">&para;</a></h2>
+<p><em>Added 9 December 2026; on the websites since 10 December 2026 (app 4.3.0).</em> The <strong>DDT</strong> button of the scenario bar writes the forecast of the economy on
+screen as an input table for the IMF Debt Dynamics Tool (DDT1.xlsm), in the layout of the IET "DDT GFN input"
+workbook: one sheet per economy, rows 6 to 22 the DDT's input variables, row 5 the years, "First Year of Projection"
+in L4. The table can be pasted into the DDT's input block as it stands. The code is
+<code>app/src/lib/export/ddtExport.ts</code>; the tests are <code>app/src/__tests__/export/ddt-export.test.ts</code>.</p>
+<p><strong>The layout is data.</strong> Since 4.3.0 the sheet layout, the row map, the labels and every note come from the data pack
+(<code>ddt/ddt_gfn_layout.json</code>, <code>DATA_SCHEMA.md</code> §9.2); the platform computes only the values of the row keys below and
+fills the file's templates. A changed DDT layout ships as a data update (<code>UPDATE_MANUAL.md</code> §7.8). On a pack without
+the file the DDT button is disabled. The move reproduced the earlier workbook exactly: for all 41 fiscal economies the
+sheet grid, the notes, the check rows and the launch-debt text are identical before and after; <code>ddt-layout.test.ts</code>
+shows that a shifted layout moves the values without a code change, and that a layout the platform cannot read is
+refused with the reason.</p>
+<p><strong>Sheets.</strong> <code>&lt;Country&gt;_GFN</code> holds the scenario on screen and <code>&lt;Country&gt;_GFN_baseline</code> the baseline; when no scenario
+is set, or the scenario equals the baseline, <code>&lt;Country&gt;_GFN</code> holds the baseline alone. The paths are those the charts
+draw (with the display settings in use, such as the steady-state anchor), over the whole forecast: in the 3-year view
+the export still covers every year the forecast reaches, for the scenario as for the baseline. Two more sheets follow: <code>GMAPS_check</code>, the debt check below, and <code>GMAPS_notes</code>, with the
+declared proxies, the blank rows and the provenance (GMAPS version, data pack, export time).</p>
+<p><strong>Years.</strong> The first projection year is the calendar year of the first forecast quarter. A year is filled only if
+the forecast covers it to Q4; later years stay blank, with no extrapolation. History columns are blank, except for the
+launch cells of the year before the first projection year, which the DDT needs: debt, guarantees, and for an economy
+with a measured foreign-currency share, the share and the exchange rate. With the current pack (history to 2026Q2,
+20 forecast quarters) the first projection year is 2026 and 2026 to 2030 are filled. Values for 2026 combine the
+published quarters with the forecast ones.</p>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>DDT variable</th>
+<th>How GMAPS fills it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>debt</td>
+<td>the launch year only, the DDT's starting stock: the DDT projects debt itself from the other rows, and GMAPS's own year-end debt (debt/GDP at Q4, from the same quarterly roll as the debt chart) is on <code>GMAPS_check</code>. Launch year: for the seven economies with exchange-rate valuation, the published debt/GDP at Q4 of that year where the fiscal block's debt series has it (all but South Africa); otherwise the debt seed, rolled back over the history quarters of the first projection year with the identity (the inverse of the forward roll of the seed)</td>
+</tr>
+<tr>
+<td>7, 8</td>
+<td>guarantees</td>
+<td>0 (declared: GMAPS debt has no separate guarantee stock)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>foreign-currency share</td>
+<td>economies with exchange-rate valuation and a published bilateral rate: the published share through its last quarter, then held, as in the projection. Otherwise blank, never 0, so the DDT treats the debt as local currency</td>
+</tr>
+<tr>
+<td>10, 11</td>
+<td>exchange rate, average and end of period</td>
+<td>the same economies: the published end-of-quarter rate (BIS) through its last quarter, then chained with the model's effective-rate index (the projection's proxy). The average rate equals the end-of-period rate (declared), which switches off the DDT's intra-year term; GMAPS has none</td>
+</tr>
+<tr>
+<td>12, 13</td>
+<td>effective interest rate, local and foreign currency</td>
+<td>interest paid during the year over debt at the end of the previous year, from the quarterly roll. GMAPS does not split interest by currency, so both rows carry it (declared)</td>
+</tr>
+<tr>
+<td>14, 15</td>
+<td>deflator inflation, real growth</td>
+<td>from annual sums of the quarterly levels</td>
+</tr>
+<tr>
+<td>16, 21, 22</td>
+<td>primary balance, revenue, expenditure</td>
+<td>Q4 values of the ratios (four-quarter sums over four-quarter nominal GDP), i.e. calendar-year ratios</td>
+</tr>
+<tr>
+<td>17</td>
+<td>other net debt-creating flows</td>
+<td>the residual that makes the DDT identity land exactly on GMAPS's year-end debt, given the other rows</td>
+</tr>
+<tr>
+<td>18, 19, 20</td>
+<td>amortization rates, foreign deflator inflation</td>
+<td>blank: GMAPS has no such series</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The debt check.</strong> <code>GMAPS_check</code> reports, per forecast year, GMAPS's debt, the DDT identity without row 17, the row-17
+residual, and GMAPS's own stock-flow terms over the year (the constant SFA and, where present, the valuation term
+next to the DDT's exchange-rate term). Row 17 differs from GMAPS's own SFA because of annual against quarterly
+compounding, the annual growth definitions and timing. GMAPS rolls debt every quarter with that quarter's
+four-quarter ratios, so when the primary balance changes sharply between two years part of the change reaches GMAPS's
+debt only in the following year, while the DDT applies the calendar-year balance in full. In Germany's default view (pack
+2026Q2-reest-20261209-fxval) the residual is 0.73 to 1.36 points a year over 2027 to 2030, against a constant SFA of
+0.62.</p>
+<p><strong>Verification.</strong>
+- The DDT identity as coded (<code>ddtStep</code>) reproduces the cached cells of the DDT's Macroland example: debt <code>Baseline!L9:M9</code>
+  to 1e-10 and the exchange-rate term <code>L68:M68</code> to 1e-12.
+- For every fiscal economy of the pack, the exported cells put through the DDT identity reproduce the debt of an
+  independent <code>computeFiscalBlock</code> run at Q4 of every filled year, to below 1e-9.
+- The back-rolled quarterly debt equals the published <code>d0_observed</code> at its quarter to 1e-9.
+- For Türkiye's FX rows the launch rate equals the published end-of-2025 rate and the launch share the published
+  share.
+- For the seven economies with exchange-rate valuation the launch debt equals the published end-of-2025 debt/GDP of
+  the economy's valuation history file (<code>fiscal_valuation_&lt;CC&gt;.json</code>) where it covers that quarter. South Africa's
+  file carries debt only to 2024Q2 (it was built from an earlier staging of the BIS general-government series), so
+  its launch debt is the back-roll of the debt seed, which starts from the published BIS ratio of 2026Q1 (78.8
+  percent). The BIS series itself has 79.0 percent for 2025Q4 (vintage of 8 October 2026); using it needs that file
+  rebuilt and a new pack. The DDT identity
+  from it lands on GMAPS's year-end debt. Why the published value: the back-roll follows the projection's conventions
+  (the held share, the effective-rate proxy, the model's SFA_other column, imputed outside the split window), which
+  missed the published ratio by up to 0.84 points (Colombia); the difference is carried in row 17 of 2026 and stated
+  in <code>GMAPS_notes</code>.
+- In a local browser build (pack 2026Q2-reest-20261209-fxval), for the seven economies, Poland and Germany: the
+  year-end debt of the downloaded workbook equals the debt chart's baseline at every Q4, and the DDT identity rolled
+  over the workbook's own cells from the launch debt lands on it exactly.
+- A scenario through the button (local browser build): Türkiye with its effective exchange rate pinned 10 percent
+  lower in 2026Q3 (session import, nothing else set) gives two sheets, scenario and baseline; each path's year-end
+  debt equals the matching chart line at every Q4; the DDT identity closes exactly on both sheets; both launch from
+  the published end-2025 debt (23.66); the exported end-2026 lira-dollar rate is 9.5 percent weaker than in the
+  baseline and debt 0.57 points higher (0.44 after "Solve full GVAR", repeated there with the same checks).</p>
 <h2 id="even-coupon-effi-for-coupon-lumpy-blocs">Even-coupon EFFI for coupon-lumpy blocs<a class="headerlink" href="#even-coupon-effi-for-coupon-lumpy-blocs" title="Permanent link">&para;</a></h2>
 <p>For most economies interest is paid smoothly enough that the quarterly <code>EFFI</code> is well-behaved. Eight of
 the wider (RoW) fiscal blocs, however, pay interest on an <strong>annual/semiannual coupon calendar</strong> — one or

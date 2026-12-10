@@ -992,6 +992,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#92-ddtddt_gfn_layoutjson-the-ddt-exports-layout-data-not-platform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 ddt/ddt_gfn_layout.json — the DDT export's layout (data, not platform)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1827,6 +1838,17 @@
     <span class="md-ellipsis">
       
         9.1 external_meta.json — external-accounts satellite (47 economies)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-ddtddt_gfn_layoutjson-the-ddt-exports-layout-data-not-platform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 ddt/ddt_gfn_layout.json — the DDT export's layout (data, not platform)
       
     </span>
   </a>
@@ -3125,6 +3147,11 @@ reads from the level path (<code>computeFiscalBlock</code> in <code>fiscalAccoun
 <td>default stock-flow adjustment (% of GDP) used by the app's debt projection — the historical mean of the SFA, excluding the COVID quarters</td>
 </tr>
 <tr>
+<td><code>fxValuation</code></td>
+<td>object</td>
+<td><strong>TR, MX, HU, CO, ID, ZA, BR (Dec 2026, re-estimation on SFA_other; since app 4.3.0).</strong> Exchange-rate valuation of foreign-currency debt: <code>alpha</code> (foreign-currency share of debt, a fraction, last observed), <code>alphaQuarter</code>, <code>sfaOtherDefault</code> (mean SFA net of valuation outside 2020Q2-Q4, used in place of <code>sfaDefault</code>), <code>fxVar</code> (the id of the exchange-rate index, found by id at run time; <code>pack-verify</code> check [9] fails a pack whose <code>spec.json</code> lacks it, since the projection would then drop the valuation), <code>debtCurrency</code>, <code>window</code> (the quarters of the split), <code>sfaColumnIsOther</code> (<code>true</code>: the model's SFA column holds SFA_other, so <code>roll_d0_forward.mjs</code> adds the valuation when it rolls the seed and <code>refresh-quarter.mjs</code> leaves a new quarter's SFA null for the completion), <code>fxEopUnit</code>, <code>recent</code> (<code>quarters</code>, <code>alpha</code>, <code>fxEop</code>, <code>debt</code>: the last eight quarters with a published end-of-quarter bilateral rate, with the published share and the fiscal block's published debt/GDP, null where unpublished; read only by the DDT export for its launch cells), <code>note</code>. Written by <code>pipeline/sources/write_fxval_meta.py</code> from <code>pipeline/country_rawdata/fiscal_valuation_&lt;CC&gt;.json</code>; re-run it after any rebuild of the split. Absent for every other economy, whose projection is unchanged. See <code>fiscal-block-methodology.md</code></td>
+</tr>
+<tr>
 <td><code>idx</code></td>
 <td>object</td>
 <td>column indices into the level path (<code>spec</code>/<code>*_levels</code> column order)</td>
@@ -3301,6 +3328,97 @@ the Oct 2026 data inserted <code>DEFL_&lt;CC&gt;</code> ahead of the exchange ra
 index pointed at house prices, unemployment or a bond yield until it was fixed by id (no
 numerical effect, because <code>fxShare</code> = 0; <code>docs/reest-2026/REVIEW.md</code> §6).</p>
 <hr />
+<h3 id="92-ddtddt_gfn_layoutjson-the-ddt-exports-layout-data-not-platform">9.2 <code>ddt/ddt_gfn_layout.json</code> — the DDT export's layout (data, not platform)<a class="headerlink" href="#92-ddtddt_gfn_layoutjson-the-ddt-exports-layout-data-not-platform" title="Permanent link">&para;</a></h3>
+<p><strong>Since pack 2026Q2-reest-20261209-fxval; read by GMAPS ≥ 4.3.0.</strong> The layout of the DDT button's workbook: the IMF
+Debt Dynamics Tool input table in the IET "DDT GFN input" layout. The platform (<code>app/src/lib/export/ddtExport.ts</code>)
+computes the values of seventeen row keys; this file says where they go and what the sheet says (author's decision,
+10 Dec 2026: "treat the DDT as data"). A new DDT layout therefore ships as a data or update pack, without a new GMAPS
+version. Hand-maintained (like <code>cookbook/cookbook.json</code>); hashed in the manifest like every data file; read at each
+export through <code>dataManifest</code> (<code>app/src/lib/data/ddtLayoutLoader.ts</code>).</p>
+<table>
+<thead>
+<tr>
+<th>key</th>
+<th>type</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>schema</code></td>
+<td>string</td>
+<td><code>gmaps-ddt-layout/&lt;major&gt;</code>; this GMAPS reads major 1 and refuses any other</td>
+</tr>
+<tr>
+<td><code>title</code>, <code>source</code>, <code>about</code></td>
+<td>string</td>
+<td>what the layout is, where it comes from, how it is read; <code>title</code> (with <code>schema</code>) is written on the notes sheet as provenance, <code>source</code> and <code>about</code> document the file only</td>
+</tr>
+<tr>
+<td><code>sheet.name</code>, <code>sheet.nameOtherPath</code></td>
+<td>template</td>
+<td>sheet names: the path on screen, and a further path (<code>{countryName}</code>, <code>{pathLabel}</code>)</td>
+</tr>
+<tr>
+<td><code>sheet.cells</code></td>
+<td><code>[{cell, text}]</code></td>
+<td>fixed cells by A1 reference (title, country, "First Year of Projection", the year-row label); <code>text</code> may use <code>{countryName}</code></td>
+</tr>
+<tr>
+<td><code>sheet.mergeTitleRows</code></td>
+<td>int[]</td>
+<td>rows (1-based) merged across the sheet</td>
+</tr>
+<tr>
+<td><code>sheet.labelColumn</code></td>
+<td>column</td>
+<td>where the row labels go</td>
+</tr>
+<tr>
+<td><code>sheet.years</code></td>
+<td><code>{row, firstColumn, before, after}</code></td>
+<td>the year row and the year columns: FirstYear − <code>before</code> … FirstYear + <code>after</code></td>
+</tr>
+<tr>
+<td><code>sheet.columnWidths</code></td>
+<td><code>{label, year}</code></td>
+<td>column widths (characters)</td>
+</tr>
+<tr>
+<td><code>rows</code></td>
+<td><code>[{key, row, label}]</code></td>
+<td>where each computed value goes: <code>key</code> one of <code>d guarLC guarFC alpha eAvg eEop iD iF pi g pb of amtD amtF piF pr pe</code> (<code>DDT_ROW_KEYS</code>); a layout may place any subset, each once, on rows below the year row</td>
+</tr>
+<tr>
+<td><code>texts</code></td>
+<td>object</td>
+<td><code>notesTitle</code>, <code>pasteInstruction</code>, the launch-debt sentences (<code>launchDebtPublished</code>, <code>launchDebtSeed</code>, <code>launchDebtRolledBack</code>, <code>launchDebtBlank</code>), <code>fxUnitFallback</code>, <code>debtCurrencyFallback</code></td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td><code>[{when?, text}]</code></td>
+<td>the numbered notes of the <code>GMAPS_notes</code> sheet, in order; <code>when</code> keeps a note only under a condition</td>
+</tr>
+</tbody>
+</table>
+<p>Templates: <code>{name}</code> is a value the platform supplies; <code>{?cond:text}</code> keeps text when the condition holds, <code>{!cond:text}</code>
+when it does not (<code>hasFx</code>, <code>valuedNoRate</code>, <code>notValued</code>, <code>gdpIsNominal</code>, <code>alphaQuarterKnown</code>, <code>launchSharePublished</code>,
+<code>fxAnchorKnown</code>, <code>backRollKnown</code>). Each field takes only the values the platform fills it with: <code>sheet.name</code> and
+<code>sheet.cells</code> <code>{countryName}</code>; <code>sheet.nameOtherPath</code> also <code>{pathLabel}</code>; <code>texts.notesTitle</code>, <code>texts.pasteInstruction</code>
+and <code>texts.debtCurrencyFallback</code> none; <code>texts.fxUnitFallback</code> <code>{debtCurrency}</code>; the launch-debt sentences and the notes
+<code>firstYear</code>, <code>launchYear</code>, <code>lastFilledYear</code>, <code>lastHist</code>, <code>firstForecast</code>, <code>lastForecast</code>, <code>launchQuarter</code>,
+<code>launchRollFrom</code>, <code>backRolled</code>, <code>sharePct</code>, <code>alphaQuarter</code>, <code>fxUnit</code>, <code>fxAnchor</code>, <code>fxVar</code>, <code>debtCurrency</code>, plus
+<code>launchDebtSource</code> in the notes and <code>backRollDiff</code> in <code>launchDebtPublished</code>. A value that exists only for some economies
+may appear only where a condition guarantees it, inside <code>{?cond:...}</code> or in a note whose <code>when</code> is that condition:
+<code>backRolled</code> and <code>backRollDiff</code> (<code>backRollKnown</code>), <code>alphaQuarter</code> (<code>alphaQuarterKnown</code>), <code>fxUnit</code> (<code>hasFx</code>), <code>fxAnchor</code>
+(<code>fxAnchorKnown</code>), <code>fxVar</code> and <code>debtCurrency</code> (<code>hasFx</code> or <code>valuedNoRate</code>). The parser (<code>app/src/lib/export/ddtLayout.ts</code>,
+no imports, also run by <code>pack-verify</code> check [9]) refuses an unknown key, placeholder, condition or schema major, a value
+used where it may have none, a condition without its text, a key or row used twice, a fixed cell on a data row, a sheet
+beyond row 200 or column 100, and a <code>rows</code>, <code>notes</code> or <code>sheet.cells</code> that is not a list, so a layout it accepts can be
+filled for every economy; it says a newer GMAPS is needed where that is the reason; the export is then
+refused, never half-written. On a pack without the file the DDT button is disabled and says why. GMAPS's own sheets
+(<code>GMAPS_check</code>, <code>GMAPS_notes</code> provenance lines) stay in the platform: they report GMAPS's computation, not the DDT's
+layout.</p>
 <h2 id="10-weights_24blocjson-gvar-trade-weight-matrix-topology-source">10. <code>weights_24bloc.json</code> — GVAR trade-weight matrix &amp; topology source<a class="headerlink" href="#10-weights_24blocjson-gvar-trade-weight-matrix-topology-source" title="Permanent link">&para;</a></h2>
 <p>The single source of GVAR topology: the bloc list and the <strong>row-normalised
 bilateral trade-weight matrix</strong> that builds each bloc's trade-weighted stars and
@@ -3417,7 +3535,7 @@ solver recomputes rather than use a stale inverse.</p>
 <td><code>rhoSpectral</code></td>
 <td>number</td>
 <td>scalar</td>
-<td>spectral radius ρ(M) (the live <code>coupling_default.json.gz</code> reads <strong>0.971875</strong> &lt; 1; it moves with each refit — what matters is <code>&lt; 1</code>)</td>
+<td>spectral radius ρ(M) (the live <code>coupling_default.json.gz</code> reads <strong>0.973333</strong> &lt; 1; it moves with each refit — what matters is <code>&lt; 1</code>)</td>
 </tr>
 <tr>
 <td><code>M</code></td>
@@ -3446,7 +3564,7 @@ gvarSignature(raw)</code> <strong>and</strong> the request's pin-structure signa
 <span class="w">  </span><span class="nt">&quot;modelSig&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;US:40_4_20_3.685523e+0_0.000000e+0_7.607104e-2|EA:26_4_20_1.703399e+0_0.000000e+0_1.271297e-1|…&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;pinStructure&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;dim&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2180</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;rhoSpectral&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.971875</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;rhoSpectral&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.973333</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;M&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;… 2180 cols …&quot;</span><span class="p">],</span><span class="w"> </span><span class="s2">&quot;… 2180 rows …&quot;</span><span class="w"> </span><span class="p">],</span>
 <span class="w">  </span><span class="nt">&quot;invImM&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;… 2180 cols …&quot;</span><span class="p">],</span><span class="w"> </span><span class="s2">&quot;… 2180 rows …&quot;</span><span class="w"> </span><span class="p">]</span>
 <span class="p">}</span>
@@ -3462,8 +3580,8 @@ deploy on drift).</p>
 <p><strong>Spectral radius by panel size</strong> (context, not a contract): 6-bloc pilot
 ρ≈0.59; 24-bloc frozen-anchor ρ≈0.72–0.73 (<code>dim</code> 1380 = 23·3·20); 33-bloc
 endogenous-US ρ≈0.92–0.95 (<code>dim</code> 2060; artifacts of Jun–Sep 2026); the Sep 2026
-35-bloc model ρ=0.957724; <strong>the deployed Oct 2026 genuine-data re-estimation
-ρ=0.971875</strong> (<code>dim</code> 2180). The value moves with each refit; what is load-bearing is
+35-bloc model ρ=0.957724; the Oct 2026 genuine-data re-estimation
+ρ=0.971875; <strong>the deployed Dec 2026 re-run on SFA_other ρ=0.973333</strong> (<code>dim</code> 2180). The value moves with each refit; what is load-bearing is
 that it stays <code>&lt; 1</code> (<code>precompute_gvar_coupling.mjs</code> prints it; the maintainer checks it before
 shipping — the script does not stop on its own). Only the last figure
 describes the live artifact.</p>
