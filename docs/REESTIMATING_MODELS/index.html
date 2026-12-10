@@ -1639,9 +1639,11 @@ re-exports silently undid the July 2026Q1 shift and every chart was dated one qu
 <p>Operator guide: <a href="../UPDATE_MANUAL/"><code>UPDATE_MANUAL.md</code></a> §7.</p>
 </blockquote>
 <p>This is the operational runbook for <strong>re-estimating the GVAR macro blocs and rebuilding the fiscal
-block</strong>, then porting, verifying, and deploying. The platform today (the October 2026 re-estimation, pack <code>2026Q2-reest-20261008b</code>
-of 2026-10-08, live since 2026-11-08 as pack <code>2026Q2-reest-20261108-consistent</code>): an <strong>endogenous-US, 35-bloc GVAR</strong> estimated by an iterative GVAR-EM loop (coupling
-<code>ρ(M) = 0.971875</code>), the <strong>17 euro members</strong> estimated one at a time, and a <strong>4-variable fiscal block</strong> (with
+block</strong>, then porting, verifying, and deploying. The platform today (pack <code>2026Q2-reest-20261209-fxval</code>, live since
+2026-12-10: the October 2026 production run of 2026-10-08, re-run in December with the stock-flow adjustment of Türkiye,
+Mexico, Hungary, Colombia, Indonesia, South Africa and Brazil replaced by its part net of exchange-rate valuation,
+<code>SFA_other</code>; see <a href="../fiscal-block-methodology/"><code>fiscal-block-methodology.md</code></a>): an <strong>endogenous-US, 35-bloc GVAR</strong>
+estimated by an iterative GVAR-EM loop (coupling <code>ρ(M) = 0.973333</code>; October 0.971875), the <strong>17 euro members</strong> estimated one at a time, and a <strong>4-variable fiscal block</strong> (with
 an exact-residual SFA) in <strong>41 economies</strong>. Every panel is rebuilt from published sources with <strong>no fills</strong>,
 to 2026Q2. <strong>The ★ section below is the current procedure; §0–§6 keep the older detail</strong> and are marked
 where they differ.</p>
@@ -2275,9 +2277,9 @@ both files.</p>
 <p>The browser solves the cross-country fixed point <code>x = (I−M)⁻¹ d</code> from a <strong>pre-shipped</strong> coupling
 artifact. At this scale the in-browser inverse is many minutes — pre-shipping is mandatory, not an
 optimisation. With the <strong>endogenous US</strong> the artifact is the <strong>augmented</strong> (stars ++ US-global) operator.
-The dimension is <strong><code>#blocs·60 + 80</code></strong>: the shipped <strong>35-bloc</strong> artifact (pack <code>2026Q2-reest-20261008b</code>) is
-<strong>dim = 2180</strong> (<code>35·60 + 80</code>), <strong>ρ(M) = 0.971875</strong> (<code>rhoSpectral</code> in <code>coupling_default.json.gz</code>). (Earlier:
-33 blocs, dim 2060, ρ 0.945494; September 2026, 35 blocs, ρ 0.957724.) Read the live <code>dim</code>/<code>rhoSpectral</code> off the artifact header after regen
+The dimension is <strong><code>#blocs·60 + 80</code></strong>: the shipped <strong>35-bloc</strong> artifact (pack <code>2026Q2-reest-20261209-fxval</code>) is
+<strong>dim = 2180</strong> (<code>35·60 + 80</code>), <strong>ρ(M) = 0.973333</strong> (<code>rhoSpectral</code> in <code>coupling_default.json.gz</code>). (Earlier:
+33 blocs, dim 2060, ρ 0.945494; September 2026, 35 blocs, ρ 0.957724; October 2026, ρ 0.971875.) Read the live <code>dim</code>/<code>rhoSpectral</code> off the artifact header after regen
 (§4.1); what is load-bearing is that <code>ρ(M) &lt; 1</code>. Keyed to the data by <code>modelSig</code>.</p>
 <p>From <code>app/</code> (the script builds <code>M</code> in JS, then inverts <code>(I−M)</code> via MATLAB BLAS — the
 <code>invert_coupling.py</code> NumPy path is the no-MATLAB fallback). <strong>Use <code>vite-node</code>, not <code>node</code></strong> (the script
