@@ -2368,12 +2368,12 @@ topology). <strong>This page does not re-derive those — it links to them and a
 maintenance angle</strong>: the decision tree, the file-by-file edit map, the verification checks, and a
 troubleshooting table.</p>
 </blockquote>
-<p>The platform today (app 4.2.0, data pack <code>2026Q2-reest-20261108-consistent</code>, on both websites since 2026-11-08): <strong>52 economies =
+<p>The platform today (app 4.3.0, data pack <code>2026Q2-reest-20261209-fxval</code>, on both websites since 2026-12-10): <strong>52 economies =
 35 GVAR-coupled blocs</strong> (a fully <strong>endogenous US</strong> dominant unit + an <code>EA</code> aggregate + 33 Rest-of-World blocs,
 incl. <code>HK SG RO PE PH</code>) <strong>+ 17 euro-area member standalones</strong>. Russia, Argentina and Israel are no longer
 shipped. Every panel is rebuilt from its source registry (<code>pipeline/sources/registry/&lt;CC&gt;.json</code>) to the latest
 published quarter, <strong>2026Q2</strong>, with <strong>no fills of any kind</strong>: unpublished cells stay missing and the sampler
-draws them. Coupling <code>ρ(M) = 0.971875</code>. Live at the <code>/bvar-scenario</code> path of the academic website (GitHub
+draws them. Coupling <code>ρ(M) = 0.973333</code> (October 2026 0.971875; the December re-run on SFA_other moved it). Live at the <code>/bvar-scenario</code> path of the academic website (GitHub
 Pages, via the <code>matyasfarkas/starter-hugo-academic</code> Hugo Academic site) and at gmapsmodel.com (Netlify).</p>
 <blockquote>
 <p><strong>October 2026 — read this first.</strong> Several mechanics below predate 4.0.0 and the genuine-data
@@ -3335,7 +3335,7 @@ and inverse by hand, or swap the <code>execFileSync</code> call); see the troubl
 <p><strong>Verify the shipped artifact header</strong> (the file is gzipped — decompress to read it):</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;/home/farkas/github/BVAR Policy Calibration Tool/app&quot;</span>
 node<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;const z=require(&#39;zlib&#39;),fs=require(&#39;fs&#39;);const o=JSON.parse(z.gunzipSync(fs.readFileSync(&#39;public/data/bvar/gvar/coupling_default.json.gz&#39;)));console.log(&#39;dim&#39;,o.dim,&#39;rho&#39;,o.rhoSpectral,&#39;pin&#39;,JSON.stringify(o.pinStructure),&#39;sig&#39;,o.modelSig.slice(0,20))&quot;</span>
-<span class="c1"># shipped (Oct 2026, 35 blocs): dim 2180 (= 35*60+80) rho 0.971875 — read rho off the header (must be &lt; 1)</span>
+<span class="c1"># shipped (Dec 2026, 35 blocs): dim 2180 (= 35*60+80) rho 0.973333 — read rho off the header (must be &lt; 1)</span>
 </code></pre></div>
 <p>The maintained, automated equivalent (modelSig-fresh + inverse-is-inverse + ρ) is
 <code>gvar-coupling-artifact.test.ts</code>, run by <code>npx vitest run</code> (E).</p>
@@ -3375,14 +3375,19 @@ node<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;con
 <td>0.957724</td>
 </tr>
 <tr>
-<td><strong>35-bloc endogenous US, Oct 2026 genuine-data re-estimation (live)</strong></td>
+<td>35-bloc endogenous US, Oct 2026 genuine-data re-estimation</td>
+<td>2180</td>
+<td>0.971875</td>
+</tr>
+<tr>
+<td><strong>35-bloc endogenous US, Dec 2026 re-run on SFA_other (live)</strong></td>
 <td><strong>2180</strong></td>
-<td><strong>0.971875</strong></td>
+<td><strong>0.973333</strong></td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p><em>(History — the 33-bloc artifact; the live value is <code>0.971875</code>, row above.)</em> The then-deployed artifact's stored <code>rhoSpectral</code> was <strong><code>0.945494</code></strong> (eigendecomposition-exact; the
+<p><em>(History — the 33-bloc artifact; the live value is <code>0.973333</code>, row above.)</em> The then-deployed artifact's stored <code>rhoSpectral</code> was <strong><code>0.945494</code></strong> (eigendecomposition-exact; the
 pre-2026-07-17 field read <code>0.935044</code> from an under-converged power iteration — verified in
 <code>coupling_default.json.gz</code> — read it off the header per D3). Earlier builds read <code>0.8958</code> /
 <code>0.896156</code> and then <code>0.924041</code>; each re-estimation moves it slightly, and what is load-bearing is
@@ -3838,7 +3843,7 @@ them as such; do not present the affected outputs as fully validated.</p>
    solves <code>x = (I−M)⁻¹d</code> either via the cached inverse or a Neumann fixed-point (<code>x ← d + Mx</code>, capped at
    <code>maxIt=2000</code>). There is <strong>no check that <code>ρ(M)&lt;1</code></strong>: a diverged fixed point (or a Neumann iteration that
    hit the cap without converging) returns a <strong>confident-wrong forecast with no warning</strong>. The shipped
-   artifact is stationary (<code>ρ=0.971875</code>), but a future re-estimation that pushed <code>ρ≥1</code> (e.g. disaggregating
+   artifact is stationary (<code>ρ=0.973333</code>), but a future re-estimation that pushed <code>ρ≥1</code> (e.g. disaggregating
    the euro members) would not be caught here. Fix: assert <code>ρ&lt;1</code> / Neumann convergence and surface a
    divergence warning.</li>
 <li><strong>Conditional-forecast band uses the FILTERED (not DK-smoothed) covariance.</strong> The conditional band

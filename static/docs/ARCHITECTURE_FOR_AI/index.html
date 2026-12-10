@@ -1736,11 +1736,12 @@ SHA-256 and size and dates every economy. The tool reads every data file through
 data is compiled in except the list of economies the UI knows. A new pack (a quarterly data shift or a
 re-estimated model) therefore needs no new app version: the web build serves whatever pack it was
 built with, and the desktop app reads an update pack dropped into its data folder. See §2a. The live
-pack is <code>2026Q2-reest-20261108-consistent</code> (app 4.2.0, both sites since 8 Nov 2026): the Oct 2026 genuine-data
-re-estimation <code>2026Q2-reest-20261008b</code> (data to 2026Q2) with the later corrections listed in <code>CHANGELOG.md</code> (world GDP
-weights over the 35 coupled blocs, the <code>dsge/opp/</code> optimal-move tables, 21 replaced DSGE response files,
-<code>inflation_targets.json</code>, bands around their own line, and the consistent baseline of 4.2.0;
-deploy notes further down).</p>
+pack is <code>2026Q2-reest-20261209-fxval</code> (app 4.3.0, both sites since 10 Dec 2026): the Oct 2026 genuine-data
+re-estimation <code>2026Q2-reest-20261008b</code> (data to 2026Q2), re-run in December with the stock-flow adjustment of seven
+economies (TR MX HU CO ID ZA BR) net of exchange-rate valuation (<code>SFA_other</code>; <code>fiscal-block-methodology.md</code>), with the
+later corrections listed in <code>CHANGELOG.md</code> (world GDP weights over the 35 coupled blocs, the <code>dsge/opp/</code> optimal-move
+tables, 21 replaced DSGE response files, <code>inflation_targets.json</code>, bands around their own line, the consistent baseline
+of 4.2.0, and the DDT export layout <code>ddt/ddt_gfn_layout.json</code> of 4.3.0; deploy notes further down).</p>
 <p>The economic content is a <strong>three-layer methodology</strong>:</p>
 <ol>
 <li><strong>Conditioning</strong> — impose user paths on any BVAR variable; solve the conditional forecast with a
@@ -1769,7 +1770,7 @@ trade-weighted stars</strong> (0-based cols 37–39, <code>block:'row'</code>) <
 <strong>drives RoW AND receives RoW→US feedback</strong> through its own stars. The frozen-anchor code paths still
 exist (gated on <code>!US_ENDOGENOUS</code>) and stay byte-identical for legacy/US-less-stars data, but the live
 deployment runs the endogenous path. The closed form is solved on an <strong>augmented state</strong> (stars ++
-US-global deltas, <code>dim=2180</code>, ρ(M)=<strong>0.971875</strong> in the live artifact). See §5/§5a.</span></p>
+US-global deltas, <code>dim=2180</code>, ρ(M)=<strong>0.973333</strong> in the live artifact). See §5/§5a.</span></p>
 </blockquote>
 <p>The app ships <strong>52 economies</strong> in one compiled registry (<code>app/src/lib/data/countries.ts</code>; Argentina,
 Israel and Russia were dropped in 2026). <strong>35 of them are GVAR-coupled</strong> — the <strong>endogenous US bloc</strong>
@@ -2012,7 +2013,7 @@ RoW blocs to ≤1e-9, and a zero scenario yields zero RoW spillover.</span></p>
 <p>The scenario <strong>deviation</strong> is a linear fixed point <code>x = M·x + d</code> (baseline is data-driven, computed
 once). The engine solves it <strong>in closed form</strong> as <code>x = (I − M)⁻¹·d</code>. Under the live <strong>endogenous-US</strong>
 topology the state is <strong>augmented</strong> (RoW+US stars ++ the US-global deltas), so <code>dim</code> = <strong>2180</strong> and
-ρ(M) = <strong>0.971875 &lt; 1</strong> in the deployed artifact (pack <code>2026Q2-reest-20261008b</code>; see §5a for the
+ρ(M) = <strong>0.973333 &lt; 1</strong> in the deployed artifact (pack <code>2026Q2-reest-20261209-fxval</code>; 0.971875 in <code>2026Q2-reest-20261008b</code>; see §5a for the
 channel construction; the value moves with each refit — 0.957724 for the Sep 2026 model — and what is
 load-bearing is <code>&lt; 1</code>; a pre-2026-07-17 artifact field read 0.935044 from a power-iteration estimator
 that missed the complex dominant pair — corrected by eigendecomposition). <code>M</code> and its inverse come from the
@@ -3104,7 +3105,7 @@ carries the file:line detail; the short forms:</p>
    invertible <code>I−M</code>, so ρ must be checked explicitly) and reports <code>converged=false</code> when ρ ≥ 1; <code>runGvarSolve</code>
    treats ρ ≥ 1 (or a non-finite residual) as DIVERGED: it logs a console warning and does not cache the result
    (<code>solveGVARNetworkEndo</code>, <code>runGvarSolve.ts</code>). There is still <strong>no on-screen warning</strong>, so a refit
-   with ρ(M) ≥ 1 would show a wrong path to the user. ρ is shipped in the artifact (0.971875 in the deployed
+   with ρ(M) ≥ 1 would show a wrong path to the user. ρ is shipped in the artifact (0.973333 in the deployed
    pack) and must be checked when the coupling is rebuilt (§12a step 4).</li>
 <li><strong>Conditional band uses the FILTERED, not DK-smoothed, covariance.</strong> <code>conditionalForecast</code> returns the
    smoothed MEAN but the FILTERED variance, so the band is <strong>overstated</strong> for quarters that precede a

@@ -3612,7 +3612,7 @@ pin to <code>own-base + US-global-delta</code>. The compact state is therefore a
 <p>⚠️ <strong>Only a console-level <code>ρ(M) &lt; 1</code> divergence guard on the live solve (known issue #3).</strong> When the
 Neumann iteration does not converge, <code>solveGVARClosedFormEndo</code> computes ρ(M) and <code>runGvarSolve</code> treats
 ρ ≥ 1 as diverged: a console warning and no caching — but no on-screen warning. <code>ρ</code> is shipped in the
-artifact (0.971875 in the deployed pack). See
+artifact (0.973333 in the deployed pack). See
 <a href="#known-issues-limitations-flagged-for-fix-not-yet-fixed">Known issues #3</a>.</p>
 </blockquote>
 <h3 id="spectral-radius-by-panel-size">Spectral radius by panel size<a class="headerlink" href="#spectral-radius-by-panel-size" title="Permanent link">&para;</a></h3>
@@ -3643,8 +3643,8 @@ artifact (0.971875 in the deployed pack). See
 <td>0.957724</td>
 </tr>
 <tr>
-<td><strong>35-bloc, US endogenous, deployed Oct 2026 re-estimation (<code>dim</code> 2180)</strong></td>
-<td><strong>0.971875</strong> (live <code>coupling_default.json.gz</code>; moves with each refit and must stay <code>&lt; 1</code>)</td>
+<td><strong>35-bloc, US endogenous, Dec 2026 re-run of the Oct 2026 re-estimation on SFA_other (<code>dim</code> 2180)</strong></td>
+<td><strong>0.973333</strong> (live <code>coupling_default.json.gz</code>; October 0.971875; moves with each refit and must stay <code>&lt; 1</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -5419,7 +5419,7 @@ affected output.</p>
    relative tolerance <code>1e-10·(1+‖x‖)</code>. If it does not converge, <code>solveGVARClosedFormEndo</code> now computes
    ρ(M), and <code>runGvarSolve</code> treats ρ ≥ 1 (or a non-finite residual) as <strong>diverged</strong>: a console warning and
    no caching. But nothing tells the user on screen, so a refit with ρ ≥ 1 would still show a wrong path.
-   <code>ρ</code> is computed at export time and shipped in the artifact (0.971875 in the deployed pack); check it
+   <code>ρ</code> is computed at export time and shipped in the artifact (0.973333 in the deployed pack); check it
    when the coupling is rebuilt. Fix: surface the diverged flag in the UI (or refuse a coupling with
    <code>rhoSpectral ≥ 1</code> at load).</p>
 </li>

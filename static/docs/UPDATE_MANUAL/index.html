@@ -872,15 +872,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-installing-gmaps-420" class="md-nav__link">
+  <a href="#2-installing-gmaps-430" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Installing GMAPS 4.2.0
+        2. Installing GMAPS 4.3.0
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="2. Installing GMAPS 4.2.0">
+    <nav class="md-nav" aria-label="2. Installing GMAPS 4.3.0">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1148,6 +1148,17 @@
     <span class="md-ellipsis">
       
         7.7 Adding a data series to an economy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#78-changing-the-ddt-layout-data-no-new-app-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.8 Changing the DDT layout (data, no new app version)
       
     </span>
   </a>
@@ -1506,15 +1517,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-installing-gmaps-420" class="md-nav__link">
+  <a href="#2-installing-gmaps-430" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Installing GMAPS 4.2.0
+        2. Installing GMAPS 4.3.0
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="2. Installing GMAPS 4.2.0">
+    <nav class="md-nav" aria-label="2. Installing GMAPS 4.3.0">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1788,6 +1799,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#78-changing-the-ddt-layout-data-no-new-app-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.8 Changing the DDT layout (data, no new app version)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1958,14 +1980,15 @@
 <p><strong>How to keep GMAPS current: data updates, model updates, and new app versions.</strong>
 For two readers: <strong>users</strong> of the desktop app (sections 1–3) and the <strong>maintainer</strong> who produces updates
 (sections 4–9). Section 10 is a reference.</p>
-<p><em>Applies to GMAPS 4.0.0 and later. Last revised 2026-11-12. <strong>Websites and desktop:</strong> app 4.2.0 with data pack
-<code>2026Q2-reest-20261108-consistent</code> (data through 2026Q2). Both sites serve commit <code>4335ef0f</code> since 12 November 2026;
-the desktop release <code>desktop-v4.2.0</code> (12 November 2026) is built from <code>353af9ac</code>, which changes nothing in <code>app/</code>.</em></p>
+<p><em>Applies to GMAPS 4.0.0 and later. Last revised 2026-12-10. <strong>Websites:</strong> app 4.3.0 with data pack
+<code>2026Q2-reest-20261209-fxval</code> (data through 2026Q2) since 10 December 2026. <strong>Desktop:</strong> the release <code>desktop-v4.3.0</code>
+(10 December 2026) carries the same pack; the earlier <code>desktop-v4.2.0</code> (data pack <code>2026Q2-reest-20261108-consistent</code>)
+cannot take it (section 7.6).</em></p>
 <hr />
 <h2 id="contents">Contents<a class="headerlink" href="#contents" title="Permanent link">&para;</a></h2>
 <ol>
 <li><a href="#1-what-changed-in-40-in-one-page">What changed in 4.0, in one page</a></li>
-<li><a href="#2-installing-gmaps-420">Installing GMAPS 4.2.0</a></li>
+<li><a href="#2-installing-gmaps-430">Installing GMAPS 4.3.0</a></li>
 <li><a href="#3-updating-the-data-on-your-computer-users">Updating the data on your computer (users)</a></li>
 <li><a href="#4-the-ideas-behind-updates-maintainer">The ideas behind updates (maintainer)</a></li>
 <li><a href="#5-monthly-is-an-update-due">Monthly: is an update due?</a></li>
@@ -2009,19 +2032,21 @@ after a data shift, never after a model update.</p>
   It runs on every build and refuses to ship a mis-dated pack.</li>
 </ul>
 <hr />
-<h2 id="2-installing-gmaps-420">2. Installing GMAPS 4.2.0<a class="headerlink" href="#2-installing-gmaps-420" title="Permanent link">&para;</a></h2>
+<h2 id="2-installing-gmaps-430">2. Installing GMAPS 4.3.0<a class="headerlink" href="#2-installing-gmaps-430" title="Permanent link">&para;</a></h2>
 <h3 id="windows-x64">Windows (x64)<a class="headerlink" href="#windows-x64" title="Permanent link">&para;</a></h3>
 <ol>
-<li>Get <code>GMAPS_4.2.0_x64-setup.exe</code> (573 MB; or the no-install <code>GMAPS_4.2.0_x64-portable.exe</code>, 566 MB) from the
-   release page (<code>desktop-v4.2.0</code> on GitHub), and compare its SHA-256 with <code>SHA256SUMS.txt</code>
-   (PowerShell: <code>Get-FileHash .\GMAPS_4.2.0_x64-setup.exe</code>):</li>
-<li>setup: <code>8d3d84be5e4f30e9675982ee3ccfeefe931920492bc33abfa64d485d183ad926</code></li>
-<li>portable: <code>6e2a023ed1dfbf52e2ad66c12b40a4727efcfc7d2407f42214d397632fd2a034</code></li>
+<li>Get <code>GMAPS_4.3.0_x64-setup.exe</code> (573 MB; or the no-install <code>GMAPS_4.3.0_x64-portable.exe</code>, 566 MB) from the
+   release page (<code>desktop-v4.3.0</code> on GitHub), and compare its SHA-256 with <code>SHA256SUMS.txt</code>
+   (PowerShell: <code>Get-FileHash .\GMAPS_4.3.0_x64-setup.exe</code>):</li>
+<li>setup: <code>28e4c1d3fd1c5567f435aff22c3dd7acfda79fde46a961c33a5bb8c468b8d9de</code></li>
+<li>portable: <code>84ebe539d31c155be8e12b3784011e232b21cba869f8343465715d016551c0c5</code></li>
 </ol>
-<p>These are the files rebuilt and signed on 24 November 2026 (the files of 12 November had <code>082e3efc…</code> and <code>3cfa1c1c…</code>).</p>
-<p>The data built into 4.2.0 run to <strong>2026Q2</strong> (data pack <code>2026Q2-reest-20261108-consistent</code>, the websites' pack).
-   Earlier installers: 4.1.0 carried <code>2026Q2-reest-20261008b</code>, 4.0.0 <code>2026Q1-20261006</code>. 4.1.0 cannot take the 4.2.0
-   data as an update pack (section 7.6); install 4.2.0.
+<p>Built and signed on 10 December 2026 from commit <code>ff1ee2a4</code>, cross-compiled on Linux; not yet run on Windows.</p>
+<p>The data built into 4.3.0 run to <strong>2026Q2</strong> (data pack <code>2026Q2-reest-20261209-fxval</code>, the websites' pack).
+   Earlier installers: 4.2.0 carried <code>2026Q2-reest-20261108-consistent</code> (its files built 30 November, uploaded 1 December 2026: setup
+   <code>04a121933b173520e9b138e641b01c8c573579532258abb6d39873b91e79519a</code>, portable
+   <code>0642bf8e738873efd8d59030c11b2c0af03169e3b5754649f2207bf46a1e6348</code>), 4.1.0 <code>2026Q2-reest-20261008b</code>, 4.0.0
+   <code>2026Q1-20261006</code>. 4.2.0 cannot take the 4.3.0 data as an update pack (section 7.6); install 4.3.0.
 2. Double-click it. Windows SmartScreen may warn that the app is unrecognised: it is signed with a self-signed certificate ("Matyas Farkas"), which Windows does not trust.
    Click <strong>More info → Run anyway</strong>.
 3. GMAPS needs Microsoft Edge WebView2, which is part of Windows 10/11. On an older or stripped-down
@@ -2508,7 +2533,7 @@ matlab<span class="w"> </span>-batch<span class="w"> </span><span class="s2">&qu
 </tr>
 <tr>
 <td>3</td>
-<td>Coupling precompute; the script stops unless ρ(M) is below 1 (2026: 0.9719)</td>
+<td>Coupling precompute; the script stops unless ρ(M) is below 1 (December 2026: 0.9733)</td>
 <td><code>precompute_gvar_coupling.mjs</code></td>
 </tr>
 <tr>
@@ -2543,7 +2568,7 @@ matlab<span class="w"> </span>-batch<span class="w"> </span><span class="s2">&qu
    line does. The band script stops if a forecast does not follow the US path for those series.</p>
 <p><strong>Replay check (12 November 2026).</strong> Run on the October 2026 estimation (<code>~/gmaps-reest-runs/2026-10-08</code>:
    <code>gvar35b</code>, the members of <code>members.v1-no-completion</code>, the member masks of <code>members</code>), on this repository after
-   the cleanup, the script reproduced the live pack <code>2026Q2-reest-20261108-consistent</code> in one pass, in 23.5 minutes.
+   the cleanup, the script reproduced the pack then live, <code>2026Q2-reest-20261108-consistent</code>, in one pass, in 23.5 minutes.
    Every data file was byte-identical except three kinds: <code>manifest.json</code> (pack id and hashes);
    <code>nowcast_provenance.json</code> (two fields the current nowcast adds); and, in the 34 non-US economies' baseline files,
    the bands of oil, the US long-term and corporate yields and US share prices (1,020 cells, at most 2.1e-13 apart;
@@ -2595,6 +2620,12 @@ old references against the new files and a scenario with nothing pinned would no
 app therefore refuses the pack, and <code>pack-verify</code> refuses an update pack that changes the construction. Desktop users
 get it only with the 4.2.0 installer (section 8.1). From this pack on, the quarterly shift (section 6.2 step 12) skips the update pack for any recorded release older than the pack's <code>minToolVersion</code> or built on another baseline construction, and says why; <code>pack-delta.mjs</code> refuses such a cut. Done on 12 November 2026: the 4.2.0 installer carries this pack, and its release record is
 <code>pipeline/released_packs/4.2.0.manifest.json</code>, so later shifts cut update packs for 4.2.0.</p>
+<p><strong>December 2026 (exchange-rate valuation for seven economies and the DDT export, pack 2026Q2-reest-20261209-fxval):
+no update pack is possible for 4.2.0.</strong> The pack carries <code>fxValuation</code> fiscal metas (the models of Türkiye, Mexico,
+Hungary, Colombia, Indonesia, South Africa and Brazil hold SFA_other in their SFA column) and the DDT layout
+(<code>ddt/ddt_gfn_layout.json</code>), and requires 4.3.0: the 4.2.0 app has no valuation code and would project those
+economies' debt without the valuation term, so it refuses the pack. Desktop users get it with the 4.3.0 installer
+(section 8.1). Status 10 Dec 2026: 4.3.0 on the websites and as desktop release <code>desktop-v4.3.0</code>, which carries the pack.</p>
 <h3 id="77-adding-a-data-series-to-an-economy">7.7 Adding a data series to an economy<a class="headerlink" href="#77-adding-a-data-series-to-an-economy" title="Permanent link">&para;</a></h3>
 <p>First decide which of two kinds it is, because the effort is completely different.</p>
 <p><strong>Case A — a derived series (no re-estimation).</strong></p>
@@ -2650,6 +2681,16 @@ that bloc gets the series truncated to its real edge or omitted — you do not p
 <p>A new economy is a bigger version of Case B (its full variable set, the GVAR topology and the trade weights):
 follow <code>docs/ADDING_A_COUNTRY.md</code>.</p>
 <hr />
+<h3 id="78-changing-the-ddt-layout-data-no-new-app-version">7.8 Changing the DDT layout (data, no new app version)<a class="headerlink" href="#78-changing-the-ddt-layout-data-no-new-app-version" title="Permanent link">&para;</a></h3>
+<p>The DDT button's workbook layout is data: <code>app/public/data/ddt/ddt_gfn_layout.json</code> (format in <code>DATA_SCHEMA.md</code>
+§9.2). The app computes the values of seventeen row keys; the file places them and holds every label and note. If the
+IMF changes the DDT input layout (rows moved, labels reworded, a different year span), edit the file, then in <code>app/</code>:
+<code>node scripts/pack-build.mjs --pack-id &lt;new pack id&gt; --prev &lt;current pack id&gt;</code>, <code>npx vite-node scripts/pack-verify.mjs
+--full</code> (check [9] parses the layout with the app's own parser) and <code>npx vitest run src/__tests__/export</code>. Ship it like
+any data change: the websites with the next deploy, desktop users with an update pack (section 6.2 step 12 or
+<code>pack-delta.mjs</code>), which then carries only this file. A layout that needs a value the app does not compute (a new row
+key), a new placeholder or condition, or a new schema major needs a new app version: the app refuses such a file and
+says so.</p>
 <h2 id="8-releasing-and-deploying">8. Releasing and deploying<a class="headerlink" href="#8-releasing-and-deploying" title="Permanent link">&para;</a></h2>
 <p>Nothing here runs by itself: every push, release and publish is a deliberate step. Never force-push.</p>
 <h3 id="81-a-new-desktop-version">8.1 A new desktop version<a class="headerlink" href="#81-a-new-desktop-version" title="Permanent link">&para;</a></h3>
@@ -2657,7 +2698,10 @@ follow <code>docs/ADDING_A_COUNTRY.md</code>.</p>
 <li>Set the version in <code>app/package.json</code>, <code>app/src-tauri/tauri.conf.json</code> and <code>app/src-tauri/Cargo.toml</code>
    (all three the same). If the data now need a feature of this version, raise the app version the pack requires in
    <code>app/scripts/pack-build.mjs</code> and re-run it: <code>MIN_TOOL_VERSION</code> for a pack with national baselines, or
-   <code>MIN_TOOL_VERSION_CONSISTENT</code> (today 4.2.0) for one with consistent baselines, which overrides the first (<code>pack-verify</code> check [4] guarantees a pack never requires a
+   <code>MIN_TOOL_VERSION_CONSISTENT</code> (today 4.2.0) for one with consistent baselines, which overrides the first, or
+   <code>MIN_TOOL_VERSION_FXVAL_DDT</code> (today 4.3.0) for a pack with exchange-rate valuation metas (<code>fxValuation</code>) or the DDT
+   layout (<code>ddt/ddt_gfn_layout.json</code>), which overrides both when higher; <code>pack-verify</code> check [9] fails a pack that
+   carries either with a lower requirement (<code>pack-verify</code> check [4] guarantees a pack never requires a
    newer app than the one it ships with).</li>
 <li>Make sure <code>app/public/data</code> is final and verified: <code>npm run data:verify</code>. The desktop build does not run this
    check itself (<code>build:tauri</code> has no <code>prebuild</code> step), so do not skip it.</li>
