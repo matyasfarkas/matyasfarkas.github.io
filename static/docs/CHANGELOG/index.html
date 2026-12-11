@@ -2859,7 +2859,8 @@ listed by version number.</em></p>
 <li><strong>Desktop release <code>desktop-v4.3.0</code> (10 Dec).</strong> Windows x64, built and signed (self-signed certificate "Matyas
   Farkas") from commit <code>ff1ee2a4</code>, with the pack above built in. Setup <code>28e4c1d3fd1c5567f435aff22c3dd7acfda79fde46a961c33a5bb8c468b8d9de</code>, portable <code>84ebe539d31c155be8e12b3784011e232b21cba869f8343465715d016551c0c5</code>.
   Cross-compiled on Linux and checked there (embedded pack <code>pack-verify --full</code>, the pages the app embeds under the
-  app's security policy); not yet run on Windows.</li>
+  app's security policy); not yet run on Windows. These files were replaced on 11 December by a rebuild with the
+  accessibility changes (below).</li>
 <li><strong>Accessibility (10 Dec).</strong> The simplest fixes of the November 2026 accessibility plan, measured on a local build with
   axe-core 4.11.4 and a keyboard script (each check failing before its fix): a skip link to the charts; named landmarks;
   an accessible name for every slider, field and select (37 <code>label</code> and 37 <code>label-title-only</code> axe violations to 0), with
@@ -2870,6 +2871,52 @@ listed by version number.</em></p>
   focus; the coverage table captioned with row and column headers; status messages read aloud (deviations toggle, models
   found, loading). Not changed yet, because they alter the look or need decisions: text and non-text contrast, 24-pixel
   targets, chart text alternatives, dialog focus trap, the header at narrow widths, Cookbook focus order.</li>
+<li><strong>Accessibility, the rest (10 and 11 Dec; the 4.3.0 desktop files rebuilt).</strong> The remaining families of the plan, with the
+  author's choices (minimal change of look; summary plus table for charts; the plan's layout set). Measured on local
+  builds of the released commit and of this one with a second script (axe-core 4.11.4, keyboard walks and
+  measurements in headless Chromium): of its 16 checks, 14 fail on the released commit and all pass here (target size
+  under WCAG's spacing exception and "no control takes another's click" passed before too). A third script checks,
+  in six states of the page, that no control's own box is covered by another control's enlarged click area.</li>
+<li><em>Dialogs.</em> About and Data &amp; Coverage move focus into the dialog (named by its title), keep Tab inside, close on
+    Escape and return focus to the button that opened them (before: focus stayed on the page behind, Tab walked out of
+    the dialog, and Data &amp; Coverage ignored Escape). The Drivers drawer takes focus and closes on Escape without a trap.
+    Opening Cookbook moves focus into it; closing returns it to the button.</li>
+<li><em>Charts.</em> Each plot is an image named by its chart title and described by a numeric summary (first, last,
+    lowest and highest value of each drawn line, the largest scenario minus baseline gap, the band at the last
+    quarter). A <strong>Data</strong> button on every chart opens the plotted values as a table (caption, column and row headers;
+    one column per named line, lower and upper edge of each band). Both are built from the traces Plotly draws
+    (<code>components/charts/chartText.ts</code>), so they cannot disagree with the picture: every chart compared cell by cell in seven
+    views (5- and 3-year horizon; q/q, y/y and % vs baseline; with and without a scenario; with the scenario's own
+    bands), worst difference 0, and opening a table adds no trace (before: 48 plots, none named). Each Data button is
+    named by its chart ("Data, Inflation"). Unit tests pin the trace forms (<code>chart-text.test.ts</code>).</li>
+<li><em>Contrast.</em> Grey helper text #9CA3AF (2.5:1) to #6F6F6F (5.0:1); amber and red text one shade darker; placeholder
+    text #6B7280; axe colour-contrast violations 4/6/4/4/4 to 0 in the main view, Settings, Cookbook, About and Data
+    &amp; Coverage. Borders of fields, drop-downs and switches #8A8A8A (3.45:1 on white; were 1.50:1), the header's
+    country selector white at 60 percent (2.77:1 before); 41 controls measured, none below 3:1.</li>
+<li><em>Target size.</em> Every button gets an invisible click area of at least 24 by 24 pixels centred on it
+    (<code>globals.css</code>); sliders are 24 pixels tall with negative margins that give the extra height back, number fields
+    likewise, so the left panel keeps its spacing (long-run targets: 46-pixel rows before and after). Number fields are
+    painted above a neighbour's enlarged area, so the small reset button under each long-run field cannot take the
+    field's lower part. The policy-path quarter sliders sit 24 pixels apart instead of 20, the one place where a full
+    24-pixel area needs the room. Measured: every visible button, switch and slider owns its full 24-pixel square
+    (before: 53 of 77 buttons, all 37 sliders, 37 number fields and 2 switches short), and no control's own box is
+    covered by another control in any of twelve page states (before: one control in each of five states, partly under
+    the floating Settings box).</li>
+<li><em>Layout.</em> The header wraps onto a second row instead of running off the window (at 800, 1024 and 1280 pixels
+    nothing lies outside; before, the header ran to 1,683 pixels at any width, so <strong>Compute</strong> was off-screen even in a
+    1,600-pixel window). The scenario bar is a row below the charts, no longer fixed over them, and is a named region
+    (before, a focused chart button sat under it). Settings is a footer of the left panel, below its scrolling area,
+    no longer fixed over the lower-left corner: opened, it shortens the area above instead of covering it. With
+    Settings open, Tab through the left panel used to put focus on controls hidden behind it; now none of 99 stops,
+    the seven inside Settings included, is hidden at 1,440 by 900 pixels (the desktop app's window) or at 1,024 by 700
+    (its smallest).</li>
+<li><em>Names.</em> The unit buttons are read in full, starting with their visible text ("q/q ann., quarter-on-quarter,
+    annualised"; also "y/y", "% vs base", "5yr", "3yr"). Cookbook recipe names say their symbols in words.</li>
+<li>Not tested with a screen reader; the desktop build not run on Windows; the separate Monitor page checked only for
+    overlapping click areas (none).</li>
+<li><em>Desktop.</em> The files of <code>desktop-v4.3.0</code> rebuilt and signed on 11 December from commit <code>8b8db87e</code>, same version
+    and same data pack: setup <code>191c4c57474e6dcbfd20bf4d1675cb3c82176661f65ea6fc6d69fcd08ae69b74</code>, portable <code>df42bf502a5fc3546f5146cbdb6520591559b90fd0ab7d892f089e0ac0381fc8</code>. Checked on Linux as the first 4.3.0 files were, and
+    the accessibility checks above pass on the pages the app embeds, under its security policy.</li>
 </ul>
 <h2 id="430-first-stage-2026-12-08-built-on-a-branch-never-on-the-websites-by-itself-superseded-by-the-430-entry-above-exchange-rate-valuation-of-foreign-currency-debt-turkiye-and-mexico">[4.3.0, first stage] - 2026-12-08 - BUILT ON A BRANCH, NEVER ON THE WEBSITES BY ITSELF (SUPERSEDED BY THE 4.3.0 ENTRY ABOVE): EXCHANGE-RATE VALUATION OF FOREIGN-CURRENCY DEBT, TÜRKIYE AND MEXICO<a class="headerlink" href="#430-first-stage-2026-12-08-built-on-a-branch-never-on-the-websites-by-itself-superseded-by-the-430-entry-above-exchange-rate-valuation-of-foreign-currency-debt-turkiye-and-mexico" title="Permanent link">&para;</a></h2>
 <ul>
