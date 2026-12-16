@@ -1,0 +1,63 @@
+{
+  "source": "IMF IMTS (International Trade in Goods, by partner country) \u2014 api.imf.org SDMX 2.1, flow IMF.STA:IMTS(1.0.0)",
+  "indicators": [
+    "XG_FOB_USD",
+    "MG_CIF_USD"
+  ],
+  "euro_area_code": "G163",
+  "window": "2021-2023 average",
+  "blocs": [
+    "US",
+    "EA",
+    "JP",
+    "UK",
+    "CA",
+    "CN"
+  ],
+  "bloc_codes": {
+    "US": "USA",
+    "EA": "G163",
+    "JP": "JPN",
+    "UK": "GBR",
+    "CA": "CAN",
+    "CN": "CHN"
+  },
+  "note": "Row-normalized over the 6 GVAR blocs (zero diagonal). US is the closed anchor (no RoW block / no incoming row). These trade weights define each bloc's ROWDEM/ROWINF/ROWFIN star aggregates and match the hardcoded W in app/src/lib/compute/gvarSolve.ts. Provenance only \u2014 the app does not load this file at runtime.",
+  "weights": {
+    "EA": {
+      "US": 0.359157,
+      "JP": 0.060022,
+      "UK": 0.220189,
+      "CA": 0.032371,
+      "CN": 0.328261
+    },
+    "JP": {
+      "US": 0.309114,
+      "EA": 0.18458,
+      "UK": 0.024762,
+      "CA": 0.03312,
+      "CN": 0.448423
+    },
+    "UK": {
+      "US": 0.172411,
+      "EA": 0.646954,
+      "JP": 0.023357,
+      "CA": 0.021003,
+      "CN": 0.136275
+    },
+    "CA": {
+      "US": 0.761686,
+      "EA": 0.083926,
+      "JP": 0.028789,
+      "UK": 0.020982,
+      "CN": 0.104617
+    },
+    "CN": {
+      "US": 0.371994,
+      "EA": 0.351462,
+      "JP": 0.177815,
+      "UK": 0.053414,
+      "CA": 0.045316
+    }
+  }
+}

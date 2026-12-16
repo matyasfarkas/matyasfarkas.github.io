@@ -1,0 +1,3411 @@
+{
+  "generatedForLiveOrigin": "2026-04-01",
+  "note": "Each vintage compares the LIVE published panel (POST) against a prior vintage (BASE). pureDataShift=true means the model/companion was frozen (a true data-release impact); false means the comparison also spans a re-estimation (model + data).",
+  "vintages": [
+    {
+      "id": "2025Q4_shipped",
+      "label": "2025Q4 re-estimation — model + data",
+      "kind": "re-estimation",
+      "pureDataShift": false,
+      "baseOriginISO": "2025-10-01",
+      "liveOriginISO": "2026-04-01",
+      "comparable": true,
+      "nBlocs": 47,
+      "totalDropped": 7,
+      "totalTransformMism": 28,
+      "blocs": [
+        {
+          "bloc": "AT",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_AT"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_AT",
+              "pre": 0.92,
+              "post": -0.56,
+              "delta": -1.48,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_AT",
+              "pre": 3.764,
+              "post": 6.036,
+              "delta": 2.272,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_AT",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "AU",
+          "nVars": 20,
+          "dropped": [],
+          "added": [
+            "DEFL_AU",
+            "FREV_GDP",
+            "FPEXP_GDP",
+            "EFFI",
+            "SFA"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_AU",
+              "pre": 3.48,
+              "post": 1.6745,
+              "delta": -1.8055,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_AU",
+              "pre": 2.388,
+              "post": 2.4052,
+              "delta": 0.0172,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "BE",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_BE"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_BE",
+              "pre": 0.2,
+              "post": 0.12,
+              "delta": -0.08,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_BE",
+              "pre": 3.716,
+              "post": 8.26,
+              "delta": 4.544,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_BE",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "BR",
+          "nVars": 19,
+          "dropped": [],
+          "added": [
+            "DEFL_BR",
+            "FREV_GDP",
+            "FPEXP_GDP",
+            "EFFI",
+            "SFA"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_BR",
+              "pre": 1.04,
+              "post": 1.9108,
+              "delta": 0.8708,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_BR",
+              "pre": 2.412,
+              "post": 7.6868,
+              "delta": 5.2748,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_BR",
+              "pre": 15,
+              "post": 14.4167,
+              "delta": -0.5833,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "CA",
+          "nVars": 26,
+          "dropped": [],
+          "added": [
+            "DEFL_CA"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_CA",
+              "pre": -1,
+              "post": 3.2656,
+              "delta": 4.2656,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_CA",
+              "pre": 0.888,
+              "post": 6.6078,
+              "delta": 5.7198,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_CA",
+              "pre": 2.25,
+              "post": 2.25,
+              "delta": 0,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "CH",
+          "nVars": 19,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_CH",
+              "pre": 0.84,
+              "post": 7.4689,
+              "delta": 6.6289,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_CH",
+              "pre": -2.416,
+              "post": 3.6971,
+              "delta": 6.1131,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_CH",
+              "pre": 0,
+              "post": 0,
+              "delta": 0,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "CL",
+          "nVars": 20,
+          "dropped": [
+            "CORP_CL"
+          ],
+          "added": [
+            "DEFL_CL",
+            "FREV_GDP",
+            "FPEXP_GDP",
+            "EFFI",
+            "SFA"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_CL",
+              "pre": 2.08,
+              "post": -0.0607,
+              "delta": -2.1407,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_CL",
+              "pre": 1.836,
+              "post": 8.0835,
+              "delta": 6.2475,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_CL",
+              "pre": 4.6667,
+              "post": 4.5,
+              "delta": -0.1667,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "CN",
+          "nVars": 21,
+          "dropped": [
+            "CORP_CN"
+          ],
+          "added": [
+            "YIELD10_CN"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_CN",
+              "pre": 4.7714,
+              "post": 3.5839,
+              "delta": -1.1875,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_CN",
+              "pre": 1.2966,
+              "post": -0.1462,
+              "delta": -1.4427,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_CN",
+              "pre": 3,
+              "post": 3,
+              "delta": 0,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "CO",
+          "nVars": 21,
+          "dropped": [],
+          "added": [
+            "DEFL_CO",
+            "FREV_GDP",
+            "FPEXP_GDP",
+            "EFFI",
+            "SFA"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_CO",
+              "pre": 0.16,
+              "post": 5.1151,
+              "delta": 4.9551,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_CO",
+              "pre": 2.384,
+              "post": 8.3741,
+              "delta": 5.9901,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_CO",
+              "pre": 9.25,
+              "post": 11.25,
+              "delta": 2,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "CR",
+          "nVars": 15,
+          "dropped": [],
+          "added": [
+            "DEFL_CR",
+            "FREV_GDP",
+            "FPEXP_GDP",
+            "EFFI",
+            "SFA"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_CR",
+              "pre": 27.488,
+              "post": 3.7635,
+              "delta": -23.7245,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_CR",
+              "pre": 0.744,
+              "post": 2.0842,
+              "delta": 1.3402,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "CZ",
+          "nVars": 20,
+          "dropped": [],
+          "added": [
+            "DEFL_CZ",
+            "FREV_GDP",
+            "FPEXP_GDP",
+            "EFFI",
+            "SFA"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_CZ",
+              "pre": 2.84,
+              "post": 1.1204,
+              "delta": -1.7196,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_CZ",
+              "pre": -1.456,
+              "post": 3.3657,
+              "delta": 4.8217,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_CZ",
+              "pre": 3.5,
+              "post": 3.5833,
+              "delta": 0.0833,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "DE",
+          "nVars": 22,
+          "dropped": [],
+          "added": [
+            "DEFL_DE"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_DE",
+              "pre": 0.96,
+              "post": 1.32,
+              "delta": 0.36,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_DE",
+              "pre": 0.904,
+              "post": 5.12,
+              "delta": 4.216,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_DE",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "DK",
+          "nVars": 21,
+          "dropped": [],
+          "added": [
+            "DEFL_DK",
+            "FREV_GDP",
+            "FPEXP_GDP",
+            "EFFI",
+            "SFA"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_DK",
+              "pre": 1.88,
+              "post": 3.5496,
+              "delta": 1.6696,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_DK",
+              "pre": -0.984,
+              "post": 4.1885,
+              "delta": 5.1725,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_DK",
+              "pre": 1.6,
+              "post": 1.6833,
+              "delta": 0.0833,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "EA",
+          "nVars": 24,
+          "dropped": [],
+          "added": [
+            "DEFL_EA"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_EA",
+              "pre": 0.64,
+              "post": 2.5226,
+              "delta": 1.8826,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_EA",
+              "pre": 0.756,
+              "post": 8.3685,
+              "delta": 7.6125,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_EA",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "EE",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_EE"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_EE",
+              "pre": 1.232,
+              "post": 1.388,
+              "delta": 0.156,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_EE",
+              "pre": -3.24,
+              "post": 5.108,
+              "delta": 8.348,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_EE",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "ES",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_ES"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_ES",
+              "pre": 3.04,
+              "post": 2.72,
+              "delta": -0.32,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_ES",
+              "pre": 3.252,
+              "post": 8.792,
+              "delta": 5.54,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_ES",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "FI",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_FI"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_FI",
+              "pre": 1.28,
+              "post": 1.24,
+              "delta": -0.04,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_FI",
+              "pre": 0.468,
+              "post": 4.852,
+              "delta": 4.384,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_FI",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "FR",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_FR"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_FR",
+              "pre": 0.84,
+              "post": 0.16,
+              "delta": -0.68,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_FR",
+              "pre": -2.276,
+              "post": 8.352,
+              "delta": 10.628,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_FR",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "GR",
+          "nVars": 22,
+          "dropped": [],
+          "added": [
+            "DEFL_GR",
+            "HPI_GR"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_GR",
+              "pre": 2.88,
+              "post": 1.36,
+              "delta": -1.52,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_GR",
+              "pre": 0.24,
+              "post": 14.52,
+              "delta": 14.28,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_GR",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "HU",
+          "nVars": 20,
+          "dropped": [],
+          "added": [
+            "DEFL_HU",
+            "FREV_GDP",
+            "FPEXP_GDP",
+            "EFFI",
+            "SFA"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_HU",
+              "pre": 0.72,
+              "post": 2.3996,
+              "delta": 1.6796,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_HU",
+              "pre": -0.068,
+              "post": 3.4281,
+              "delta": 3.4961,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_HU",
+              "pre": 6.5,
+              "post": 6.25,
+              "delta": -0.25,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "ID",
+          "nVars": 19,
+          "dropped": [],
+          "added": [
+            "DEFL_ID",
+            "FREV_GDP",
+            "FPEXP_GDP",
+            "EFFI",
+            "SFA"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_ID",
+              "pre": 5.56,
+              "post": 5.0754,
+              "delta": -0.4846,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_ID",
+              "pre": 1.244,
+              "post": 3.8223,
+              "delta": 2.5783,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_ID",
+              "pre": 4.75,
+              "post": 5.25,
+              "delta": 0.5,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "IE",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_IE"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_IE",
+              "pre": -17.16,
+              "post": 38.8,
+              "delta": 55.96,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_IE",
+              "pre": 1.632,
+              "post": 7.472,
+              "delta": 5.84,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_IE",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "IN",
+          "nVars": 19,
+          "dropped": [
+            "RATE_IN",
+            "CORP_IN"
+          ],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_IN",
+              "pre": 10.12,
+              "post": 7.0906,
+              "delta": -3.0294,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_IN",
+              "pre": 1.98,
+              "post": 5.2795,
+              "delta": 3.2995,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_IN",
+              "pre": 5.4167,
+              "post": 5.25,
+              "delta": -0.1667,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "IS",
+          "nVars": 20,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_IS",
+              "pre": -3.4,
+              "post": -12.0996,
+              "delta": -8.6996,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_IS",
+              "pre": 2.204,
+              "post": 7.3109,
+              "delta": 5.1069,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_IS",
+              "pre": 7.3333,
+              "post": 7.6667,
+              "delta": 0.3333,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "IT",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_IT"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_IT",
+              "pre": 1.24,
+              "post": 0.64,
+              "delta": -0.6,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_IT",
+              "pre": 2.036,
+              "post": 12.42,
+              "delta": 10.384,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_IT",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "JP",
+          "nVars": 24,
+          "dropped": [],
+          "added": [
+            "DEFL_JP",
+            "NEER_JP"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_JP",
+              "pre": 0.84,
+              "post": 1.4392,
+              "delta": 0.5992,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_JP",
+              "pre": 3.556,
+              "post": 2.7143,
+              "delta": -0.8417,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_JP",
+              "pre": 0.5833,
+              "post": 0.765,
+              "delta": 0.1817,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "KR",
+          "nVars": 20,
+          "dropped": [],
+          "added": [
+            "DEFL_KR",
+            "FREV_GDP",
+            "FPEXP_GDP",
+            "EFFI",
+            "SFA",
+            "NEER_KR"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_KR",
+              "pre": 0.32,
+              "post": 2.5274,
+              "delta": 2.2074,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_KR",
+              "pre": 0.372,
+              "post": 4.5346,
+              "delta": 4.1626,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_KR",
+              "pre": 2.5,
+              "post": 2.5,
+              "delta": 0,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "LT",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_LT"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_LT",
+              "pre": 7.492,
+              "post": 5.72,
+              "delta": -1.772,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_LT",
+              "pre": 1.876,
+              "post": 8.32,
+              "delta": 6.444,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_LT",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "LU",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_LU"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_LU",
+              "pre": -0.18,
+              "post": -3.2829,
+              "delta": -3.1029,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_LU",
+              "pre": 0.696,
+              "post": 13.3,
+              "delta": 12.604,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_LU",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "LV",
+          "nVars": 22,
+          "dropped": [],
+          "added": [
+            "DEFL_LV",
+            "LENDR_LV"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_LV",
+              "pre": 2.596,
+              "post": 3.42,
+              "delta": 0.824,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_LV",
+              "pre": 0.14,
+              "post": 9.404,
+              "delta": 9.264,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_LV",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "MX",
+          "nVars": 21,
+          "dropped": [],
+          "added": [
+            "DEFL_MX",
+            "FREV_GDP",
+            "FPEXP_GDP",
+            "EFFI",
+            "SFA"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_MX",
+              "pre": 2.88,
+              "post": 5.6574,
+              "delta": 2.7774,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_MX",
+              "pre": 4.328,
+              "post": 2.8048,
+              "delta": -1.5232,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_MX",
+              "pre": 7.25,
+              "post": 6.5833,
+              "delta": -0.6667,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "MY",
+          "nVars": 20,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_MY",
+              "pre": 5.44,
+              "post": 9.956,
+              "delta": 4.516,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_MY",
+              "pre": 0.888,
+              "post": 2.9297,
+              "delta": 2.0417,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_MY",
+              "pre": 2.75,
+              "post": 2.75,
+              "delta": 0,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "NL",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_NL"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_NL",
+              "pre": 1.64,
+              "post": 2.52,
+              "delta": 0.88,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_NL",
+              "pre": -1.072,
+              "post": 9.532,
+              "delta": 10.604,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_NL",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "NO",
+          "nVars": 19,
+          "dropped": [],
+          "added": [
+            "DEFL_NO",
+            "FREV_GDP",
+            "FPEXP_GDP",
+            "EFFI",
+            "SFA"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_NO",
+              "pre": -2.4,
+              "post": 2.6744,
+              "delta": 5.0744,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_NO",
+              "pre": 0.856,
+              "post": 3.3587,
+              "delta": 2.5027,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_NO",
+              "pre": 4,
+              "post": 4.1667,
+              "delta": 0.1667,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "NZ",
+          "nVars": 20,
+          "dropped": [],
+          "added": [
+            "FREV_GDP",
+            "FPEXP_GDP",
+            "EFFI",
+            "SFA"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_NZ",
+              "pre": 0.28,
+              "post": 1.4378,
+              "delta": 1.1578,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_NZ",
+              "pre": 1.836,
+              "post": 5.9304,
+              "delta": 4.0944,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "PL",
+          "nVars": 20,
+          "dropped": [],
+          "added": [
+            "DEFL_PL",
+            "FREV_GDP",
+            "FPEXP_GDP",
+            "EFFI",
+            "SFA"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_PL",
+              "pre": 3.96,
+              "post": 3.8324,
+              "delta": -0.1276,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_PL",
+              "pre": 1.9,
+              "post": 4.3995,
+              "delta": 2.4995,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_PL",
+              "pre": 4.25,
+              "post": 3.75,
+              "delta": -0.5,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "PT",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_PT"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_PT",
+              "pre": 3.68,
+              "post": 3.76,
+              "delta": 0.08,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_PT",
+              "pre": -1.116,
+              "post": 15.072,
+              "delta": 16.188,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_PT",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "SA",
+          "nVars": 17,
+          "dropped": [
+            "RATE_SA"
+          ],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_SA",
+              "pre": 5.6,
+              "post": -19.7104,
+              "delta": -25.3104,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_SA",
+              "pre": 1.472,
+              "post": 2.5505,
+              "delta": 1.0785,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_SA",
+              "pre": 4.4167,
+              "post": 4.25,
+              "delta": -0.1667,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "SE",
+          "nVars": 21,
+          "dropped": [],
+          "added": [
+            "DEFL_SE",
+            "FREV_GDP",
+            "FPEXP_GDP",
+            "EFFI",
+            "SFA"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_SE",
+              "pre": 3.32,
+              "post": 6.1748,
+              "delta": 2.8548,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_SE",
+              "pre": 0.884,
+              "post": -0.8499,
+              "delta": -1.7339,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_SE",
+              "pre": 1.75,
+              "post": 1.75,
+              "delta": 0,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "SI",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_SI"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_SI",
+              "pre": 1.704,
+              "post": 7.52,
+              "delta": 5.816,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_SI",
+              "pre": 0.304,
+              "post": 10.852,
+              "delta": 10.548,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_SI",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "SK",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_SK"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_SK",
+              "pre": 1,
+              "post": 0.8,
+              "delta": -0.2,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_SK",
+              "pre": 1.348,
+              "post": 2.892,
+              "delta": 1.544,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_SK",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "TH",
+          "nVars": 21,
+          "dropped": [],
+          "added": [
+            "DEFL_TH",
+            "FREV_GDP",
+            "FPEXP_GDP",
+            "EFFI",
+            "SFA"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_TH",
+              "pre": 0.92,
+              "post": -0.7407,
+              "delta": -1.6607,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_TH",
+              "pre": -1.836,
+              "post": 12.1271,
+              "delta": 13.9631,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_TH",
+              "pre": 1.4167,
+              "post": 1,
+              "delta": -0.4167,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "TR",
+          "nVars": 18,
+          "dropped": [],
+          "added": [
+            "DEFL_TR",
+            "FREV_GDP",
+            "FPEXP_GDP",
+            "EFFI",
+            "SFA",
+            "NEER_TR"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_TR",
+              "pre": 1.56,
+              "post": 4.4512,
+              "delta": 2.8912,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_TR",
+              "pre": 24.644,
+              "post": 31.1908,
+              "delta": 6.5468,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_TR",
+              "pre": 39,
+              "post": 37,
+              "delta": -2,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "TW",
+          "nVars": 19,
+          "dropped": [],
+          "added": [
+            "NEER_TW"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_TW",
+              "pre": 25.24,
+              "post": 5.5408,
+              "delta": -19.6992,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_TW",
+              "pre": 1.528,
+              "post": 3.7233,
+              "delta": 2.1953,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "UK",
+          "nVars": 26,
+          "dropped": [],
+          "added": [
+            "DEFL_UK"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_UK",
+              "pre": 0.24,
+              "post": 2.1248,
+              "delta": 1.8848,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_UK",
+              "pre": 1.72,
+              "post": 5.947,
+              "delta": 4.227,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_UK",
+              "pre": 3.9167,
+              "post": 3.75,
+              "delta": -0.1667,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "US",
+          "nVars": 40,
+          "dropped": [
+            "PZTEXP"
+          ],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDPH",
+              "pre": 0.48,
+              "post": 2.1959,
+              "delta": 1.7159,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "JGDP",
+              "pre": 3.672,
+              "post": 5.9536,
+              "delta": 2.2816,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE",
+              "pre": 3.9,
+              "post": 3.6333,
+              "delta": -0.2667,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "ZA",
+          "nVars": 20,
+          "dropped": [
+            "LENDR_ZA"
+          ],
+          "added": [
+            "DEFL_ZA",
+            "FREV_GDP",
+            "FPEXP_GDP",
+            "EFFI",
+            "SFA"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_ZA",
+              "pre": 1.52,
+              "post": -0.9611,
+              "delta": -2.4811,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_ZA",
+              "pre": 0.772,
+              "post": 9.3527,
+              "delta": 8.5807,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_ZA",
+              "pre": 6.8333,
+              "post": 6.9167,
+              "delta": 0.0833,
+              "crossSpace": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2025Q4_shipped_mb902f2385a",
+      "label": "2025Q4 as shipped — before the 2026Q1 data shift (same model) — made with an earlier model, so this compares model + data",
+      "kind": "re-estimation",
+      "pureDataShift": false,
+      "baseOriginISO": "2025-10-01",
+      "liveOriginISO": "2026-04-01",
+      "comparable": true,
+      "nBlocs": 52,
+      "totalDropped": 2,
+      "totalTransformMism": 0,
+      "blocs": [
+        {
+          "bloc": "AT",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_AT"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_AT",
+              "pre": 0.8339,
+              "post": -0.56,
+              "delta": -1.3939,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_AT",
+              "pre": 1.9738,
+              "post": 6.036,
+              "delta": 4.0622,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_AT",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "AU",
+          "nVars": 25,
+          "dropped": [],
+          "added": [
+            "DEFL_AU"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_AU",
+              "pre": 3.4771,
+              "post": 1.6745,
+              "delta": -1.8026,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_AU",
+              "pre": 2.3861,
+              "post": 2.4052,
+              "delta": 0.0192,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "BE",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_BE"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_BE",
+              "pre": 0.9771,
+              "post": 0.12,
+              "delta": -0.8571,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_BE",
+              "pre": 1.781,
+              "post": 8.26,
+              "delta": 6.479,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_BE",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "BR",
+          "nVars": 24,
+          "dropped": [],
+          "added": [
+            "DEFL_BR"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_BR",
+              "pre": 1.0224,
+              "post": 1.9108,
+              "delta": 0.8884,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_BR",
+              "pre": 2.4085,
+              "post": 7.6868,
+              "delta": 5.2782,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_BR",
+              "pre": 15,
+              "post": 14.4167,
+              "delta": -0.5833,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "CA",
+          "nVars": 27,
+          "dropped": [],
+          "added": [
+            "DEFL_CA"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_CA",
+              "pre": -0.9871,
+              "post": 3.2656,
+              "delta": 4.2527,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_CA",
+              "pre": 0.8886,
+              "post": 6.6078,
+              "delta": 5.7192,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_CA",
+              "pre": 2.25,
+              "post": 2.25,
+              "delta": 0,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "CH",
+          "nVars": 20,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_CH",
+              "pre": 0.8655,
+              "post": 7.4689,
+              "delta": 6.6034,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_CH",
+              "pre": -2.4186,
+              "post": 3.6971,
+              "delta": 6.1157,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_CH",
+              "pre": 0,
+              "post": 0,
+              "delta": 0,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "CL",
+          "nVars": 25,
+          "dropped": [],
+          "added": [
+            "DEFL_CL"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_CL",
+              "pre": 2.0631,
+              "post": -0.0607,
+              "delta": -2.1238,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_CL",
+              "pre": 1.8339,
+              "post": 8.0835,
+              "delta": 6.2496,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_CL",
+              "pre": 4.6667,
+              "post": 4.5,
+              "delta": -0.1667,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "CN",
+          "nVars": 21,
+          "dropped": [
+            "CORP_CN"
+          ],
+          "added": [
+            "YIELD10_CN"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_CN",
+              "pre": 4.7714,
+              "post": 3.5839,
+              "delta": -1.1875,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_CN",
+              "pre": 1.2966,
+              "post": -0.1462,
+              "delta": -1.4427,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_CN",
+              "pre": 3,
+              "post": 3,
+              "delta": 0,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "CO",
+          "nVars": 26,
+          "dropped": [],
+          "added": [
+            "DEFL_CO"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_CO",
+              "pre": 0.1476,
+              "post": 5.1151,
+              "delta": 4.9675,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_CO",
+              "pre": 2.3839,
+              "post": 8.3741,
+              "delta": 5.9902,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_CO",
+              "pre": 9.25,
+              "post": 11.25,
+              "delta": 2,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "CR",
+          "nVars": 20,
+          "dropped": [],
+          "added": [
+            "DEFL_CR"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_CR",
+              "pre": 27.4865,
+              "post": 3.7635,
+              "delta": -23.7229,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_CR",
+              "pre": 0.7421,
+              "post": 2.0842,
+              "delta": 1.3421,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "CZ",
+          "nVars": 25,
+          "dropped": [],
+          "added": [
+            "DEFL_CZ"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_CZ",
+              "pre": 2.8549,
+              "post": 1.1204,
+              "delta": -1.7345,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_CZ",
+              "pre": -1.4547,
+              "post": 3.3657,
+              "delta": 4.8204,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_CZ",
+              "pre": 3.5,
+              "post": 3.5833,
+              "delta": 0.0833,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "DE",
+          "nVars": 22,
+          "dropped": [],
+          "added": [
+            "DEFL_DE"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_DE",
+              "pre": 1.3706,
+              "post": 1.32,
+              "delta": -0.0506,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_DE",
+              "pre": 1.862,
+              "post": 5.12,
+              "delta": 3.258,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_DE",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "DK",
+          "nVars": 26,
+          "dropped": [],
+          "added": [
+            "DEFL_DK"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_DK",
+              "pre": 1.9064,
+              "post": 3.5496,
+              "delta": 1.6432,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_DK",
+              "pre": -0.9829,
+              "post": 4.1885,
+              "delta": 5.1715,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_DK",
+              "pre": 1.6,
+              "post": 1.6833,
+              "delta": 0.0833,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "EA",
+          "nVars": 25,
+          "dropped": [],
+          "added": [
+            "DEFL_EA"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_EA",
+              "pre": 0.6539,
+              "post": 2.5226,
+              "delta": 1.8687,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_EA",
+              "pre": 0.7562,
+              "post": 8.3685,
+              "delta": 7.6123,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_EA",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "EE",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_EE"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_EE",
+              "pre": 4.2909,
+              "post": 1.388,
+              "delta": -2.9029,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_EE",
+              "pre": 3.3645,
+              "post": 5.108,
+              "delta": 1.7435,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_EE",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "ES",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_ES"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_ES",
+              "pre": 2.4468,
+              "post": 2.72,
+              "delta": 0.2732,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_ES",
+              "pre": 1.225,
+              "post": 8.792,
+              "delta": 7.567,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_ES",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "FI",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_FI"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_FI",
+              "pre": 3.5937,
+              "post": 1.24,
+              "delta": -2.3537,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_FI",
+              "pre": 4.2849,
+              "post": 4.852,
+              "delta": 0.5671,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_FI",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "FR",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_FR"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_FR",
+              "pre": -0.365,
+              "post": 0.16,
+              "delta": 0.525,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_FR",
+              "pre": 1.6763,
+              "post": 8.352,
+              "delta": 6.6757,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_FR",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "GR",
+          "nVars": 22,
+          "dropped": [],
+          "added": [
+            "DEFL_GR",
+            "HPI_GR"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_GR",
+              "pre": -3.8225,
+              "post": 1.36,
+              "delta": 5.1825,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_GR",
+              "pre": 0.8716,
+              "post": 14.52,
+              "delta": 13.6484,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_GR",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "HK",
+          "nVars": 17,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_HK",
+              "pre": 4.2174,
+              "post": -2.51,
+              "delta": -6.7274,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_HK",
+              "pre": 1.9524,
+              "post": 0.2416,
+              "delta": -1.7108,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "HU",
+          "nVars": 25,
+          "dropped": [],
+          "added": [
+            "DEFL_HU"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_HU",
+              "pre": 0.6955,
+              "post": 2.3996,
+              "delta": 1.7041,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_HU",
+              "pre": -0.0687,
+              "post": 3.4281,
+              "delta": 3.4967,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_HU",
+              "pre": 6.5,
+              "post": 6.25,
+              "delta": -0.25,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "ID",
+          "nVars": 24,
+          "dropped": [],
+          "added": [
+            "DEFL_ID"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_ID",
+              "pre": 5.5667,
+              "post": 5.0754,
+              "delta": -0.4913,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_ID",
+              "pre": 1.2449,
+              "post": 3.8223,
+              "delta": 2.5774,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_ID",
+              "pre": 4.75,
+              "post": 5.25,
+              "delta": 0.5,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "IE",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_IE"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_IE",
+              "pre": 9.4812,
+              "post": 38.8,
+              "delta": 29.3188,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_IE",
+              "pre": 1.7789,
+              "post": 7.472,
+              "delta": 5.6931,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_IE",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "IN",
+          "nVars": 20,
+          "dropped": [
+            "RATE_IN"
+          ],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_IN",
+              "pre": 10.1332,
+              "post": 7.0906,
+              "delta": -3.0425,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_IN",
+              "pre": 1.9804,
+              "post": 5.2795,
+              "delta": 3.2991,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_IN",
+              "pre": 5.4167,
+              "post": 5.25,
+              "delta": -0.1667,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "IS",
+          "nVars": 21,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_IS",
+              "pre": -3.3854,
+              "post": -12.0996,
+              "delta": -8.7142,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_IS",
+              "pre": 2.2043,
+              "post": 7.3109,
+              "delta": 5.1066,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_IS",
+              "pre": 7.3333,
+              "post": 7.6667,
+              "delta": 0.3333,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "IT",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_IT"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_IT",
+              "pre": 1.1201,
+              "post": 0.64,
+              "delta": -0.4801,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_IT",
+              "pre": -0.3982,
+              "post": 12.42,
+              "delta": 12.8182,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_IT",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "JP",
+          "nVars": 26,
+          "dropped": [],
+          "added": [
+            "DEFL_JP"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_JP",
+              "pre": 0.8352,
+              "post": 1.4392,
+              "delta": 0.6041,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_JP",
+              "pre": 3.5556,
+              "post": 2.7143,
+              "delta": -0.8413,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_JP",
+              "pre": 0.5833,
+              "post": 0.765,
+              "delta": 0.1817,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "KR",
+          "nVars": 26,
+          "dropped": [],
+          "added": [
+            "DEFL_KR"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_KR",
+              "pre": 0.3104,
+              "post": 2.5274,
+              "delta": 2.2169,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_KR",
+              "pre": 0.373,
+              "post": 4.5346,
+              "delta": 4.1616,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_KR",
+              "pre": 2.5,
+              "post": 2.5,
+              "delta": 0,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "LT",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_LT"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_LT",
+              "pre": -1.1126,
+              "post": 5.72,
+              "delta": 6.8326,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_LT",
+              "pre": 9.3197,
+              "post": 8.32,
+              "delta": -0.9997,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_LT",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "LU",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_LU"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_LU",
+              "pre": -0.0772,
+              "post": -3.2829,
+              "delta": -3.2057,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_LU",
+              "pre": 0.5153,
+              "post": 13.3,
+              "delta": 12.7847,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_LU",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "LV",
+          "nVars": 22,
+          "dropped": [],
+          "added": [
+            "DEFL_LV",
+            "LENDR_LV"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_LV",
+              "pre": 2.2505,
+              "post": 3.42,
+              "delta": 1.1695,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_LV",
+              "pre": 2.4174,
+              "post": 9.404,
+              "delta": 6.9866,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_LV",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "MX",
+          "nVars": 26,
+          "dropped": [],
+          "added": [
+            "DEFL_MX"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_MX",
+              "pre": 2.8671,
+              "post": 5.6574,
+              "delta": 2.7903,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_MX",
+              "pre": 4.3266,
+              "post": 2.8048,
+              "delta": -1.5218,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_MX",
+              "pre": 7.25,
+              "post": 6.5833,
+              "delta": -0.6667,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "MY",
+          "nVars": 21,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_MY",
+              "pre": 5.4262,
+              "post": 9.956,
+              "delta": 4.5298,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_MY",
+              "pre": 0.8883,
+              "post": 2.9297,
+              "delta": 2.0414,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_MY",
+              "pre": 2.75,
+              "post": 2.75,
+              "delta": 0,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "NL",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_NL"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_NL",
+              "pre": 0.2043,
+              "post": 2.52,
+              "delta": 2.3157,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_NL",
+              "pre": -0.8748,
+              "post": 9.532,
+              "delta": 10.4068,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_NL",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "NO",
+          "nVars": 24,
+          "dropped": [],
+          "added": [
+            "DEFL_NO"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_NO",
+              "pre": -2.4119,
+              "post": 2.6744,
+              "delta": 5.0863,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_NO",
+              "pre": 0.8562,
+              "post": 3.3587,
+              "delta": 2.5024,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_NO",
+              "pre": 4,
+              "post": 4.1667,
+              "delta": 0.1667,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "NZ",
+          "nVars": 25,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_NZ",
+              "pre": 0.2816,
+              "post": 1.4378,
+              "delta": 1.1562,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_NZ",
+              "pre": 1.8339,
+              "post": 5.9304,
+              "delta": 4.0965,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "PE",
+          "nVars": 20,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_PE",
+              "pre": 16.5519,
+              "post": 21.6857,
+              "delta": 5.1338,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_PE",
+              "pre": -0.1362,
+              "post": 9.108,
+              "delta": 9.2443,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "PH",
+          "nVars": 17,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_PH",
+              "pre": 2.3261,
+              "post": 2.2296,
+              "delta": -0.0965,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_PH",
+              "pre": 2.901,
+              "post": 12.554,
+              "delta": 9.6529,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "PL",
+          "nVars": 25,
+          "dropped": [],
+          "added": [
+            "DEFL_PL"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_PL",
+              "pre": 3.9824,
+              "post": 3.8324,
+              "delta": -0.15,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_PL",
+              "pre": 1.9011,
+              "post": 4.3995,
+              "delta": 2.4984,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_PL",
+              "pre": 4.25,
+              "post": 3.75,
+              "delta": -0.5,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "PT",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_PT"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_PT",
+              "pre": 0.1898,
+              "post": 3.76,
+              "delta": 3.5702,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_PT",
+              "pre": -1.9936,
+              "post": 15.072,
+              "delta": 17.0656,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_PT",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "RO",
+          "nVars": 18,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_RO",
+              "pre": -7.7196,
+              "post": 0.0021,
+              "delta": 7.7217,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_RO",
+              "pre": 7.8552,
+              "post": 7.8702,
+              "delta": 0.015,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "SA",
+          "nVars": 18,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_SA",
+              "pre": 5.6196,
+              "post": -19.7104,
+              "delta": -25.33,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_SA",
+              "pre": 1.4703,
+              "post": 2.5505,
+              "delta": 1.0802,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_SA",
+              "pre": 4.4167,
+              "post": 4.25,
+              "delta": -0.1667,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "SE",
+          "nVars": 26,
+          "dropped": [],
+          "added": [
+            "DEFL_SE"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_SE",
+              "pre": 3.3193,
+              "post": 6.1748,
+              "delta": 2.8555,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_SE",
+              "pre": 0.8819,
+              "post": -0.8499,
+              "delta": -1.7318,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_SE",
+              "pre": 1.75,
+              "post": 1.75,
+              "delta": 0,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "SG",
+          "nVars": 15,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_SG",
+              "pre": 5.1072,
+              "post": 5.5693,
+              "delta": 0.4621,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_SG",
+              "pre": 2.6772,
+              "post": 2.6972,
+              "delta": 0.02,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "SI",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_SI"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_SI",
+              "pre": 2.7449,
+              "post": 7.52,
+              "delta": 4.7751,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_SI",
+              "pre": 0.5552,
+              "post": 10.852,
+              "delta": 10.2968,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_SI",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "SK",
+          "nVars": 23,
+          "dropped": [],
+          "added": [
+            "DEFL_SK"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_SK",
+              "pre": -1.5039,
+              "post": 0.8,
+              "delta": 2.3039,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_SK",
+              "pre": 7.5804,
+              "post": 2.892,
+              "delta": -4.6884,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_SK",
+              "pre": 2,
+              "post": 2.0385,
+              "delta": 0.0385,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "TH",
+          "nVars": 26,
+          "dropped": [],
+          "added": [
+            "DEFL_TH"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_TH",
+              "pre": 0.9152,
+              "post": -0.7407,
+              "delta": -1.6559,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_TH",
+              "pre": -1.8361,
+              "post": 12.1271,
+              "delta": 13.9632,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_TH",
+              "pre": 1.4167,
+              "post": 1,
+              "delta": -0.4167,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "TR",
+          "nVars": 24,
+          "dropped": [],
+          "added": [
+            "DEFL_TR"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_TR",
+              "pre": 1.5328,
+              "post": 4.4512,
+              "delta": 2.9184,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_TR",
+              "pre": 24.6412,
+              "post": 31.1908,
+              "delta": 6.5496,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_TR",
+              "pre": 39,
+              "post": 37,
+              "delta": -2,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "TW",
+          "nVars": 21,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_TW",
+              "pre": 25.2417,
+              "post": 5.5408,
+              "delta": -19.7009,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_TW",
+              "pre": 1.5269,
+              "post": 3.7233,
+              "delta": 2.1964,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "UK",
+          "nVars": 27,
+          "dropped": [],
+          "added": [
+            "DEFL_UK"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_UK",
+              "pre": 0.2187,
+              "post": 2.1248,
+              "delta": 1.906,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_UK",
+              "pre": 1.7204,
+              "post": 5.947,
+              "delta": 4.2266,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_UK",
+              "pre": 3.9167,
+              "post": 3.75,
+              "delta": -0.1667,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "US",
+          "nVars": 40,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDPH",
+              "pre": 0.4811,
+              "post": 2.1959,
+              "delta": 1.7148,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "JGDP",
+              "pre": 3.6731,
+              "post": 5.9536,
+              "delta": 2.2805,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE",
+              "pre": 3.9,
+              "post": 3.6333,
+              "delta": -0.2667,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "ZA",
+          "nVars": 25,
+          "dropped": [],
+          "added": [
+            "DEFL_ZA"
+          ],
+          "headline": {
+            "gdp": {
+              "id": "GDP_ZA",
+              "pre": 1.4872,
+              "post": -0.9611,
+              "delta": -2.4483,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_ZA",
+              "pre": 0.7737,
+              "post": 9.3527,
+              "delta": 8.579,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_ZA",
+              "pre": 6.8333,
+              "post": 6.9167,
+              "delta": 0.0833,
+              "crossSpace": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pre_2026Q1_counterfactual_mb902f2385a",
+      "label": "2026Q1 pre-release — made with an earlier model, so this compares model + data",
+      "kind": "re-estimation",
+      "pureDataShift": false,
+      "baseOriginISO": "2026-01-01",
+      "liveOriginISO": "2026-04-01",
+      "comparable": true,
+      "nBlocs": 13,
+      "totalDropped": 0,
+      "totalTransformMism": 0,
+      "blocs": [
+        {
+          "bloc": "CH",
+          "nVars": 20,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_CH",
+              "pre": 3.7927,
+              "post": 7.4689,
+              "delta": 3.6762,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "HICP_CH",
+              "pre": 2.202,
+              "post": 3.6971,
+              "delta": 1.4952,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_CH",
+              "pre": 0.1301,
+              "post": 0,
+              "delta": -0.1301,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "CN",
+          "nVars": 22,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_CN",
+              "pre": 4.19,
+              "post": 3.5839,
+              "delta": -0.6061,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_CN",
+              "pre": 2.4735,
+              "post": -0.1462,
+              "delta": -2.6197,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_CN",
+              "pre": 3.0281,
+              "post": 3,
+              "delta": -0.0281,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "HK",
+          "nVars": 17,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_HK",
+              "pre": 6.3413,
+              "post": -2.51,
+              "delta": -8.8513,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_HK",
+              "pre": 3.1489,
+              "post": 0.2416,
+              "delta": -2.9072,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "IS",
+          "nVars": 21,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_IS",
+              "pre": 1.9,
+              "post": -12.0996,
+              "delta": -13.9996,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_IS",
+              "pre": 1.8919,
+              "post": 7.3109,
+              "delta": 5.419,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_IS",
+              "pre": 6.3051,
+              "post": 7.6667,
+              "delta": 1.3616,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "MY",
+          "nVars": 21,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_MY",
+              "pre": 12.3519,
+              "post": 9.956,
+              "delta": -2.3958,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_MY",
+              "pre": 3.9509,
+              "post": 2.9297,
+              "delta": -1.0212,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_MY",
+              "pre": 2.7229,
+              "post": 2.75,
+              "delta": 0.0271,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "NZ",
+          "nVars": 25,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_NZ",
+              "pre": 0.5423,
+              "post": 1.4378,
+              "delta": 0.8955,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_NZ",
+              "pre": 2.8509,
+              "post": 5.9304,
+              "delta": 3.0795,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "PE",
+          "nVars": 20,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_PE",
+              "pre": -20.4473,
+              "post": 21.6857,
+              "delta": 42.1331,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_PE",
+              "pre": 1.4745,
+              "post": 9.108,
+              "delta": 7.6336,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "PH",
+          "nVars": 17,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_PH",
+              "pre": 5.4735,
+              "post": 2.2296,
+              "delta": -3.2439,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_PH",
+              "pre": 4.7123,
+              "post": 12.554,
+              "delta": 7.8416,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "RO",
+          "nVars": 18,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_RO",
+              "pre": 5.0294,
+              "post": 0.0021,
+              "delta": -5.0273,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_RO",
+              "pre": 9.4654,
+              "post": 7.8702,
+              "delta": -1.5952,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "SA",
+          "nVars": 18,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_SA",
+              "pre": 9.6725,
+              "post": -19.7104,
+              "delta": -29.3829,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_SA",
+              "pre": 3.071,
+              "post": 2.5505,
+              "delta": -0.5205,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE_SA",
+              "pre": 4.0662,
+              "post": 4.25,
+              "delta": 0.1838,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "SG",
+          "nVars": 15,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_SG",
+              "pre": 9.7562,
+              "post": 5.5693,
+              "delta": -4.1868,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_SG",
+              "pre": 1.9492,
+              "post": 2.6972,
+              "delta": 0.748,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "TW",
+          "nVars": 21,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDP_TW",
+              "pre": 7.8827,
+              "post": 5.5408,
+              "delta": -2.342,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "CPI_TW",
+              "pre": 0.7483,
+              "post": 3.7233,
+              "delta": 2.975,
+              "crossSpace": true
+            }
+          }
+        },
+        {
+          "bloc": "US",
+          "nVars": 40,
+          "dropped": [],
+          "added": [],
+          "headline": {
+            "gdp": {
+              "id": "GDPH",
+              "pre": 5.0294,
+              "post": 2.1959,
+              "delta": -2.8335,
+              "crossSpace": true
+            },
+            "inflation": {
+              "id": "JGDP",
+              "pre": 4.2482,
+              "post": 5.9536,
+              "delta": 1.7054,
+              "crossSpace": true
+            },
+            "policyRate": {
+              "id": "POLRATE",
+              "pre": 3.6957,
+              "post": 3.6333,
+              "delta": -0.0624,
+              "crossSpace": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
