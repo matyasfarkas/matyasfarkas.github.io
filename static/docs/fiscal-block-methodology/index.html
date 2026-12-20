@@ -372,6 +372,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../reading-a-scenario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading a Scenario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../GMAPS_US_bloc_model.pdf" class="md-nav__link">
         
   
@@ -610,10 +638,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#even-coupon-effi-for-coupon-lumpy-blocs" class="md-nav__link">
+  <a href="#even-coupon-effi-for-coupon-lumpy-blocs-superseded" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Even-coupon EFFI for coupon-lumpy blocs
+        Even-coupon EFFI for coupon-lumpy blocs (superseded)
       
     </span>
   </a>
@@ -699,10 +727,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#4-conditional-band-uses-the-filtered-not-smoothed-covariance" class="md-nav__link">
+  <a href="#4-filtered-variance-during-a-drag" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Conditional band uses the filtered (not smoothed) covariance
+        4. Filtered variance during a drag
       
     </span>
   </a>
@@ -1345,10 +1373,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#even-coupon-effi-for-coupon-lumpy-blocs" class="md-nav__link">
+  <a href="#even-coupon-effi-for-coupon-lumpy-blocs-superseded" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Even-coupon EFFI for coupon-lumpy blocs
+        Even-coupon EFFI for coupon-lumpy blocs (superseded)
       
     </span>
   </a>
@@ -1434,10 +1462,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#4-conditional-band-uses-the-filtered-not-smoothed-covariance" class="md-nav__link">
+  <a href="#4-filtered-variance-during-a-drag" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Conditional band uses the filtered (not smoothed) covariance
+        4. Filtered variance during a drag
       
     </span>
   </a>
@@ -1633,7 +1661,7 @@ wired into the production forecast flow</strong> (the band/forecast path goes ex
 <li><strong>revenue / GDP</strong> and <strong>primary expenditure / GDP</strong> — % of GDP, expressed as an <strong>annual ratio</strong>
   (the 4-quarter-sum over 4-quarter-nominal-GDP ratio the BVAR carries as a <code>lin</code> variable).</li>
 <li>the <strong>effective rate</strong> <code>EFFI</code> (<code>idx.effRate</code>, % p.a., the average rate on the outstanding stock):
-  the <strong>deployed</strong> form for all six fiscal blocs (US, EA, JP, UK, CA, CN), where interest =
+  the <strong>deployed</strong> form for all 41 fiscal economies, where interest =
   <code>EFFI · d₋₁ / 100</code>. The recursion also supports an <em>estimated debt-service / GDP</em> column
   (<code>idx.debtService</code>, % of GDP) — when present that <strong>is</strong> the endogenous interest and the effective
   rate is backed out of it — but <code>idx.debtService</code> is <strong>not</strong> in the deployed <code>fiscal_meta.json</code> of
@@ -1838,7 +1866,7 @@ the author. Türkiye's money-market rate fits worse (residual s.d. +12 percent),
 from 2017. Sweden's model changed although its data did not: the final hyperparameter pass of the estimator gave a
 posterior-mean lambda of 0.487 against 0.775 in October, which raises its residual s.d. by 6 to 14 percent and removes
 its explosive root (Costa Rica's lambda moved too, 1.288 to 1.013, within the fit limit). The coupled operator stays
-contractive (rho(M) 0.973; live 0.972).</p>
+contractive (ρ(M) = 0.973333, live since 10 December 2026; 0.971875 in the October pack).</p>
 <p><strong>Projection (app).</strong> <code>computeFiscalBlock</code> and <code>requiredPrimaryBalance</code> carry the term when the economy's
 <code>fiscal_meta.json</code> has an <code>fxValuation</code> block (<code>fiscalProjectionOf</code> in <code>fiscalAccounting.ts</code>); every call site that
 rolls debt passes it. The constant is <code>sfaOtherDefault</code>, the mean of <code>SFA_other</code> outside the COVID quarters, in place
@@ -2038,7 +2066,9 @@ debt only in the following year, while the DDT applies the calendar-year balance
   debt equals the matching chart line at every Q4; the DDT identity closes exactly on both sheets; both launch from
   the published end-2025 debt (23.66); the exported end-2026 lira-dollar rate is 9.5 percent weaker than in the
   baseline and debt 0.57 points higher (0.44 after "Solve full GVAR", repeated there with the same checks).</p>
-<h2 id="even-coupon-effi-for-coupon-lumpy-blocs">Even-coupon EFFI for coupon-lumpy blocs<a class="headerlink" href="#even-coupon-effi-for-coupon-lumpy-blocs" title="Permanent link">&para;</a></h2>
+<h2 id="even-coupon-effi-for-coupon-lumpy-blocs-superseded">Even-coupon EFFI for coupon-lumpy blocs (superseded)<a class="headerlink" href="#even-coupon-effi-for-coupon-lumpy-blocs-superseded" title="Permanent link">&para;</a></h2>
+<p><em>Superseded in October 2026. Eight economies (CL, CO, CR, ID, MX, TH, TR, ZA) now use interest over the last four quarters
+divided by debt four quarters earlier. The earlier method is kept below as a record.</em></p>
 <p>For most economies interest is paid smoothly enough that the quarterly <code>EFFI</code> is well-behaved. Eight of
 the wider (RoW) fiscal blocs, however, pay interest on an <strong>annual/semiannual coupon calendar</strong> — one or
 two quarters carry the whole year's coupon and the others carry near-zero. Fed <strong>raw</strong> into
@@ -2105,7 +2135,8 @@ re-append) is in <a href="../REESTIMATING_MODELS/"><code>REESTIMATING_MODELS.md<
 <li><strong>Not the full four-sector FPP</strong> — only the fiscal block plus its macro linkages through the BVAR's
   correlations (no monetary-survey or BoP identities). A fiscal-block <em>extension</em> of a macro BVAR, not
   a complete financial program.</li>
-<li><strong>SFA is a closure/scenario term</strong>, not a modelled valuation/FX/contingent-liability block (Phase 2/3).</li>
+<li><strong>SFA is a closure/scenario term</strong>, not a model of valuation or contingent liabilities, except for the exchange-rate
+  valuation of foreign-currency debt in seven economies (above).</li>
 <li><strong>No amortization/maturity profile</strong> for GFN, and <strong>no accrual↔cash bridge / mixed-frequency</strong> in v1.</li>
 </ul>
 <h2 id="known-issues-and-limitations-flagged-not-yet-fixed">Known issues and limitations (flagged, not yet fixed)<a class="headerlink" href="#known-issues-and-limitations-flagged-not-yet-fixed" title="Permanent link">&para;</a></h2>
@@ -2115,13 +2146,9 @@ fix</strong>, not resolved — read this section before relying on the affected 
 <p>The debt-snowball roll-forward shrinks the debt ratio by <strong>nominal GDP growth</strong>, built as
 <code>gNomQ = Δ(real-GDP) + Δ(deflator)</code> in 100·log space (<code>fiscalAccounting.ts:169</code>). For the five
 advanced fiscal blocs <code>idx.gdp</code> correctly points at a <strong>real</strong> GDP series, so — unlike China below —
-the growth term does not double-count prices. The deflator term, however, is a true <strong>GDP deflator
-only for the US</strong> (<code>idx.gdp = GDPH</code>, <code>idx.deflator = JGDP</code>, idx 7). The other four advanced blocs
-deflate with a <strong>consumer price index, not a GDP deflator</strong> (verified against each bloc's <code>spec.json</code>
-+ <code>fiscal_meta.json</code>): EA <code>GDP_EA</code> real + <code>HICP_EA</code> (idx 6), JP <code>GDP_JP</code> real + <code>CPI_JP</code> (idx 7),
-UK <code>GDP_UK</code> real + <code>CPI_UK</code> (idx 8), CA <code>GDP_CA</code> real + <code>CPI_CA</code> (idx 8). Because real GDP already
-strips out prices, adding a CPI (rather than the matching GDP deflator) is a CPI-vs-deflator wedge in
-the nominal-growth term for EA/JP/UK/CA, not the double-price-counting error CN suffers.</p>
+the growth term does not double-count prices. The deflator term, however, is <code>JGDP</code> for the US. Since October 2026, 38 further economies use their own
+GDP deflator (<code>DEFL_&lt;CC&gt;</code>). China and New Zealand use the CPI, which leaves a small wedge between consumer prices and the
+deflator in nominal growth.</p>
 <p>For <strong>China this was previously wrong but is now fixed</strong> (surgical CN-only re-estimate, 2026-06).
 The CN model historically shipped a single <strong>nominal</strong> GDP series (<code>spec.json</code> name <em>"CN Nominal GDP
 (quarterly)"</em>), so the growth term became <code>gNomQ = Δ(nominal GDP) + Δ(CPI)</code> and <strong>added the price level
@@ -2148,12 +2175,10 @@ and superseded by the deterministic <code>driftSetter.ts</code> display translat
 <code>S_h·δc</code> shift toward the target. The tilt's failure mode described here (a singular / near-unit-root
 draw returning a <code>NaN</code> steady state that poisoned the soft-max weight sum, emptying the anchor band with
 no warning) no longer applies: <code>driftSetter.ts</code> does no per-draw reweighting.</p>
-<h3 id="4-conditional-band-uses-the-filtered-not-smoothed-covariance">4. Conditional band uses the filtered (not smoothed) covariance<a class="headerlink" href="#4-conditional-band-uses-the-filtered-not-smoothed-covariance" title="Permanent link">&para;</a></h3>
-<p>The conditional-forecast <strong>mean</strong> is the Durbin–Koopman <em>smoothed</em> path, but the <strong>band variance</strong> is
-read from the <em>filtered</em> covariance <code>filteredP[t]</code> (<code>app/src/lib/compute/kalman.ts:404–407</code>). The
-filtered covariance at quarter <code>t</code> does not yet incorporate information from a <strong>future</strong> pin, so for
-quarters <em>preceding</em> a forward conditioning point the band is <strong>overstated</strong> (wider than the true
-smoothed band). This applies to any conditioned fiscal driver pinned at a future date.</p>
+<h3 id="4-filtered-variance-during-a-drag">4. Filtered variance during a drag<a class="headerlink" href="#4-filtered-variance-during-a-drag" title="Permanent link">&para;</a></h3>
+<p>The charts read the <em>smoothed</em> variance, except while a drag is in flight, when the cheaper filtered variance is shown. The
+filtered variance does not know a pin that lies in the future, so the band is too wide in the quarters before it until the
+pin is released.</p>
 <p>For the empirical out-of-sample density caveats (the GVAR predictive intervals are over-confident at
 short horizons — a separate, opposite issue from the conditioning band above), see the
 <a href="../EMPIRICAL_EVALUATION/">Empirical Evaluation</a> page.</p>

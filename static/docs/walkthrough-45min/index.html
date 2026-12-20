@@ -366,6 +366,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../reading-a-scenario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading a Scenario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../GMAPS_US_bloc_model.pdf" class="md-nav__link">
         
   
@@ -1306,7 +1334,7 @@ from a clean baseline. Have this script on a second screen.</p>
 interest rates. But a forecast is really a <em>starting point</em>. The interesting questions come
 after: <em>what if it turns out differently?</em> What if oil spikes, what if the Fed holds rates
 higher for longer, what if China slows? This tool answers those questions.</p>
-<p>Under the hood there is a statistical model that has read decades of data for fifty
+<p>Under the hood there is a statistical model that has read decades of data for fifty-two
 economies and learned how they normally move together — when growth rises, what usually
 happens to inflation a year later; when the US sneezes, who catches a cold. We don't need to
 know the equations. We just need to know that the model captures <em>the normal relationships</em>,
@@ -1319,10 +1347,11 @@ forecast. That's the whole mental model. Everything else is detail.</p>
 point.</p>
 <p><strong>How.</strong> Move your cursor as you name each part:</p>
 <ul>
-<li><strong>The top bar (dark blue).</strong> On the left, the <strong>Country</strong> selector — right now, <em>United States</em>.
-  On the right, three small choices: <strong>Units</strong> (how the numbers are expressed), <strong>Uncertainty</strong>
-  (whether to draw confidence bands), and a <strong>Compute</strong> button. Also up here: <strong>Data coverage</strong>,
-  the <strong>User Manual</strong>, and <strong>Docs</strong>.</li>
+<li><strong>The top bar (dark blue), two rows.</strong> In the middle, the <strong>Country</strong> selector — right now, <em>United
+  States</em> — with <strong>Data &amp; coverage</strong> beside it, and right under it the <strong>New scenarios</strong> switch
+  (anticipated or unanticipated pins). On the left, under the title, <strong>Horizon</strong> and <strong>Units</strong> (how the
+  numbers are expressed). On the right, the <strong>User Manual</strong> and <strong>Docs</strong>, and under them <strong>Uncertainty</strong>
+  (whether to draw confidence bands) and the <strong>Compute</strong> button.</li>
 <li><strong>The left panel (white).</strong> This is your <strong>control room</strong>. From top to bottom: your <strong>Scenario</strong>
   (name, save, load, reset), <strong>Long-run targets</strong>, <strong>External forecasts</strong>, <strong>Cross-border
   spillovers</strong>, and <strong>Policy counterfactual</strong>. We'll visit each.</li>
@@ -1406,7 +1435,7 @@ touching the near-term path.</p>
 <p>"The near-term forecast is about momentum — what's happening right now. The <em>long run</em> is about
 anchors — where the economy comes to rest once the dust settles. Sometimes the model's own
 resting point drifts a little from what we believe policy will deliver. Here I can say, gently,
-'in the long run, inflation comes home to 2%,' and the tool tilts the whole path toward that
+'in the long run, inflation comes home to 2%,' and the tool bends the path toward that
 without breaking the near-term story."</p>
 </blockquote>
 <p><strong>What you find.</strong> Every chart for that variable shifts smoothly so that the <em>tail</em> of the forecast
@@ -1414,8 +1443,8 @@ lands on your target, while the first few quarters barely move. It's a <em>lean<
 <h3 id="2023-min-the-shortcut-consensus-anchors">20–23 min · The shortcut: consensus anchors<a class="headerlink" href="#2023-min-the-shortcut-consensus-anchors" title="Permanent link">&para;</a></h3>
 <p><strong>What you do.</strong> Apply a ready-made, credible set of long-run values in one click.</p>
 <p><strong>How.</strong> If the panel shows <strong>"Apply consensus anchors,"</strong> click it. It fills in publicly known
-long-run values — the inflation target, trend growth, the neutral interest rate, normal
-unemployment — all at once. A small badge confirms they're applied; <strong>Clear</strong> reverts to the
+long-run values — the inflation target and, for some economies, trend growth or a fiscal ratio — all at once. (Policy rates
+and unemployment are not in the set.) A small badge confirms they're applied; <strong>Clear</strong> reverts to the
 model's own estimates.</p>
 <p><strong>Say this:</strong></p>
 <blockquote>
@@ -1485,14 +1514,14 @@ a real forecasting round.</p>
 <blockquote>
 <p>"So far we've been in one country. But the US doesn't move alone — when US demand rises, it buys
 more from Europe, Japan, China; their exports rise; their central banks react. The tool knows
-these trade and financial links for fifty economies. Turning them on lets a shock <em>travel.</em>"</p>
+these trade and financial links for thirty-five economies. Turning them on lets a shock <em>travel.</em>"</p>
 </blockquote>
 <h3 id="3438-min-solve-the-linked-system">34–38 min · Solve the linked system<a class="headerlink" href="#3438-min-solve-the-linked-system" title="Permanent link">&para;</a></h3>
 <p><strong>What you do.</strong> Push the US, then let the effect ripple to its partners.</p>
 <p><strong>How.</strong>
 1. Make sure you still have a US scenario (your growth nudge, or the WEO pinned).
 2. On the left, open <strong>Cross-border spillovers</strong> and click <strong>▶ Solve full GVAR</strong>.
-3. Wait a few seconds — a badge shows it's working. Then switch the <strong>Country</strong> selector to <strong>Euro
+3. Wait 10 to 15 seconds — a badge shows it's working. Then switch the <strong>Country</strong> selector to <strong>Euro
    Area</strong> (or <strong>Japan</strong>).</p>
 <p><strong>Say this while it solves:</strong></p>
 <blockquote>
@@ -1501,8 +1530,9 @@ together</em> — the US pushes Europe, Europe pushes back, until everything is 
 That back-and-forth is exactly what a spreadsheet can't do."</p>
 </blockquote>
 <p><strong>What you find.</strong> Europe's (or Japan's) forecast has shifted in response to what you did to the US —
-even though you never touched Europe directly. The shock <em>travelled through trade and financial
-linkages</em>, the way it does in the real world.</p>
+even though you never touched Europe directly. Europe's model has been
+given the other models' forecasts in place of its own guess of them. Read the change as the outcome of linked models: it
+combines spillovers with differences between the models (<a href="../reading-a-scenario/">Reading a Scenario</a>).</p>
 <p><strong>Say this (tie it back):</strong></p>
 <blockquote>
 <p>"And notice: if I pinned the US to the IMF's forecast and hit solve, the tool keeps the US exactly

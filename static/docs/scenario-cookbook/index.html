@@ -372,6 +372,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../reading-a-scenario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading a Scenario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../GMAPS_US_bloc_model.pdf" class="md-nav__link">
         
   
@@ -563,6 +591,17 @@
     <span class="md-ellipsis">
       
         9 · Fiscal default likelihood ↑ (sovereign risk premium)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-risk-shock-volatility-spike-us-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10 · Risk shock / volatility spike (US only)
       
     </span>
   </a>
@@ -1272,6 +1311,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#10-risk-shock-volatility-spike-us-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10 · Risk shock / volatility spike (US only)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#using-a-recipe" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1315,8 +1365,8 @@
 reachable from the <strong>Cookbook ▾</strong> button in the Control Panel's scenario header (next to <strong>Save</strong> /
 <strong>Load</strong>). It replaces the old download-only <em>Example</em> link: instead of downloading a spreadsheet and
 re-importing it, you pick a recipe and load its conditioning into the active scenario with one click.</p>
-<p>Each recipe is authored for the three fully-instrumented blocs — <strong>US</strong>, <strong>EA</strong>, <strong>CN</strong> — with
-bloc-specific variable IDs and restriction counts, and embodies a deliberate two-stage pedagogy:</p>
+<p>There are ten recipes for the United States (<strong>US</strong>); nine of them also exist for the euro area (<strong>EA</strong>) and China (<strong>CN</strong>),
+with bloc-specific variable IDs and restriction counts. Each embodies a deliberate two-stage pedagogy:</p>
 <ul>
 <li><strong>Load naive</strong> — condition the <em>head</em> variable(s) alone and let the model fill in everything else.
   The result is the model's <em>own</em> read of that single move, which is usually <strong>demand-led</strong> (the BVAR's
@@ -1353,8 +1403,8 @@ restricted) is the fixed design.</p>
   any prior pins are wiped — identical to the Excel-import behaviour. A variable referenced by a recipe
   but absent from the current bloc is <strong>skipped and surfaced</strong> in a small transient note (it is never
   silently dropped).</li>
-<li><code>GLB_OIL</code> is a <code>global</code>-block variable: conditioning it propagates to <strong>every</strong> bloc automatically at
-  solve time (<code>gvarSolve.ts</code> <code>applyGlobalPins</code>), so the energy recipe is global by construction.</li>
+<li><code>GLB_OIL</code> is set by the US model. Pinned on the US page, it reaches the other economies after <strong>Solve full GVAR</strong>,
+  and not before.</li>
 <li><strong>Cross-country spillovers (v1 scope).</strong> A recipe writes only the <strong>active bloc's</strong> pins. To see the
   cross-country answer, press <strong>Solve full GVAR</strong> after loading (the existing ChartGrid mirror effect
   propagates the active pins into <code>gvarPins</code>). Multi-bloc-in-one-click recipes are a deferred follow-up.</li>
@@ -1374,7 +1424,7 @@ restricted) is the fixed design.</p>
 <td>Corporate yield / spread</td>
 <td><code>FAAA</code> (Aaa)</td>
 <td><code>EACORP</code> (IG 10y)</td>
-<td>— (<code>CORP_CN</code> <em>is</em> the sovereign)</td>
+<td>— (<code>YIELD10_CN</code> <em>is</em> the sovereign)</td>
 </tr>
 <tr>
 <td>US Baa corporate spread</td>
@@ -1386,7 +1436,7 @@ restricted) is the fixed design.</p>
 <td>Government 10y / safe rate</td>
 <td><code>GLB_USLR</code></td>
 <td><code>YIELD10_EA</code></td>
-<td><code>CORP_CN</code> (sovereign 10y)</td>
+<td><code>YIELD10_CN</code> (sovereign 10y)</td>
 </tr>
 <tr>
 <td>Policy rate</td>
@@ -1475,8 +1525,8 @@ the restriction pushes the safe 10y <strong>down</strong> (−0.56 pp, flight-to
 (+2.56 pp) and the output hit deepens sharply (−7.3 % vs +0.3 %).</p>
 <p><strong>Country notes.</strong> US: corp = <code>FAAA</code>, safe 10y = <code>GLB_USLR</code>, equity = <code>GLB_USEQ</code>, policy = <code>POLRATE</code>.
 EA: corp = <code>EACORP</code>, safe 10y = <code>YIELD10_EA</code>, policy = <code>POLRATE_EA</code> (EA enters a severe recession in
-the scenario). <strong>CN has no separate corporate yield</strong> — <code>CORP_CN</code> <em>is</em> the sovereign 10y, so a "pure IG
-spread" is not identifiable; the CN override widens <code>CORP_CN</code> to a smaller <strong>+250 bp</strong> (managed, lower
+the scenario). <strong>CN has no separate corporate yield</strong> — <code>YIELD10_CN</code> <em>is</em> the sovereign 10y, so a "pure IG
+spread" is not identifiable; the CN override widens <code>YIELD10_CN</code> to a smaller <strong>+250 bp</strong> (managed, lower
 beta) and holds the <strong>3M interbank rate (<code>RATE_CN</code>) unchanged</strong>, isolating a term/credit-premium move at
 the long end with the short rate fixed, plus the shared global equity decline.</p>
 <blockquote>
@@ -1506,13 +1556,13 @@ conditioning oil alone gives the wrong-signed "demand read" (output up).</p>
   for a supply disruption.</li>
 <li><strong>Restricted</strong> — keep the oil path and <strong>add</strong> the supply + financial-conditions co-movement: real
   GDP <strong>down</strong> (US ~−3.5, EA ~−4, CN ~−2.5 q/q-ann, decaying over ~2 yr), inflation <strong>up</strong> (anchored to
-  ECB WP 2905, scaled to gas +160 %), corporate spread <strong>+50 bp</strong> (<code>FAAA</code>/<code>EACORP</code>; +100 bp for <code>CORP_CN</code>),
+  ECB WP 2905, scaled to gas +160 %), corporate spread <strong>+50 bp</strong> (<code>FAAA</code>/<code>EACORP</code>; +100 bp for <code>YIELD10_CN</code>),
   and equity <strong>~−12 %</strong> (<code>GLB_USEQ</code>). This converts a textbook goods-market oil shock into the full
   macro-FINANCIAL adverse scenario.</li>
 </ul>
 <p><em>Verified on the live US engine:</em> naive (oil-only) output <strong>+0.4 %</strong> q0–3 (demand read); restricted
 output <strong>down</strong> (&lt; −0.3 %) with inflation higher — the restriction <strong>flips the output sign</strong>.</p>
-<p><strong>Country notes.</strong> gdp = <code>GDPH</code>/<code>GDP_EA</code>/<code>GDP_CN</code>; infl = <code>JGDP</code>/<code>HICP_EA</code>/<code>CPI_CN</code>; corp = <code>FAAA</code>/<code>EACORP</code>/<code>CORP_CN</code>;
+<p><strong>Country notes.</strong> gdp = <code>GDPH</code>/<code>GDP_EA</code>/<code>GDP_CN</code>; infl = <code>JGDP</code>/<code>HICP_EA</code>/<code>CPI_CN</code>; corp = <code>FAAA</code>/<code>EACORP</code>/<code>YIELD10_CN</code>;
 equity = <code>GLB_USEQ</code>. <strong>EA is the most oil-import-intensive bloc</strong>, so its output/inflation hit is
 deepest; <strong>CN's <code>GDP_CN</code> is real</strong> and its managed/subsidised pass-through warrants a cushioned
 calibration. A <em>severe</em> variant maps to the WEO severe leg: oil +100 % sustained (<code>GLB_OIL</code> +69.3),
@@ -1544,7 +1594,7 @@ on the dollar</strong> (judged 8–16 % overvalued), so imports rise and the <st
   <strong>+0.9 q/q-ann GDP impulse</strong> for ~1 yr (the documented above-potential boost) <strong>and</strong> the
   procyclical-at-full-employment restriction — the <strong>policy rate up ~+50 bp</strong> (<code>POLRATE</code>, the Fed
   "raises at a faster pace" → upward dollar pressure → wider CA). The pedagogical payload is the
-  <strong>joint</strong> deterioration: debt/GDP up (fiscal block) <strong>and</strong>, once the external/NFA satellite is live,
+  <strong>joint</strong> deterioration: debt/GDP up (fiscal block) <strong>and</strong> (external block)
   trade balance / net-foreign-assets down.</li>
 </ul>
 <p><em>Verified on the live US engine:</em> the fiscal drivers are conditioned in <strong>both</strong> stages (the debt
@@ -1585,7 +1635,7 @@ than the endogenous reaction function would deliver.</p>
 </ul>
 <p><strong>Country notes.</strong> equity = <code>GLB_USEQ</code> (global); corp spread = <code>FAAA</code> (US) / <code>EACORP</code> (EA); safe 10y =
 <code>GLB_USLR</code> (US) / <code>YIELD10_EA</code> (EA); policy rate = <code>POLRATE</code> / <code>POLRATE_EA</code> / <code>POLRATE_CN</code>. <strong>CN has no
-traded IG corporate spread</strong> (<code>CORP_CN</code> is the sovereign 10y), so the CN block uses <code>CORP_CN</code> with a
+traded IG corporate spread</strong> (<code>YIELD10_CN</code> is the sovereign 10y), so the CN block uses <code>YIELD10_CN</code> with a
 <strong>POSITIVE</strong> sign — in a global risk-off EM sovereign yields <strong>rise</strong> via capital outflow and a
 sovereign-risk-premium channel, the opposite of the AE safe-haven bid — and takes equity from the
 global <code>GLB_USEQ</code>. Magnitudes are ~half the full Fed crisis severity (a sharp repricing, not a
@@ -1723,13 +1773,13 @@ is why inflation does not mean-revert and the term premium rises.</p>
 <li><strong>Restricted</strong> — hold inflation <strong>+2 q/q-ann through the long horizon</strong> (matching the ~+1.8 pp yr-3
   residual above target) <strong>and</strong> impose the term-premium repricing as an <strong>abrupt, front-loaded jump</strong>
   (not a slow build): <strong>EA 10y +260 bp</strong> in yr 1 easing to +175 bp (<code>YIELD10_EA</code>); <strong>US 10y +220 bp</strong>
-  easing to +125 bp (<code>GLB_USLR</code>); <strong>CN sovereign a muted +100 bp → +75 bp</strong> (<code>CORP_CN</code>, the China FSSA
+  easing to +125 bp (<code>GLB_USLR</code>); <strong>CN sovereign a muted +100 bp → +75 bp</strong> (<code>YIELD10_CN</code>, the China FSSA
   imported-oil-supply case with a smaller, partly de-coupled domestic rate response).</li>
 </ul>
 <p><em>Verified on the live US engine:</em> naive long-horizon inflation fades (transitory); restricted
 <strong>persists</strong> (&gt; +1.5 % q10–15) and lifts the long 10y yield vs naive (the term premium).</p>
 <p><strong>Country notes.</strong> infl = <code>JGDP</code>/<code>HICP_EA</code>/<code>CPI_CN</code>; long yield = <code>GLB_USLR</code> (US) / <code>YIELD10_EA</code> (EA) /
-<code>CORP_CN</code> (CN sovereign-10y proxy). Magnitudes are <strong>bloc-specific</strong> (calibrated to the EBA adverse 10y
+<code>YIELD10_CN</code> (CN sovereign-10y proxy). Magnitudes are <strong>bloc-specific</strong> (calibrated to the EBA adverse 10y
 paths and the IMF China FSSA), not held identical.</p>
 <blockquote>
 <p><strong>What changed.</strong> The naive spike was raised <strong>+3 → +4</strong> (the EBA peak was 9.7 %), and the long-yield
@@ -1754,7 +1804,7 @@ widen; banks holding sovereign debt take losses and tighten — the sovereign-ba
 debt-service feeds the self-reinforcing <strong>risk-premium → debt → risk-premium</strong> loop.</p>
 <ul>
 <li><strong>Naive</strong> — the 10y <strong>government</strong> yield <strong>up ~+200 bp</strong> peak, persistent (a <em>level shift</em>, only partly
-  decaying — <code>GLB_USLR</code>/<code>YIELD10_EA</code>/<code>CORP_CN</code>), rest free. The model reads a higher safe rate as
+  decaying — <code>GLB_USLR</code>/<code>YIELD10_EA</code>/<code>YIELD10_CN</code>), rest free. The model reads a higher safe rate as
   <strong>tighter monetary</strong> conditions — but unlike a flight-to-quality recession (where the safe 10y
   <em>falls</em>), this looks like an <em>unexplained tightening</em>.</li>
 <li><strong>Restricted</strong> — keep the sovereign-yield pin and <strong>add</strong> the fiscal-distress co-movement that
@@ -1764,10 +1814,10 @@ debt-service feeds the self-reinforcing <strong>risk-premium → debt → risk-p
   sovereign yield rises WHILE equity and output collapse</strong> — the sovereign is no longer a haven
   (safety-premium erosion). Reads through to the <strong>fiscal block</strong>, worsening debt/GDP.</li>
 </ul>
-<p><strong>Country notes.</strong> gov10y = <code>GLB_USLR</code> (US) / <code>YIELD10_EA</code> (EA) / <code>CORP_CN</code> (CN sovereign); corp =
+<p><strong>Country notes.</strong> gov10y = <code>GLB_USLR</code> (US) / <code>YIELD10_EA</code> (EA) / <code>YIELD10_CN</code> (CN sovereign); corp =
 <code>GLB_USBAA</code> (US <strong>Baa</strong> — the more credit-sensitive, Fed-BBB-consistent lever) / <code>EACORP</code> (EA); equity =
-<code>GLB_USEQ</code>. <strong>CN's <code>CORP_CN</code> IS the sovereign yield</strong> with no separate corporate spread, so the CN
-override applies the risk premium to <code>CORP_CN</code>, drops the corporate-spread leg, and keeps equity +
+<code>GLB_USEQ</code>. <strong>CN's <code>YIELD10_CN</code> IS the sovereign yield</strong> with no separate corporate spread, so the CN
+override applies the risk premium to <code>YIELD10_CN</code>, drops the corporate-spread leg, and keeps equity +
 output-down distress sized smaller (managed market, capital-account frictions). <strong>EA magnitudes are
 deeper than the US</strong> (periphery sovereign-spike / sovereign-bank loop, 2010-12 + Spain 2024 FSSA).</p>
 <blockquote>
@@ -1777,6 +1827,20 @@ credit-sensitive, Fed-BBB-consistent grade; spread/GDP magnitudes raised toward 
 falsifiable distress identifier (safe yield up <em>while</em> equity/output collapse = the sovereign is no
 longer a haven).</p>
 </blockquote>
+<hr />
+<h2 id="10-risk-shock-volatility-spike-us-only">10 · Risk shock / volatility spike (US only)<a class="headerlink" href="#10-risk-shock-volatility-spike-us-only" title="Permanent link">&para;</a></h2>
+<p><strong>Source.</strong> The uncertainty-shock literature (Bloom 2009, <em>Econometrica</em>) and the VIX spikes of 2008, 2011, 2015, 2018 and
+2020.</p>
+<ul>
+<li><strong>Naive</strong> — the VIX (<code>SP500VOL</code>) jumps to about 45 to 50 and fades over two years; nothing else is pinned. The model
+  carries the VIX as a variable of its own, so the rest follows from its estimated co-movement: output falls by about
+  1.3 percent after one to two years, equity by about 9.5 percent, and the 10-year yield by about 0.2 points.</li>
+<li><strong>Restricted</strong> (optional) — add a small fall in inflation. The model reads a volatility spike with slightly <em>higher</em>
+  inflation. The literature does not settle the sign, so the first stage stands on its own.</li>
+</ul>
+<p>The VIX is in the US model only. After <strong>Solve full GVAR</strong> the other economies receive the shock through US equity prices
+and the Baa yield (<code>GLB_USEQ</code>, <code>GLB_USBAA</code>). The figures above are the recipe's own notes and have not been recomputed on
+the current data pack.</p>
 <hr />
 <h2 id="using-a-recipe">Using a recipe<a class="headerlink" href="#using-a-recipe" title="Permanent link">&para;</a></h2>
 <ol>
@@ -1790,9 +1854,7 @@ longer a haven).</p>
 <li><strong>Save</strong> / <strong>Load</strong> still export/import a scenario to/from Excel exactly as before; the cookbook does
    not change that workflow.</li>
 </ol>
-<p>Recipes #3 (fiscal loosening) and #7 (deglobalization) explicitly <em>read through</em> to the external / NFA
-satellite once that block ships, and #3 / #9 to the fiscal block; the cookbook is the demand side of
-those satellites' pedagogy.</p>
+<p>Recipes #3 (fiscal loosening) and #7 (deglobalization) also move the external accounts, and #3 and #9 the debt path.</p>
 <hr />
 <h2 id="reading-a-loaded-recipe-in-shock-space-the-drivers-panel">Reading a loaded recipe in shock space — the Drivers panel<a class="headerlink" href="#reading-a-loaded-recipe-in-shock-space-the-drivers-panel" title="Permanent link">&para;</a></h2>
 <p>Every recipe above is written in <strong>observable space</strong>: it pins yields, output, prices and equity, and

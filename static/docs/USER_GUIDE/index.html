@@ -345,6 +345,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#anticipated-or-unanticipated-pins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anticipated or unanticipated pins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-quote-a-cross-border-number" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you quote a cross-border number
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#where-to-go-next-in-the-manual" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -430,6 +452,34 @@
     
   
     User Manual (PDF)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reading-a-scenario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading a Scenario
   
 
     
@@ -1083,6 +1133,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#anticipated-or-unanticipated-pins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anticipated or unanticipated pins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-quote-a-cross-border-number" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you quote a cross-border number
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#where-to-go-next-in-the-manual" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1135,13 +1207,13 @@ Examples that name the on-screen controls. When this page and the manual disagre
 </ol>
 <h2 id="your-first-scenario-in-five-minutes">Your first scenario in five minutes<a class="headerlink" href="#your-first-scenario-in-five-minutes" title="Permanent link">&para;</a></h2>
 <p><strong>1. Open the tool and pick a country.</strong> The <strong>Country</strong> dropdown in the top bar reads
-<strong>United States</strong> by default. The <strong>GVAR</strong> group in that dropdown lists the economies linked into
-the cross-country system; everything under <strong>Other countries</strong> moves on its own. Leave <strong>Units</strong>
+<strong>United States</strong> by default. The dropdown has two groups: <strong>Main AEs</strong> (the United States, the euro
+area, Japan and the United Kingdom) and <strong>Other countries</strong>. Leave <strong>Units</strong>
 on <strong>q/q ann.</strong> (quarter-on-quarter, annualised) and <strong>Uncertainty</strong> on <strong>None</strong>.</p>
 <p><strong>2. Read one chart before touching anything.</strong> On the <strong>Inflation</strong> chart: history sits on a
 lightly shaded background (solid line = observed data); the forecast is the dotted line labelled
-<strong>Baseline</strong>, wrapped in the model's own faint grey fan. The first forecast quarter is labelled
-<strong>NC</strong> — short for nowcast, the model's estimate of the current, not-yet-published quarter. If a
+<strong>Baseline</strong>, wrapped in the model's own faint grey fan. A dotted vertical line labelled <strong>Data to 2026 Q2</strong>
+marks the last data quarter; the forecast starts at the first point to its right. If a
 series' latest quarters are amber and dashed, the model filled them in — they are flagged, not
 data.</p>
 <p><strong>3. Bend the policy rate.</strong> On the <strong>Policy Rate</strong> chart, click the small <strong>condition</strong> button in
@@ -1165,13 +1237,14 @@ button with an amber <strong>exp</strong> badge appears above the chart grid, in
 stochastic general equilibrium (DSGE) model taken from the Macroeconomic Model Base, and reports
 which sequence of <em>that model's own</em> structural shocks would have produced the path you are looking
 at, over the first twelve forecast quarters.</p>
-<p>With no clicks on the United States it opens on Smets–Wouters (2007), watching all seven of that
-model's observables and naming all seven of its shocks. The answer is drawn as stacked
-contributions in three classes — Monetary, Demand, Supply — anchored on the baseline in the same
-units as the main chart, with a grey <strong>Residual (unexplained)</strong> band for anything the named shocks
+<p>With no clicks on the United States it opens on Christiano–Motto–Rostagno (2014) and the policy
+rate, with the shocks shown in <strong>Groups</strong>. Pick Smets–Wouters (2007) under <strong>Change model</strong> to watch
+all seven of that model's observables and name all seven of its shocks; the answer is then drawn as
+stacked contributions in three classes — Monetary, Demand, Supply. Either way it is anchored on the
+baseline in the same units as the main chart, with a grey <strong>Residual (unexplained)</strong> band for anything the named shocks
 cannot reproduce, and a 100 % shares strip underneath. The <strong>Contributions to</strong> dropdown switches
-which observable you are reading. On other countries the four extra observables are not in the
-data, so the panel runs on output, inflation and the policy rate alone, <strong>Classes</strong> is greyed out,
+which observable you are reading. On other countries it opens on Smets–Wouters, but the four extra observables
+are not in the data, so the panel runs on output, inflation and the policy rate alone, <strong>Classes</strong> is greyed out,
 and <strong>Groups</strong> gives one series per shock instead.</p>
 <p>Read it as a conditional statement rather than a diagnosis. It says which mix of <em>this</em> model's
 shocks reproduces the path, not what caused it, and a different model gives a different mix. The
@@ -1180,6 +1253,50 @@ sequence the same model generated — never that the labels are the right ones f
 <p><strong>7. Clean up.</strong> In the left control panel, click <strong>Reset</strong> at the top of the <strong>Scenario</strong> section
 (clears the active scenario for the current country only), and set <strong>Uncertainty</strong> back to
 <strong>None</strong>. You are back at the model's own view.</p>
+<h2 id="anticipated-or-unanticipated-pins">Anticipated or unanticipated pins<a class="headerlink" href="#anticipated-or-unanticipated-pins" title="Permanent link">&para;</a></h2>
+<p>A scenario is a conditional expectation: what each model expects for every variable, given the pins. The two methods
+differ in which pins the forecast for a quarter knows.</p>
+<p>By default GMAPS reads your pins as <strong>anticipated</strong>. Every quarter knows all the pins, later ones included (the Kalman
+smoother), and the cross-border solve makes every economy consistent with its partners over all 20 forecast quarters
+at once. Variables can therefore move before a pinned quarter; in a reduced-form model that is inference, not
+foresight.</p>
+<p>The other reading, <strong>unanticipated</strong>, is the one users of structural models expect. Each pin is a surprise in its
+own quarter, met by the reduced-form innovation that closes its gap to the previous quarter's forecast, and no
+further shocks are expected. Nothing moves before the pin, and the cross-border solve is enforced quarter by quarter.</p>
+<p>Each scenario has its own method. The switch <strong>New scenarios: Anticipated | Unanticipated</strong>, at the top of the screen
+directly under the <strong>Country</strong> dropdown, sets the method of the scenarios you create from then on; a scenario that
+already has pins keeps its method when you press the switch. Unanticipated scenarios carry an <strong>Unant.</strong> tag on
+their tab at the foot of the screen, and the <strong>Unanticipated</strong> button turns amber while the switch is on it.
+<strong>Settings</strong> → <strong>Conditional forecast</strong> repeats the switch with a longer explanation.</p>
+<p>To compare the two methods, select a scenario, set the switch to the other method and press <strong>Duplicate</strong> (next to
+<strong>+ Add Scenario</strong>). The copy, for instance "Scenario 1 (unanticipated)", has the same pins and is solved the other
+way, and both paths appear on the same charts; the legends name each scenario's method. A saved session and the
+CSV, Excel and DDT exports record the method of each scenario.</p>
+<ul>
+<li>The baseline is the same for both methods; only the scenario changes.</li>
+<li>For now an unanticipated scenario gives the mean path only. Uncertainty bands, imported WEO/SPF forecasts, fiscal
+  targets, the long-run spillover from other countries' targets, and euro-member pins and spillovers are refused
+  with a message; to use them, set the switch to <strong>Anticipated</strong> and press <strong>Duplicate</strong>. The policy counterfactual
+  and the optimal policy work with both methods.</li>
+<li>Cross-border results can differ a lot between the methods. In the paper's US credit-spread scenario, world GDP is 2.2
+  percent below baseline after three years when unanticipated and 4.3 percent when anticipated. Most of that gap comes
+  from the 20-quarter solve horizon (see <strong>Global solve horizon</strong> below), not from anticipation as such.</li>
+<li>Linked quarter by quarter, the economies have a root slightly above one (1.054, from Japan's exchange rate). Read
+  the later years of an unanticipated cross-border scenario with care; the solve badge shows the root.</li>
+<li><strong>Settings</strong> → <strong>Global solve horizon</strong> lets an anticipated scenario link the economies over 40, 80 or 120 quarters
+  instead of 20. The charts still show the usual quarters, but the results change: in the same scenario, world GDP
+  after three years is 4.3 percent below baseline at 20 quarters, 1.4 at 40, 2.7 at 80 and 2.4 at 120. The first solve
+  takes about half a minute at 40 quarters, 1.5 minutes at 80 and 4 minutes at 120. Uncertainty bands, imported
+  forecasts, and euro-member pins and spillovers need 20 quarters. Unanticipated scenarios do not depend on it.</li>
+</ul>
+<p>The manual's §5.6 gives the definitions, the full list and the checks.</p>
+<h2 id="before-you-quote-a-cross-border-number">Before you quote a cross-border number<a class="headerlink" href="#before-you-quote-a-cross-border-number" title="Permanent link">&para;</a></h2>
+<p>The global solve links 35 separately estimated models: what each one assumes about the rest of the world must equal what
+the others forecast. Part of its answer is spillover. Part is disagreement between the models, which the links amplify.
+In the credit-spread scenario the US model on its own has US GDP 0.2 percent above baseline after three years; linked,
+it is 2.1 percent below. So report the domestic solve next to the global one, compare solve horizons, and read the bands
+as uncertainty given the partners' paths. <strong><a href="../reading-a-scenario/">Reading a Scenario</a></strong> explains why in two pages;
+the manual's §5.10 has the derivation and a table of all the assumptions.</p>
 <h2 id="where-to-go-next-in-the-manual">Where to go next in the manual<a class="headerlink" href="#where-to-go-next-in-the-manual" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1199,7 +1316,7 @@ sequence the same model generated — never that the labels are the right ones f
 </tr>
 <tr>
 <td>§5 The global model</td>
-<td>Cross-border transmission: switch it on and let a US scenario reach the euro area, Japan, and China</td>
+<td>Cross-border transmission: switch it on and let a US scenario reach the euro area, Japan, and China; anticipated or unanticipated pins (§5.6)</td>
 </tr>
 <tr>
 <td>§6–7 Public finances and external accounts</td>

@@ -370,6 +370,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../reading-a-scenario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading a Scenario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../GMAPS_US_bloc_model.pdf" class="md-nav__link">
         
   
@@ -2100,7 +2128,7 @@ identities (SFA as the exact residual of the app's debt recursion) are unchanged
 </tr>
 <tr>
 <td><code>EFFI</code></td>
-<td>effective interest rate = net interest / lagged gross debt × 100, annualised</td>
+<td>effective interest rate = interest paid / lagged gross debt × 100, annualised (net interest for China)</td>
 <td>% p.a.</td>
 </tr>
 <tr>
@@ -2177,8 +2205,7 @@ data changed, the fiscal SFA still must be rebuilt so the residual stays exact a
 </blockquote>
 <h3 id="22-optional-refresh-the-human-checkable-walkthrough">2.2 (Optional) refresh the human-checkable walkthrough<a class="headerlink" href="#22-optional-refresh-the-human-checkable-walkthrough" title="Permanent link">&para;</a></h3>
 <p>A reviewer-facing Excel walkthrough of the US/UK fiscal accounting lives at
-<code>docs/fiscal_accounting_walkthrough_US_UK.xlsx</code> (the user's source is
-<code>docs/Temp/Fiscal_Accounting_US_UK_NSA(1).xlsx</code>). Regenerate it after a fiscal rebuild:</p>
+<code>docs/fiscal_accounting_walkthrough_US_UK.xlsx</code>. Regenerate it after a fiscal rebuild:</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>pipeline/build_fiscal_walkthrough_xlsx.py
 </code></pre></div>
 <h3 id="23-even-coupon-effi-rebuild-coupon-lumpy-row-fiscal-blocs">2.3 Even-coupon EFFI rebuild (coupon-lumpy RoW fiscal blocs)<a class="headerlink" href="#23-even-coupon-effi-rebuild-coupon-lumpy-row-fiscal-blocs" title="Permanent link">&para;</a></h3>
@@ -2356,7 +2383,7 @@ npx<span class="w"> </span>vitest<span class="w"> </span>run<span class="w">    
   <code>fiscal-conditioning-integration.test.ts</code> — the debt back-cast and the SFA-forward projection.</li>
 <li><strong>GVAR:</strong> <code>gvar-us-endogenous.test.ts</code>, <code>gvar-coupling-artifact.test.ts</code> (artifact ≡ live),
   <code>gvar-closed-form-routing.test.ts</code>, <code>gvar-derived-topology.test.ts</code>,
-  <code>gvar-direct-coupling-strip-equivalence.test.ts</code>, <code>gvar-convergence.test.ts</code>,
+  <code>gvar-convergence.test.ts</code>,
   <code>gvar-band-solve.test.ts</code>.</li>
 <li><strong>Scale canary:</strong> <code>scenario-scale-convention.test.ts</code> — if <code>n</code> changed, its fixture may be pinned to
   the old layout; regenerate via <code>pipeline/_verify/gt.m</code> (resolves columns by variable id, so it is

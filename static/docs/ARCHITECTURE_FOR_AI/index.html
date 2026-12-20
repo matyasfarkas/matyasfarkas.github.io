@@ -370,6 +370,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../reading-a-scenario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading a Scenario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../GMAPS_US_bloc_model.pdf" class="md-nav__link">
         
   
@@ -1736,7 +1764,7 @@ SHA-256 and size and dates every economy. The tool reads every data file through
 data is compiled in except the list of economies the UI knows. A new pack (a quarterly data shift or a
 re-estimated model) therefore needs no new app version: the web build serves whatever pack it was
 built with, and the desktop app reads an update pack dropped into its data folder. See §2a. The live
-pack is <code>2026Q2-reest-20261209-fxval</code> (app 4.3.0, both sites since 10 Dec 2026): the Oct 2026 genuine-data
+pack is <code>2026Q2-reest-20261209-fxval</code> (both sites since 10 Dec 2026; app 4.5.0 since 19 December 2026): the Oct 2026 genuine-data
 re-estimation <code>2026Q2-reest-20261008b</code> (data to 2026Q2), re-run in December with the stock-flow adjustment of seven
 economies (TR MX HU CO ID ZA BR) net of exchange-rate valuation (<code>SFA_other</code>; <code>fiscal-block-methodology.md</code>), with the
 later corrections listed in <code>CHANGELOG.md</code> (world GDP weights over the 35 coupled blocs, the <code>dsge/opp/</code> optimal-move
@@ -1789,9 +1817,9 @@ and the members are separate.</p>
     app/page.tsx             Top-level layout; loads BVAR + GVAR data; mounts the panels
     components/
       charts/ChartGrid.tsx   THE central component: charts, conditioning, fiscal block, band compute
-      controls/              TopBar (country selector — grouped &quot;GVAR&quot;/&quot;Other countries&quot; optgroups
-                             driven by isGvarCountry, plain names), ControlPanel, ScenarioBar,
-                             SliderInput, ExperimentalToggle, DriversDrawer (§8c),
+      controls/              TopBar (country selector — &quot;Main AEs&quot; (US, EA, JP, UK) / &quot;Other countries&quot;
+                             optgroups via MAIN_AES, plain names; PathTimingToggle under it), ControlPanel, ScenarioBar,
+                             SliderInput, DriversDrawer (§8c),
                              SettingsPanel + DataPackSection (which pack is loaded; desktop
                              &quot;Open data folder&quot; / &quot;Reload&quot;)
       DataPackGate.tsx       wraps the app: renders nothing until the manifest has loaded and
@@ -1859,7 +1887,8 @@ backend/                     FastAPI (optional, custom DSGE rules only)
   source (bundled / update / external), plus the desktop "Open data folder" and "Reload" buttons.</li>
 <li><strong>What is still compiled in:</strong> the economy list (<code>countries.ts</code>, the <code>CountryCode</code> union) and a
   build-time copy of the weights + 6 specs in <code>gvarSolve.ts</code> (module-load default topology, test
-  default, fetch-failure fallback, and the candidate-bloc list <code>GVAR_BLOC_CANDIDATES</code>). So a pack can
+  default, a pack that lists no weights, and the candidate-bloc list <code>GVAR_BLOC_CANDIDATES</code>; a listed file that
+  fails its check is an error, not a fallback). So a pack can
   update existing economies but cannot add one.</li>
 <li><strong>Tools:</strong> <code>pack-build.mjs --pack-id &lt;id&gt;</code> stamps the manifest (packs are immutable by rule: never
   re-use an id for different content — the script does not enforce it); <code>pack-verify.mjs
@@ -1876,9 +1905,8 @@ backend/                     FastAPI (optional, custom DSGE rules only)
   level deviation + scenario levels) via the DK smoother.</li>
 <li><code>gvarFc = useGvarForecast(...)</code> — for any active GVAR bloc (the endogenous US + EA + the 33 RoW
   blocs), the <strong>cross-country</strong> propagated forecast (solved in a Web Worker). <code>null</code> for a non-GVAR
-  country (a euro member). Under the endogenous-US topology it returns a <strong>two-tier</strong> result: a fast
-  <code>mode:'direct'</code> first-order preview on every pin edit, and the complete <code>mode:'full'</code> fixed point on
-  the explicit "Solve full GVAR" button (<code>solveFullToken</code>) — see §5a/§8.</li>
+  country (a euro member). It holds the complete fixed point (<code>mode:'full'</code>), solved on the explicit
+  "Solve full GVAR" / Compute request (<code>solveFullToken</code>). Pin edits dispatch nothing since 4 November 2026 — see §5a/§8.</li>
 <li><code>effective = (isGvar &amp;&amp; gvarFc &amp;&amp; !hasFiscalTarget) ? {...condForecast, ...gvarFc fields}
   : condForecast</code> — the path actually drawn. <strong>This is the single source of truth for "the
   displayed scenario line".</strong></li>
@@ -1933,7 +1961,7 @@ optimization; the <strong>compute</strong> optimization (keeping the heavy GVAR 
 </tr>
 <tr>
 <td><code>taylor-rule.ts</code></td>
-<td>The 9 preset rules + custom Taylor rule.</td>
+<td><code>computeTaylorRule</code> (3-parameter Taylor-rule path) + <code>taylorToMMBCoefficients</code> (MMB coefficient translation); imported only by tests.</td>
 </tr>
 <tr>
 <td><code>optimalPolicy.ts</code></td>
@@ -1941,7 +1969,7 @@ optimization; the <strong>compute</strong> optimization (keeping the heavy GVAR 
 </tr>
 <tr>
 <td><code>fiscalAccounting.ts</code></td>
-<td><code>computeFiscalBlock</code> — the debt/GDP accounting recursion, <strong>6 countries</strong> (US/EA/JP/UK/CA/CN; see §7).</td>
+<td><code>computeFiscalBlock</code> — the debt/GDP accounting recursion, <strong>41 economies</strong> (6 core, 17 euro members, 18 others; see §7).</td>
 </tr>
 <tr>
 <td><code>driftSetter.ts</code></td>
@@ -1949,7 +1977,7 @@ optimization; the <strong>compute</strong> optimization (keeping the heavy GVAR 
 </tr>
 <tr>
 <td><code>driversDecomp.ts</code></td>
-<td>The Drivers decomposition engine (EXPERIMENTAL, §8c): <code>decompose</code> (column-normalised ridge min-norm deconvolution of a scenario deviation into a DSGE model's structural shocks over H=12), the measured observable↔BVAR-column unit maps, the class-view licence predicate <code>classViewLicensed</code>, the greedy non-collinear selection <code>useAllShockSelection</code>, and the FRB/US cluster composites (<code>clusterCompositeIRF</code> / <code>buildClusterIRFs</code>). <strong>Pure</strong> — its only import is <code>./matrix</code>; no React, no store, no fetch.</td>
+<td>The Drivers decomposition engine (EXPERIMENTAL, §8c): <code>decompose</code> (column-normalised ridge min-norm deconvolution of a scenario deviation into a DSGE model's structural shocks over H=12), the measured observable↔BVAR-column unit maps, the class-view licence predicate <code>classViewLicensed</code>, the greedy non-collinear selection <code>selectAllShocks</code>, and the FRB/US cluster composites (<code>clusterCompositeIRF</code> / <code>buildClusterIRFs</code>). <strong>Pure</strong> — its only import is <code>./matrix</code>; no React, no store, no fetch.</td>
 </tr>
 <tr>
 <td><code>gvarDragState.ts</code></td>
@@ -2223,7 +2251,7 @@ seasonal dummies</strong>. The debt identity still closes exactly (~1e-14). Resu
 it moves off −1 (ZA −0.973→−0.634, MX −0.953→−0.659, CL −0.965→−0.588).</p>
 <blockquote>
 <p><strong>Superseded in the Oct 2026 data (decision D5).</strong> The rebuilt panels no longer even out the coupons:
-for MX, CL, CO, CR, ID, TR and ZA, <code>EFFI</code> is now <strong>interest over the last 4 quarters ÷ debt at t−4</strong>
+for MX, CL, CO, CR, ID, TH, TR and ZA, <code>EFFI</code> is now <strong>interest over the last 4 quarters ÷ debt at t−4</strong>
 (genuine and one-sided, to the latest quarter) — <code>effi: "trailing4"</code> in the source registry, computed by
 <code>pipeline/sources/derived.py</code>. These blocs keep their seasonal dummies. The paragraph above describes
 the earlier <code>build_fiscal22_columns.py</code> method.</p>
@@ -2292,19 +2320,12 @@ STRUCTURE (which cells are pinned), <strong>not</strong> on partner data, the gl
   coefficient-only <code>modelSig</code>, so a hit from another model set with the same coefficients (national vs consistent
   baselines in one process) recomputes <code>Sc</code> with one smoother pass — caught by <code>consistent-baseline.test.ts</code> (4)
   and <code>gvar-network-solve.test.ts</code> (6).</p>
-<p><strong>Two-tier UX (<code>solveGVARDirect</code> + the "Solve full GVAR" button).</strong> The full fixed point pays smoother
-reconstructions and an <code>(I−M)</code> solve. To stay reactive on a drag, <code>solveGVARDirect</code> returns a
-<strong>first-order preview</strong>: <code>x_direct = d</code> (the US scenario's one-hop spillover, no RoW↔RoW or RoW→US
-feedback) mapped to each bloc's level delta <strong>straight from the prewarmed kernels</strong> (pure matvecs, no
-Kalman pass, sub-50 ms) — it UNDER-states the response (omits multiplier feedback). <code>runGvarSolve.ts</code>
-routes <code>mode:'direct'</code> → <code>solveGVARDirect</code> (live preview on pin edits) and <code>mode:'full'</code> →
-<code>solveGVARClosedForm</code> (the complete fixed point, on the explicit button). The slow path is a
-<strong>structure-change</strong> direct solve (placing/moving a US pin re-probes the US bloc, several seconds): the
-hook (<code>useGvarForecast.ts</code>) defers it to <strong>drag-end</strong> so it fires once per gesture, shows a "computing…"
-badge, and the worker <strong>strips the ~95 MB coupling artifact</strong> (<code>withoutCoupling</code>) from direct-mode
-posts (<code>solveGVARDirect</code> never uses it). Value-only re-drags (same structure ⇒ kernel-cache hits) and
-full solves dispatch live. <code>ChartGrid.tsx</code> shows the <code>mode</code> badge ('DIRECT preview' amber / 'full solve'
-blue) and the <code>▶ Solve full GVAR</code> button whenever the active result is a direct preview.</p>
+<p><strong>When a solve runs.</strong> Dragging or editing a pin starts no cross-country solve; the charts show the domestic solve.
+<code>runGvarSolve.ts</code> runs the complete fixed point (<code>mode:'full'</code>) on the explicit request, <em>Solve full GVAR</em> or <em>Compute</em>
+with Scenario spillovers on. Until 4 November 2026 a one-hop preview (<code>solveGVARDirect</code>, <code>mode:'direct'</code>: the spillover
+<code>x = d</code> without feedback) was shown after every pin edit. It held the viewed economy's foreign variables at baseline, so it
+was neither the domestic nor the global solve, and <code>useGvarForecast.ts</code> no longer dispatches it. The function and its tests
+remain in the code.</p>
 <hr />
 <h2 id="6-data-space-conventions-critical-most-bugs-live-here">6. Data-space conventions (CRITICAL — most bugs live here)<a class="headerlink" href="#6-data-space-conventions-critical-most-bugs-live-here" title="Permanent link">&para;</a></h2>
 <ul>
@@ -2448,8 +2469,7 @@ canary asserts every deployed bloc's derived debt path stays bounded, and
   <code>requiredPrimaryBalance</code>) is <strong>dormant but retained</strong>: it activates only when a model ships an
   <code>idx.debtService</code>, which the current deployment does not. With <code>idx.debtService</code> unset,
   <code>computeFiscalBlock</code> uses the effective-rate interest form and the structural SFA passed in by the caller.
-- There is a checkable Excel walkthrough <code>docs/fiscal_accounting_walkthrough_US_UK.xlsx</code> (and the
-  user's source <code>docs/Temp/Fiscal_Accounting_US_UK_NSA(1).xlsx</code>).</p>
+- There is a checkable Excel walkthrough <code>docs/fiscal_accounting_walkthrough_US_UK.xlsx</code> (checked against the author's source workbook, which is not distributed).</p>
 </blockquote>
 <p>See <a href="../fiscal-block-methodology/"><code>fiscal-block-methodology.md</code></a> for the full derivation.</p>
 <hr />
@@ -2504,19 +2524,18 @@ translation, which is faster and does not degenerate the fan.</p>
 multi-second (§5a), so the live drag path must do <strong>zero</strong> heavy compute. Four pieces make the drag
 feel instant while the correct answer reconciles on release:</p>
 <ul>
-<li><strong>Zero solves during a drag; one cheap solve on pointer-up.</strong> The drag handler signals
+<li><strong>Zero solves during a drag and none on release.</strong> The drag handler signals
   <code>beginGvarDrag()</code> / <code>endGvarDrag()</code> through the <code>gvarDragState.ts</code> bus. While
   <code>isGvarDragging()</code>, <code>useGvarForecast</code> withholds <strong>every</strong> GVAR mean solve (value-only AND
   structure-change — each is ~4.5 s warm / ~13 s cold on the live 50-bloc panel, verified at
-  <code>useGvarForecast.ts:279</code>) and just marks one as owed. On <code>onGvarDragEnd</code> (pointer-up) it dispatches
-  exactly <strong>one</strong> <code>direct</code> solve, deferred ~100 ms (coalesces back-to-back gestures + waits for the
-  final store write). The full fixed point + uncertainty bands run <strong>only</strong> on the explicit Compute /
+  <code>useGvarForecast.ts:279</code>) and just marks one as owed. On <code>onGvarDragEnd</code> (pointer-up) a <em>full</em> solve
+  that was requested during the drag is released once; a plain drag dispatches nothing (the one-hop <code>direct</code> preview was
+  switched off on 4 November 2026). The full fixed point + uncertainty bands run <strong>only</strong> on the explicit Compute /
   "Solve full GVAR" token (<code>solveFullToken</code>). The mousemove path is itself rAF-coalesced to one store
   write per frame (<code>ChartGrid.tsx:2388</code>), so a drag is ~one cheap <code>condForecast</code> per frame, not a solve.</li>
 <li><strong>The dragged bloc's line stays live via <code>condForecast</code> fallback.</strong> While dragging, <code>ChartGrid</code>'s
   <code>effective</code> memo (subscribed to the drag flag via <code>subscribeGvarDragging</code>) swaps the viewed bloc's line
-  from the frozen GVAR path to the single-country DK-smoother <code>condForecast</code> (~1–5 ms), then flips back to
-  the propagated GVAR path on release. (<code>gvar-drag-line-band.test.ts</code>.)</li>
+  from the frozen GVAR path to the single-country DK-smoother <code>condForecast</code> (~1–5 ms), and the line stays on it until the next global solve. (<code>gvar-drag-line-band.test.ts</code>.)</li>
 <li><strong>Optimistic conditioned-point dot (<code>conditionedDotY.ts</code>).</strong> The pinned marker, the line <em>at</em> the pin,
   and the collapsed band there snap to the just-clicked value <strong>instantly</strong> — they cannot wait for the
   ~700 ms solve. At active+conditioned quarters <code>ChartGrid</code> overrides the scenario <code>y</code> with
@@ -2531,9 +2550,8 @@ feel instant while the correct answer reconciles on release:</p>
   (<code>right-click-plant-at-cursor.test.ts</code>.)</li>
 </ul>
 <p>A "computing…" badge (driven by <code>setGvarComputing</code> / <code>subscribeGvarComputing</code> on the same bus, so only
-the badge re-renders) shows while the release solve is in flight; <code>ChartGrid</code> shows the <code>mode</code> badge
-('DIRECT preview' amber / 'full solve' blue) and a <code>▶ Solve full GVAR</code> button whenever the active result
-is a direct preview (§5a).</p>
+the badge re-renders) shows while a solve is in flight; <code>ChartGrid</code> offers <code>▶ Solve full GVAR</code> whenever the
+screen shows the domestic solve (§5a).</p>
 <h3 id="8c-drivers-the-model-conditional-scenario-decomposition-experimental">8c. Drivers — the model-conditional scenario decomposition (EXPERIMENTAL)<a class="headerlink" href="#8c-drivers-the-model-conditional-scenario-decomposition-experimental" title="Permanent link">&para;</a></h3>
 <p>Everything above answers <em>what the path looks like</em>. The Drivers drawer answers a different question:
 <strong>which sequence of a chosen DSGE model's own structural shocks would have produced the path the app is
@@ -2652,8 +2670,8 @@ space rather than assumed. The three locked common observables are built by <cod
 observables, and are regression-pinned: the test suite checks on every shock and every horizon with a
 non-trivial response that <code>inflationq/pinfobs</code> and <code>interest/robs</code> are both 4.000 to better than 1e-9.
 Four further native observables (<code>dc</code>, <code>dinve</code>, <code>dw</code>, <code>labobs</code> for SW07; the CMR14 analogues) are
-available <strong>only on the US bloc</strong>, because only the US spec carries all five of the columns they need
-(<code>CH</code>, <code>FNH</code>, <code>LXBC</code>, <code>JGDP</code>, <code>LANAGRA</code>). Every other bloc runs at three observables. On the way out,
+available <strong>only on the US bloc</strong>, because only the US spec carries all seven of the columns they need
+(<code>CH</code>, <code>JC</code>, <code>FRH</code>, <code>FNH</code>, <code>LXBC</code>, <code>JGDP</code>, <code>LANAGRA</code>). Every other bloc runs at three observables. On the way out,
 <code>obsDisplaySpec</code> / <code>toDisplayDev</code> map each observable into the main panel's display space through a
 <strong>linear</strong> operator — a gain or a scaled first difference — which is exactly why the bars, the residual
 and the baseline re-sum to the scenario line to 1e-8.</p>
@@ -2667,7 +2685,7 @@ merely documented:</p>
   paths satisfy |cos| &gt; 0.95 (<code>index.collinearThreshold</code>) are precomputed at build time and shipped in
   the index; the drawer warns whenever both members of a flagged pair are named, quoting the measured
   |cos|. The one-click "Use all" selection is greedy in the model's fixed shock order and skips any
-  shock forming a flagged pair with one already picked (<code>useAllShockSelection</code>).</li>
+  shock forming a flagged pair with one already picked (<code>selectAllShocks</code>).</li>
 </ul>
 <p>Observables that are invertible linear transforms of one already watched (<code>dy</code>, <code>pinfobs</code>, <code>robs</code> for
 SW07; <code>gdp_obs</code>, <code>inflation_obs</code>, <code>Re_obs</code> for CMR14) are <strong>excluded from the addable list</strong>, because
@@ -2700,7 +2718,7 @@ clusters, the validated default cluster naming, and the sha256 of every shipped 
 model's IRF file once on selection, caches both in component state, and does only the deconvolution and
 the display mapping. The app never reads anything under <code>pipeline/</code> at runtime — <code>class_maps.json</code> is the
 single source of truth for class membership and is amended <em>there</em>, not in the app. The payload cost is
-36 KB for the index plus 215 KB for the default SW07 lens; either 54-shock FRB/US lens adds about
+43 KB for the index plus 215 KB for the SW07 lens (the default outside the US); either 54-shock FRB/US lens adds about
 10.7 MB, which is why a failed IRF fetch is recorded per model and offers an explicit Retry rather than
 being swallowed. These files go over the wire as plain JSON — unlike <code>companion_draws</code> and the GVAR
 coupling artifact, there is no client-side decompression step.</p>
@@ -2719,8 +2737,9 @@ constants against <strong>literal bench coordinates</strong> and includes a nega
 droppable shocks, so widening either constant turns the test red.</p>
 <p><strong>Remark 2 (CMR14's "families" are a grouping, not a licensed class split).</strong> CMR14 ships a class map
 and the drawer renders it as Monetary/Demand/Supply/Financial <em>families</em>, but the bench refused it:
-under the shipped solver it recovers those class totals in 78% of test instances against its 90% bar.
-The drawer discloses that number verbatim on screen. Never present the families as classes, and never
+under the shipped solver the earlier nine-shock lens (now the hidden <code>US_CMR14_SWrule</code>) recovered those class
+totals in 78% of test instances against its 90% bar, and the menu's twenty-shock <code>US_CMR14</code> lens recovers family
+paths in 47–58% at its default six observables. The drawer discloses the measured number verbatim on screen. Never present the families as classes, and never
 extend <code>classViewLicensed</code> to reach them.</p>
 <p><strong>Remark 3 (FRB/US clusters are chained, not mutually parallel).</strong> The two 54-shock FRB/US lenses group
 their shocks into connected components of the |cos| &gt; 0.95 graph, labelled by the largest member's
@@ -2773,7 +2792,7 @@ amend <code>pipeline/_shockbench/class_maps.json</code> — never the app copy, 
 Fifth, run the licence tests, which hash every shipped file against the index and assert the class-view
 constants against literal bench coordinates.</em></p>
 <div class="highlight"><pre><span></span><code>node<span class="w"> </span>app/scripts/build_drivers_index.mjs<span class="w">        </span><span class="c1"># regenerates index.json + the census copies</span>
-<span class="nb">cd</span><span class="w"> </span>app<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span><span class="nb">test</span><span class="w">                              </span><span class="c1"># 26 licence tests must stay green</span>
+<span class="nb">cd</span><span class="w"> </span>app<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span><span class="nb">test</span><span class="w">                              </span><span class="c1"># 36 licence tests must stay green</span>
 </code></pre></div>
 <p><em>A new lens arrives </em><em>unvalidated</em><em>. <code>bench_simple_decomp.m</code> has no row for it, so the drawer's caveat
 will say so and offer only the fallback backing; and it will not be class-view licensed, because
@@ -2877,14 +2896,14 @@ weights row, not 3 stars).</p>
 <p>The Drivers payload is <strong>not</strong> part of this per-country contract: it is model-side, not country-side, and
 lives once under <code>public/data/dsge/census/</code> (<code>index.json</code> plus one IRF file per census model, §8c). What
 the per-country contract does determine is whether a bloc can run Drivers at seven observables — the
-native mapping needs the spec ids <code>CH</code>, <code>FNH</code>, <code>LXBC</code>, <code>JGDP</code> and <code>LANAGRA</code>, and only the US bloc has all
-five. Every other bloc runs at three, where no menu configuration licenses a class view.</p>
+native mapping needs the spec ids <code>CH</code>, <code>JC</code>, <code>FRH</code>, <code>FNH</code>, <code>LXBC</code>, <code>JGDP</code> and <code>LANAGRA</code>, and only the US bloc
+has all seven. Every other bloc runs at three, where no menu configuration licenses a class view.</p>
 <hr />
 <h2 id="11-tests-appsrc__tests__-vitest">11. Tests (<code>app/src/__tests__/</code>, Vitest)<a class="headerlink" href="#11-tests-appsrc__tests__-vitest" title="Permanent link">&para;</a></h2>
 <p><strong>The suite is SPLIT into fast and heavy halves — both gate the deploy</strong> (see
 <a href="../BUILD_AND_CI/">BUILD_AND_CI.md</a> for the authoritative taxonomy):</p>
 <ul>
-<li><code>npm test</code> runs the <strong>fast</strong> suite — <code>vitest run</code> minus ten <code>--exclude</code> globs
+<li><code>npm test</code> runs the <strong>fast</strong> suite — <code>vitest run</code> minus eleven <code>--exclude</code> globs
   (the heavy solver/perf patterns). The three canaries
   (<code>scenario-scale-convention</code>, <code>gvar-convergence</code>, <code>gvar-coupling-artifact</code>) are all here.</li>
 <li><code>npm run test:heavy</code> runs <strong>exactly those excluded patterns</strong>, serialised to one fork
@@ -2919,14 +2938,15 @@ five. Every other bloc runs at three, where no menu configuration licenses a cla
 <li><code>gvar-derived-topology.test.ts</code> — <code>configureGVARTopology</code>/<code>deriveBlocIdx</code> resolve indices + <code>US_ENDOGENOUS</code> from spec+weights.</li>
 <li><code>gvar-band-solve.test.ts</code> — the per-draw (experimental) band centres on the propagated path. <em>(heavy)</em></li>
 <li><code>gvar-drag-scheduling.test.ts</code> / <code>gvar-drag-line-band.test.ts</code> — the drag-perf boundary: <strong>no</strong> GVAR
-  solve fires mid-drag; one <code>direct</code> solve on pointer-up; the dragged line falls back to <code>condForecast</code>
-  while dragging (§5a/§8b).</li>
+  solve fires during a drag or on release; a full solve requested during a drag is released once; the dragged line falls
+  back to <code>condForecast</code> (§5a/§8b).</li>
 <li><code>chartgrid-render-memo.test.ts</code> — one conditioning edit rebuilds ≈1 of ~35 panels (§3a).</li>
 <li><code>conditioned-dot-optimistic.test.ts</code> / <code>right-click-plant-at-cursor.test.ts</code> — the optimistic dot
   round-trips to the cursor (<code>conditionedDotY.ts</code> inverse pair); right-click plants the bullet (§8b).</li>
-<li><code>gvar-ui-linkage.test.ts</code> — the dropdown/selector GVAR membership tracks <code>isGvarCountry</code>.</li>
-<li><code>drivers-decomp.test.ts</code> / <code>drivers-decomp-v2.test.ts</code> / <code>drivers-decomp-v3.test.ts</code> — <strong>26 licence
-  tests</strong> (4 + 7 + 15) for the Drivers decomposition (§8c). They pin the measured observable unit factors
+<li><code>gvar-ui-linkage.test.ts</code> — own pins become pinned levels (<code>buildScenarioPins</code>), and US pins spill over to
+  EA/JP through <code>runGVARSolve</code>.</li>
+<li><code>drivers-decomp.test.ts</code> / <code>drivers-decomp-v2.test.ts</code> / <code>drivers-decomp-v3.test.ts</code> — <strong>36 licence
+  tests</strong> (4 + 7 + 25) for the Drivers decomposition (§8c). They pin the measured observable unit factors
   against the shipped IRF files, the budget-rule throw, additivity through the display transform to 1e-8,
   same-model recovery to 1e-6 on the licence fixtures, the equal-response-energy split, the rank each
   addable observable buys (12 for a legitimate one, 0 for an excluded transform), the FRB/US cluster
@@ -3035,10 +3055,10 @@ changes, when a model is added to or removed from the menu, or when <code>class_
 <div class="highlight"><pre><span></span><code>node<span class="w"> </span>app/scripts/build_drivers_index.mjs<span class="w">        </span><span class="c1"># runs from anywhere</span>
 </code></pre></div>
 <p>It reads <code>pipeline/census_irfs/MANIFEST.json</code>, <code>pipeline/census_irfs/&lt;srcDir&gt;/Taylor.json</code> for the eight
-census entries, <code>pipeline/_shockbench/class_maps.json</code>, and <code>app/public/data/dsge/irfs/&lt;M&gt;/SW.json</code> for
-the four entries already in the <code>irfs</code> tree. It writes <code>app/public/data/dsge/census/index.json</code> and copies
+census entries, <code>pipeline/_shockbench/class_maps.json</code>, and <code>app/public/data/dsge/irfs/&lt;M&gt;/SW.json</code> (<code>CMR14_full.json</code> for <code>US_CMR14</code>) for
+the five entries already in the <code>irfs</code> tree. It writes <code>app/public/data/dsge/census/index.json</code> and copies
 each census <code>Taylor.json</code> to <code>app/public/data/dsge/census/&lt;name&gt;.json</code>, refusing to ship any census file
-whose sha256 does not match the manifest. The four <code>irfs</code>-tree files are <strong>indexed, not copied</strong>. Then run
+whose sha256 does not match the manifest. The five <code>irfs</code>-tree files are <strong>indexed, not copied</strong>. Then run
 the licence tests (§11), which re-hash every shipped file against the index.</p>
 <p>The two MATLAB validation benches are separate again, and are what the licences in §8c rest on:</p>
 <div class="highlight"><pre><span></span><code>matlab<span class="w"> </span>-batch<span class="w"> </span><span class="s2">&quot;run(&#39;pipeline/bench_simple_decomp.m&#39;)&quot;</span><span class="w">    </span><span class="c1"># the budget + collinearity rules, 8 models</span>
@@ -3107,9 +3127,8 @@ carries the file:line detail; the short forms:</p>
    (<code>solveGVARNetworkEndo</code>, <code>runGvarSolve.ts</code>). There is still <strong>no on-screen warning</strong>, so a refit
    with ρ(M) ≥ 1 would show a wrong path to the user. ρ is shipped in the artifact (0.973333 in the deployed
    pack) and must be checked when the coupling is rebuilt (§12a step 4).</li>
-<li><strong>Conditional band uses the FILTERED, not DK-smoothed, covariance.</strong> <code>conditionalForecast</code> returns the
-   smoothed MEAN but the FILTERED variance, so the band is <strong>overstated</strong> for quarters that precede a
-   future pin (the smoother would tighten them). Mean correct; band conservative. (<code>kalman.ts:405</code>.)</li>
+<li><strong><code>conditionalForecast</code> returns the FILTERED variance unless <code>smoothedVariance</code> is set.</strong> The charts set it, except
+   while a drag is in flight, when the cheaper filtered variance is shown and is too wide before a future pin.</li>
 <li><strong>Positional meta indices (STALE-POSITIONAL-INDEX) — mitigated, not removed.</strong> <code>fiscal_meta.json</code> and
    <code>external_meta.json</code> still store positional column indices, which go stale on any variable-order
    change (the EA/UK debt-explosion cause; the Oct 2026 external <code>fx</code> mis-pointing). <code>port_gvar_exports.py</code>
@@ -3136,9 +3155,9 @@ carries the file:line detail; the short forms:</p>
 <hr />
 <h2 id="14-empirical-evaluation-lives-in-a-separate-repo-em-bayesian-gvar-eval">14. Empirical evaluation — lives in a SEPARATE repo (<code>em-bayesian-gvar-eval</code>)<a class="headerlink" href="#14-empirical-evaluation-lives-in-a-separate-repo-em-bayesian-gvar-eval" title="Permanent link">&para;</a></h2>
 <p>The forecast-evaluation / publication work is <strong>not in this repository.</strong> A dedicated harness repo,
-<strong><code>/home/farkas/github/em-bayesian-gvar-eval</code></strong>, implements the paper's two empirical cores. It
+<strong><code>em-bayesian-gvar-eval</code></strong> (a separate repository, not public), implements the paper's two empirical cores. It
 <strong>references this repo, never copies it</strong> — its drivers <code>addpath</code> into <code>$BVAR_TOOL_ROOT</code> (default
-<code>"/home/farkas/github/BVAR Policy Calibration Tool"</code>) and re-use <code>cgl_bvarV5.m</code>, <code>export_bvar_gvar24_loop.m</code>,
+the path of this repository) and re-use <code>cgl_bvarV5.m</code>, <code>export_bvar_gvar24_loop.m</code>,
 the per-bloc raw panels, the trade weights, and <code>gvarSolve.ts</code> directly. <strong>There are NO copies of the
 estimator or solver in the eval repo, and there is NO eval / horse-race / scoring code in <em>this</em> repo</strong>
 (verified: nothing under this repo's <code>git ls-files</code> matches the harness). The full, code-grounded design
@@ -3224,15 +3243,10 @@ parametric log-score column is numerically broken and the draw-based densities a
 <p><strong>Scoring:</strong> <strong>CRPS</strong> (primary density score) + parametric log-score + PIT/coverage; significance via
 <strong>Giacomini–White</strong> (headline, valid under nesting + the expanding scheme), <strong>Clark–West</strong> (nested point),
 <strong>Diebold–Mariano</strong> (non-nested), with <strong>Romano–Wolf</strong> + <strong>Model Confidence Set</strong> for multiplicity.</p>
-<p><strong>Headline result (first full pass — 56 origins, 9 models; from <code>results/tables.{txt,json}</code>).</strong> AR(p) and
-the DFM have the <strong>lowest point CRPS</strong>, BUT the <strong>90% Model Confidence Set</strong> tells the publishable story:
-<code>emgvar_endo</code> is <strong>IN the INFLATION MCS at every horizon</strong> (h=1,2,4,8) and <strong>IN the SHORT-RATE MCS at
-h=1,2,4</strong> — statistically indistinguishable from the best on the <strong>nominal</strong> block — while it is <strong>OUT of
-the GDP-GROWTH MCS at h=1 and h=8</strong>. <code>emgvar_endo ⪰ emgvar_frozen</code> across the MCS (the endogenous-US
-design earns its keep — e.g. at RATE h=1 and GROWTH h=4 the endogenous bloc is <em>in</em> the set and the frozen
-one is removed). The EM-Bayesian treatment <strong>decisively beats the textbook OLS classical GVAR</strong>: <code>cgvar_a</code>
-is removed from most MCS sets (GROWTH h=1/4/8, INFL h=4/8, RATE h=8) and carries <code>CRPS/RW</code> up to ~2.5. Best
-<strong>inflation h=1</strong> is <code>emgvar_endo</code> (relRMSE <strong>0.799</strong>, CRPS/RW 0.814).</p>
+<p><strong>Headline result (corrected December 2026):</strong> the July 2026 run ranks univariate models and the factor model first on point accuracy. The model confidence sets
+published earlier were computed from one economy and the OLS GVAR benchmark (<code>cgvar_a</code>) was mis-specified; both claims
+built on them ("inside the confidence set on the nominal block", "beats the textbook GVAR") are withdrawn. Corrected
+tables and the October 2026 re-run: <a href="../EMPIRICAL_EVALUATION/">Empirical Evaluation</a> §9.</p>
 <p><strong>Honest caveats (must state, verified in the tables).</strong>
 - <strong>Draw-based densities are OVER-CONFIDENT.</strong> PIT <code>cov90</code> for <code>emgvar_endo</code> runs <strong>~0.73–0.83</strong> (vs the
   0.90 target); the frozen variant is similar. The bands are too tight at the draw counts used.
