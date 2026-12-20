@@ -370,6 +370,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../reading-a-scenario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading a Scenario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../GMAPS_US_bloc_model.pdf" class="md-nav__link">
         
   
@@ -1590,7 +1618,7 @@ jobs:</p>
 <p>The frontend is generic: it reads <code>n</code> (the number of variables) and every index from the model JSON,
 so once a country's JSON files are in <code>app/public/data/bvar/&lt;CC&gt;/</code> and the country is registered in
 the single registry <code>app/src/lib/data/countries.ts</code>, the charts, conditioning, uncertainty, and the
-<strong>long-run anchor (LRP / entropic tilt)</strong> all work automatically — no extra data files are needed for
+<strong>long-run targets</strong> all work automatically — no extra data files are needed for
 any of them. <strong>The only hard part is the data and the estimation.</strong> (For the code-side architecture,
 see <a href="../ARCHITECTURE_FOR_AI/"><code>ARCHITECTURE_FOR_AI.md</code></a>.) The deployed tool is live at the
 <code>/bvar-scenario</code> path of the academic website, hosted on <strong>GitHub Pages</strong> (the
@@ -1600,11 +1628,11 @@ see <a href="../ARCHITECTURE_FOR_AI/"><code>ARCHITECTURE_FOR_AI.md</code></a>.) 
 shifts that variable's forecast by a deterministic overlay built from the bloc's estimated companion
 (<code>driftSetter.ts</code>; it replaced the earlier entropic tilt). This is entirely frontend — adding a country
 needs no anchor-specific files (default targets, if any, live in <code>app/public/data/default_anchors.json</code>).</p>
-<p><strong>Current topology (pack <code>2026Q2-reest-20261008b</code>).</strong> The coupled GVAR has <strong>35 blocs</strong>: the US, the
+<p><strong>Current topology (pack <code>2026Q2-reest-20261209-fxval</code>).</strong> The coupled GVAR has <strong>35 blocs</strong>: the US, the
 euro-area aggregate <code>EA</code>, and 33 Rest-of-World blocs (JP UK CA CN CH KR MX AU TR SE PL NO DK IN BR ID SA ZA
 TH MY CL CO CR CZ HU IS NZ TW HK SG RO PE PH); Russia, Argentina and Israel were dropped. The US has
 <code>n=40</code> (29 domestic + 4 global + 4 fiscal + 3 stars). Augmented coupling dimension <strong>2180</strong>,
-<code>ρ(M) = 0.971875 &lt; 1</code> (0.973333 since the December 2026 re-run on SFA_other). With the 17 euro members, <strong>52</strong> country directories ship. The 17 members are
+<code>ρ(M) = 0.973333 &lt; 1</code> (0.971875 before the December 2026 re-run on SFA_other). With the 17 euro members, <strong>52</strong> country directories ship. The 17 members are
 estimated one at a time (<code>export_bvar_euro_redesign.m</code>, fixed companion, growth rates, seasonal dummies):
 domestic and fiscal blocks, rest-of-euro-area GDP and HICP, and the euro-area rates as external
 variables — no global commons and no weights row.</p>
@@ -1633,14 +1661,14 @@ the coupled set from 33 to <strong>38 blocs</strong> by adding five FSAP-coverag
 no-interpolation rule forbids inventing quarters, so it fails the viability bar. On this branch the
 static weights come from <code>pipeline/fsap_expansion_staging/weights/weights_full_38.json</code> (the app's
 <code>weights_24bloc.json</code> is swapped to that 38-bloc content at deploy), and the augmented coupling
-dimension grows <code>33·60+80 = 2060</code> → <code>38·60+80 = 2360</code>. <strong>The LIVE production tool is still the 33-bloc
+dimension grows <code>33·60+80 = 2060</code> → <code>38·60+80 = 2360</code>. <strong>The live production tool was then still the 33-bloc
 set</strong> (<code>bvarscenario/main</code>) — the callout above describes prod; the numbers below default to prod and
 the §B7 recipe builds the 38-bloc set. The concrete "add a new bloc" sequence is <strong>§B7</strong>.</p>
 <p><strong>Registry / selector.</strong> The country dropdown is driven by <code>app/src/lib/data/countries.ts</code> (one
 entry per economy, <code>{ code, name, group }</code>). Adding a country = add an entry there + drop its data
-files; no dropdown edit is needed. The selector groups entries into <strong>"GVAR" / "Other countries"
-optgroups</strong> (driven by <code>isGvarCountry</code> from <code>gvarLoader</code> in
-<a href="https://github.com/matyasfarkas/BVARScenarioTool/blob/main/app/src/components/controls/TopBar.tsx"><code>controls/TopBar.tsx</code></a>; plain names, no "- GVAR" suffix).
+files; no dropdown edit is needed. The selector groups entries into <strong>"Main AEs" (US, EA, JP, UK) / "Other
+countries" optgroups</strong> (the <code>MAIN_AES</code> set in
+<a href="https://github.com/matyasfarkas/BVARScenarioTool/blob/main/app/src/components/controls/TopBar.tsx"><code>controls/TopBar.tsx</code></a>; plain names, sorted by name; the groups do not show GVAR membership).
 <code>group</code> is only a coarse tag (<code>core</code>/<code>oecd</code>/<code>em</code>); GVAR membership is
 <strong>data-driven</strong> — a bloc is GVAR-linked iff its <code>spec.json</code> carries <code>block:'row'</code> vars AND it has a
 row in <code>app/public/data/bvar/gvar/weights_24bloc.json</code> (the filename is historical — the file now
@@ -1719,7 +1747,7 @@ estimated fiscal vars (<code>block:'fiscal'</code>, all <code>lin</code>):</p>
 <ol>
 <li><code>FREV_GDP</code>  — revenue / GDP × 100 (% of GDP, 4-quarter trailing ratio)</li>
 <li><code>FPEXP_GDP</code> — primary expenditure (= total exp − interest) / GDP × 100 (% of GDP, 4-quarter trailing ratio)</li>
-<li><code>EFFI</code>      — <strong>effective interest rate</strong> = net interest / <strong>lagged</strong> gross debt × 100 × 4
+<li><code>EFFI</code>      — <strong>effective interest rate</strong> = interest paid / <strong>lagged</strong> gross debt × 100 × 4
                  (% per annum). This <strong>reverts</strong> the earlier debt-service swap (<code>DSVC</code>) <strong>back to the
                  rate</strong> — older builds estimated <code>DSVC</code>; the current builds estimate <code>EFFI</code>.</li>
 <li><code>SFA</code>       — <strong>stock-flow adjustment</strong>, a <strong>new estimated <code>lin</code> BVAR variable</strong> = the EXACT
@@ -1727,16 +1755,18 @@ estimated fiscal vars (<code>block:'fiscal'</code>, all <code>lin</code>):</p>
 </ol>
 <p><code>fiscal_meta.json</code> <code>idx</code> is <code>{gdp, deflator, revenue, primaryExp, effRate, sfa}</code> — there is <strong>no
 <code>debtService</code> key</strong> any more. In <a href="https://github.com/matyasfarkas/BVARScenarioTool/blob/main/app/src/lib/compute/fiscalAccounting.ts"><code>fiscalAccounting.ts</code></a>
-<code>computeFiscalBlock</code> reads <code>idx.effRate</code> as the rate driver, and — because <code>idx.sfa</code> is set — reads
-the <strong>per-quarter SFA forecast off the level path</strong> (<code>levelPaths[t][idx.sfa]</code>), so the debt/GDP
-projection now carries the deficit–debt discrepancy forward <strong>with its own dynamics and bands</strong>
-instead of being defaulted to 0. (<code>fiscalAccounting.ts</code> still contains a dormant <code>idx.debtService</code>
+<code>computeFiscalBlock</code> reads <code>idx.effRate</code> as the rate driver. The debt/GDP projection rolls forward with
+the <strong>structural SFA</strong> (<code>sfaDefault</code>, passed in as the <code>sfa</code> input), not the per-quarter SFA forecast
+(<code>levelPaths[t][idx.sfa]</code>): the SFA column is forecast and can be conditioned, but the debt recursion
+deliberately ignores it, because the anchors' cross-responses drag it to extremes. (<code>fiscalAccounting.ts</code> still contains a dormant <code>idx.debtService</code>
 branch for backward compat; the shipped metas leave it unset.)</p>
 <p><strong>The debt recursion</strong> (per quarter, <code>computeFiscalBlock</code>):
 <div class="highlight"><pre><span></span><code>pb_t  = FREV_GDP_t − FPEXP_GDP_t                                  (% of GDP, annual)
 gNomQ = 100·Δlog(realGDP) + 100·Δlog(deflator)                   (% per quarter, off the level path)
-d_t   = d_{t-1}·(1 + EFFI_t/400)/(1 + gNomQ_t/100) − pb_t/4 + SFA_t/4     (debt/GDP, %)
+d_t   = d_{t-1}·(1 + EFFI_t/400)/(1 + gNomQ_t/100) − pb_t/4 + sfaDefault/4     (debt/GDP, %)
 </code></pre></div>
+For the seven economies with exchange-rate valuation (TR MX HU CO ID ZA BR) the recursion also adds the
+valuation term <code>fxValuation_t</code>, and <code>sfaDefault</code> is then the SFA net of valuation.
 Debt-to-GDP is DERIVED (never an estimated variable); <code>d0</code>/<code>sfaDefault</code> seed and fall-back it.</p>
 <p><strong>SFA = the EXACT app residual</strong> (data-build only — see §C). For every non-COVID quarter the build
 rearranges that same recursion onto the <strong>observed</strong> gross-debt/GDP path:
@@ -1748,13 +1778,13 @@ precision (closure checked <code>&lt; 1e-6</code>pp). The <strong>COVID quarters
 interpolated value cannot equal the residual) so the COVID-as-missing Gibbs imputes them with the
 rest of the block. SFA captures the deficit–debt-discrepancy / gross-debt-perimeter seam
 (intragovernmental holdings, federal-flows-vs-gross-debt). Deployed <code>sfaDefault</code> (≈ non-COVID SFA
-mean, % GDP): US 1.7518, EA 0.325, JP 2.233, UK 3.1487, CA 3.191, CN 4.017 (verified in each bloc's
-shipped <code>fiscal_meta.json</code>). The SFA estimation-sample length (number of non-COVID quarters with an
+mean, % GDP): US 1.753, EA 0.187, JP −0.94, UK 0.234, CA 3.106, CN 3.247 (verified in each bloc's
+shipped <code>fiscal_meta.json</code>, pack <code>2026Q2-reest-20261209-fxval</code>). The SFA estimation-sample length (number of non-COVID quarters with an
 SFA observation) is US 41, EA 21, JP 21, UK 23, CA 23, CN 18 — <strong>these are SFA-column sample lengths,
-not the bloc's spec variable count</strong> <code>n</code> (which is US 41, EA 24, JP 23, UK 25, CA 25, CN 20; the US 41 = 41 is a coincidence — the
-two counts differ for every other bloc). Do not conflate the two.</p>
+not the bloc's spec variable count</strong> <code>n</code> (which is US 40, EA 26, JP 27, UK 28, CA 28, CN 22). Do not
+conflate the two.</p>
 <p>A checkable walkthrough lives in <code>docs/fiscal_accounting_walkthrough_US_UK.xlsx</code> (built by
-<code>pipeline/build_fiscal_walkthrough_xlsx.py</code>) alongside the source <code>docs/Temp/Fiscal_Accounting_US_UK_NSA(1).xlsx</code>.</p>
+<code>pipeline/build_fiscal_walkthrough_xlsx.py</code>).</p>
 </blockquote>
 <p>The estimation tooling lives in <code>pipeline/</code>:</p>
 <ul>
@@ -1889,8 +1919,8 @@ synthetic placeholders.</strong></p>
 one-line entry to the registry <code>app/src/lib/data/countries.ts</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nx">code</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;XX&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;Country Name&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">group</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;oecd&#39;</span><span class="w"> </span><span class="p">},</span><span class="w">   </span><span class="c1">// group: &#39;core&#39; | &#39;oecd&#39; | &#39;em&#39;</span>
 </code></pre></div>
-<p>That single entry is what puts the country in the dropdown (in the "Other countries" optgroup until it
-becomes a GVAR bloc) — the engine reads the real <code>n</code> from <code>companion_mean.json</code>, so no size metadata is
+<p>That single entry is what puts the country in the dropdown (in the "Other countries" optgroup; only US, EA,
+JP and UK sit under "Main AEs") — the engine reads the real <code>n</code> from <code>companion_mean.json</code>, so no size metadata is
 needed here. (The legacy <code>app/public/data/meta/countries.json</code> is display-only and not required.)</p>
 <h3 id="b4-estimate-export">B4. Estimate + export<a class="headerlink" href="#b4-estimate-export" title="Permanent link">&para;</a></h3>
 <p>Estimate with the <strong>COVID-as-missing Gibbs sampler</strong> (<code>cgl_bvarV5</code>) and emit the <strong>full JSON
@@ -1954,9 +1984,9 @@ ship as <strong>standalone</strong> models (no weights row) and <code>EA</code> 
    MATLAB BLAS (Basic Linear Algebra Subprograms) batch (<code>app/scripts/invert_coupling.m</code>), and writes the <strong>gzipped</strong> artifact
    <code>app/public/data/bvar/gvar/coupling_default.json.gz</code> directly (<code>{modelSig, pinStructure:'', dim,
    rhoSpectral, M, invImM}</code>, 6-sig-fig). The plain <code>.json</code> is removed/skipped because at this bloc
-   count it would exceed GitHub's 100 MB per-file limit (gzip brings the current dim-2060 artifact to
-   ~30 MB); the loader decompresses it in-browser via the native <code>DecompressionStream</code> (falling back
-   to a plain <code>.json</code> only if the <code>.gz</code> is absent). The browser solves <code>x = (I − M)⁻¹d</code> from this
+   count it would exceed GitHub's 100 MB per-file limit (gzip brings the current dim-2180 artifact to
+   ~36 MB, 104 MB raw); the loader decompresses it in-browser via the native <code>DecompressionStream</code>. The
+   data pack names only the <code>.gz</code>; there is no plain-<code>.json</code> fallback. The browser solves <code>x = (I − M)⁻¹d</code> from this
    artifact; without it the in-browser inverse (~19 min at 24 blocs; far worse at the augmented
    endogenous dim) is infeasible. The artifact is keyed to the data by <code>modelSig</code>, so it <strong>must</strong> be
    regenerated whenever any deployed bloc changes.</li>
@@ -1966,15 +1996,9 @@ ship as <strong>standalone</strong> models (no weights row) and <code>EA</code> 
    bloc.</li>
 </ol>
 <blockquote>
-<p><strong>Two-tier solve UX, drag off the heavy path (FYI, no per-country work).</strong> On the live ~50-country
-US-endogenous panel every mean solve is multi-second (~4.5 s warm / ~13 s cold), so <strong>no GVAR solve
-fires during a drag</strong>: the drag path is a cheap conditioning preview (the conditioned dot snaps to the
-cursor instantly via <code>conditionedDotY.ts</code>), exactly one cheap <strong>DIRECT</strong> first-order solve
-(<code>solveGVARDirect</code>, affine per-probe kernels, numerically exact) fires on pointer-up, and the complete
-fixed point + uncertainty bands run only on the <strong>"Solve full GVAR"</strong> button / top-bar Compute. A
-"computing…" badge and a <code>direct</code>/<code>full</code> mode pill are shown; the ≈95 MB (decompressed) coupling artifact is stripped
-from direct-mode worker posts; and per-chart React.memo means one conditioning edit repaints one panel,
-not all ~35. New blocs inherit this automatically.</p>
+<p><strong>When solves run (no per-country work).</strong> No cross-country solve starts while a pin is dragged or edited; the charts show
+the domestic solve. The global solve and its bands run on <strong>Solve full GVAR</strong>, or on <strong>Compute</strong> with Scenario spillovers
+on. New blocs inherit this automatically.</p>
 </blockquote>
 <h3 id="b7-new-bloc-build-recipe-the-fsap-expansion-path-current">B7. New-bloc build recipe (the FSAP-expansion path — current)<a class="headerlink" href="#b7-new-bloc-build-recipe-the-fsap-expansion-path-current" title="Permanent link">&para;</a></h3>
 <p>§B1–B6 add a bloc "by hand" from FRED templates. The <strong>current</strong> path used for the FSAP expansion
@@ -2045,7 +2069,8 @@ changes — §B6.3.</p>
 <p><strong>No-policy-rate bloc (SG).</strong> A bloc with no own short rate is fine. <strong>SG</strong> ships with no <code>RATE</code> (nor
 <code>YIELD10</code>) variable — its MP is exchange-rate-based, so its manifest omits the roles; the estimator
 then prints <code>has no own short rate -&gt; excluded from partners' ROWFIN</code> and drops it from the financial
-star exactly like <strong>CH / NO</strong>. SG still contributes to <code>ROWDEM</code>/<code>ROWINF</code>.</p>
+star (on the shipped roster SG is the only such bloc; CH and NO carry policy rates, <code>POLRATE_CH</code> /
+<code>POLRATE_NO</code>). SG still contributes to <code>ROWDEM</code>/<code>ROWINF</code>.</p>
 <p><strong>Seasonal-dummy decision (NSA blocs).</strong> If the bloc's headline series are <strong>calendar-seasonal</strong>
 (the panel scan's calendar-<code>R²≥0.40</code> <strong>and</strong> display-amplitude <code>≥2</code> — e.g. a raw NSA
 national-accounts block), add it to <strong><code>GVAR_DUMMY_BLOCS</code></strong>. On this branch the default set grows from
@@ -2189,7 +2214,7 @@ backstop, but the explicit re-index is the fix — a green build with stale indi
 </tr>
 <tr>
 <td>Country registry (dropdown)</td>
-<td><code>app/src/lib/data/countries.ts</code> (selector groups via <code>isGvarCountry</code> in <code>app/src/components/controls/TopBar.tsx</code>)</td>
+<td><code>app/src/lib/data/countries.ts</code> (selector groups via <code>MAIN_AES</code> in <code>app/src/components/controls/TopBar.tsx</code>)</td>
 </tr>
 <tr>
 <td>GVAR weights / RoW (optional)</td>
@@ -2197,7 +2222,7 @@ backstop, but the explicit re-index is the fix — a green build with stale indi
 </tr>
 <tr>
 <td>GVAR coupling regen (optional)</td>
-<td><code>app/scripts/precompute_gvar_coupling.mjs</code> → <code>app/public/data/bvar/gvar/coupling_default.json.gz</code> (gzipped, dim-2180 augmented endogenous-US, ρ = 0.971875)</td>
+<td><code>app/scripts/precompute_gvar_coupling.mjs</code> → <code>app/public/data/bvar/gvar/coupling_default.json.gz</code> (gzipped, dim-2180 augmented endogenous-US, ρ = 0.973333)</td>
 </tr>
 <tr>
 <td>Data pack (since 4.0)</td>
@@ -2213,7 +2238,7 @@ backstop, but the explicit re-index is the fix — a green build with stale indi
 </tr>
 <tr>
 <td>Fiscal recursion (read-only)</td>
-<td><code>app/src/lib/compute/fiscalAccounting.ts</code> (<code>computeFiscalBlock</code>, SFA via <code>idx.sfa</code>)</td>
+<td><code>app/src/lib/compute/fiscalAccounting.ts</code> (<code>computeFiscalBlock</code>, debt rolled with the structural <code>sfaDefault</code>)</td>
 </tr>
 <tr>
 <td>Tests</td>

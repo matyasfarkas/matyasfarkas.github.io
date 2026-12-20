@@ -370,6 +370,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../reading-a-scenario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading a Scenario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../GMAPS_US_bloc_model.pdf" class="md-nav__link">
         
   
@@ -1722,7 +1750,7 @@ than with MATLAB estimation. It is documented in §3.6 and is independent of §4
 <tr>
 <td><strong>Python 3</strong> (standard library)</td>
 <td>Almost all <code>build_*.py</code> data builders</td>
-<td>Pure stdlib (<code>urllib</code>, <code>json</code>, <code>csv</code>, <code>math</code>) — <strong>no <code>numpy</code>/<code>pandas</code>/<code>requests</code> needed</strong>. The <em>only</em> exception is <code>build_gvar_2025q4.py</code>, which does <code>import requests</code> for the IMF WEO pull.</td>
+<td>Pure stdlib (<code>urllib</code>, <code>json</code>, <code>csv</code>, <code>math</code>) — <strong>no <code>numpy</code>/<code>pandas</code>/<code>requests</code> needed</strong>. The <em>only</em> exception is <code>build_gvar_2025q4.py</code> (not in this repository), which does <code>import requests</code> for the IMF WEO pull.</td>
 </tr>
 <tr>
 <td><strong>Node</strong> (project's pinned toolchain)</td>
@@ -1732,7 +1760,7 @@ than with MATLAB estimation. It is documented in §3.6 and is independent of §4
 <tr>
 <td><strong>FRED API key</strong></td>
 <td>FRED data pulls</td>
-<td>Read from <code>FRED_API_KEY</code>; a hardcoded fallback key is present in the scripts, but always pass your own: <code>FRED_API_KEY=&lt;key&gt; python3 pipeline/...</code>. Never commit a key.</td>
+<td>Read from <code>FRED_API_KEY</code>; pass your own: <code>FRED_API_KEY=&lt;key&gt; python3 pipeline/...</code>. Never commit a key.</td>
 </tr>
 </tbody>
 </table>
@@ -2596,7 +2624,7 @@ node<span class="w"> </span>pipeline/fix_external_meta_indices.mjs<span class="w
 <p><strong>The app's weights file must match the estimation's.</strong> The browser (and the coupling precompute,
 §7) reads <code>app/public/data/bvar/gvar/weights_24bloc.json</code>. Its content must be the bloc set the model
 was estimated on — in the deployed pack it equals <code>weights_full_38.json</code> (35 blocs). Historically
-<code>validate_and_promote_weights.py</code> promotes <code>weights_full*.json</code> → <code>weights_24bloc.json</code> (rows sum to 1,
+<code>validate_and_promote_weights.py</code> (not in this repository) promoted <code>weights_full*.json</code> → <code>weights_24bloc.json</code> (rows sum to 1,
 no US row). The filename is a legacy name; the app keys off the <code>blocs</code> field.</p>
 <p>🔴 <strong>Positional indices.</strong> <code>fiscal_meta.json</code> (six <code>idx</code>) and <code>external_meta.json</code> (five <code>idx</code>) store
 column positions. A spec change that inserts or reorders variables re-points them — the EA
@@ -2892,11 +2920,10 @@ section is the cross-link, not a duplicate.</p>
 </li>
 </ol>
 <blockquote>
-<p><strong>Headline result (first full pass — <code>results/tables.{txt,json}</code>, 56 origins, 9 models; DESIGN final).</strong>
-AR(p)/DFM have the lowest point CRPS, but the <strong>90% Model Confidence Set</strong> carries the value-add:
-<code>emgvar_endo</code> is <strong>in the inflation MCS at all horizons</strong> and the <strong>short-rate MCS at h=1,2,4</strong> (out of
-the growth MCS at h=1 &amp; h=8), <code>emgvar_endo ⪰ emgvar_frozen</code>, and it <strong>decisively beats the textbook OLS
-classical GVAR</strong> (<code>cgvar_a</code> removed from most sets). Best inflation h=1 = <code>emgvar_endo</code> (relRMSE 0.799).
+<p><strong>Headline result (corrected December 2026):</strong> the July 2026 run ranks univariate models and the factor model first on point accuracy. The model confidence sets
+published earlier were computed from one economy and the OLS GVAR benchmark (<code>cgvar_a</code>) was mis-specified; both claims
+built on them ("inside the confidence set on the nominal block", "beats the textbook GVAR") are withdrawn. Corrected
+tables and the October 2026 re-run: <a href="../EMPIRICAL_EVALUATION/">Empirical Evaluation</a> §9.
 <strong>Honest caveats:</strong> the draw-based densities are <strong>over-confident</strong> (PIT cov90 ~0.73–0.83 vs 0.90) and
 the parametric log-score column is <strong>numerically broken</strong> (CRPS + MCS are the robust primaries). The
 Tier-A US +100 bp result shows non-trivial endogenous-only feedback the frozen anchor omits, but the

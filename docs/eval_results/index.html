@@ -366,6 +366,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../reading-a-scenario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading a Scenario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../GMAPS_US_bloc_model.pdf" class="md-nav__link">
         
   
@@ -995,11 +1023,17 @@ origins 2010Q1–2024Q4; the credit-augmented GVAR family is estimable on ~39 or
 <li><code>oos_tables_2013_2024.txt</code> — human-readable relative-RMSE + CRPS + PIT grids.</li>
 <li><code>oos_cell_summary.txt</code> — per-(model,variable,horizon) RMSE/relRMSE/CRPS/cov90.</li>
 </ul>
-<p>Headline (v3): DFM wins growth, AR wins inflation &amp; short rate on point accuracy; the
-EM-Bayesian GVAR is in the 90% MCS on growth, inflation, and the short rate (h≤2), and
-significantly beats the textbook OLS GVAR (Giacomini–White, CRPS) on growth and inflation
-(mixed on the rate). Endogenous ≈ frozen as forecasters. Densities over-confident
-(cov90 ~0.74–0.82). These are sweep-quality; the final headline re-runs at NDRAWS=1000.</p>
+<p><strong>Correction (December 2026).</strong> The model confidence sets and all significance tests in
+<code>oos_tables_2013_2024.json</code> were computed from one economy's losses (China) instead of the average of the six.
+<code>oos_tables_2013_2024_pooled.{json,txt}</code> holds the recomputed tables; use them for every test and confidence set. The
+accuracy, density and coverage tables agree between the two files to 0.001. The classical OLS GVAR (<code>cgvar_a</code>) was
+mis-specified in this run (foreign variables in different units in estimation and forecasting; forecasts one quarter
+late): do not quote its rows. The run also deflated China's growth a second time and used a stability filter that rejected
+nearly all draws of the level model.</p>
+<p>Headline after the correction: the AR(p), the factor model and the sample mean lead on point accuracy; both variants of
+the EM-Bayesian GVAR are in the 90% confidence set in 11 of 12 cells (out for the short rate at h=8), but so is nearly
+every other model; the frozen anchor is slightly more accurate than the endogenous US in 11 of 12 cells. Densities are
+over-confident (cov90 about 0.74–0.82). These are sweep-quality; the final headline re-runs at NDRAWS=1000.</p>
 
 
 

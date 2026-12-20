@@ -370,6 +370,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../reading-a-scenario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading a Scenario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../GMAPS_US_bloc_model.pdf" class="md-nav__link">
         
   
@@ -3037,7 +3065,8 @@ annualized growth rate is <code>4·Δ(level)</code> for a <code>log</code> varia
 <p>The compute modules are pure functions over the loaded JSON. The two sections below document the
 <strong>estimation-side</strong> mechanisms (MATLAB / <code>pipeline/*</code>) that determine the <em>content</em> of the JSON the
 engine consumes; they belong here because a reader debugging a baseline shape needs them, and
-because the <code>prior</code> / <code>isFinancial</code> tags are read by <code>gvarSolve.ts</code> and the loaders.</p>
+because the <code>prior</code> / <code>isFinancial</code> tags shape the baselines the engine loads (the TypeScript engine itself
+reads only <code>transformation</code> and <code>block</code>).</p>
 </blockquote>
 <hr />
 <h2 id="fiscal-stationary-prior">Fiscal stationary prior<a class="headerlink" href="#fiscal-stationary-prior" title="Permanent link">&para;</a></h2>
@@ -3330,10 +3359,8 @@ pinned values for a fixed pin mask</strong> — the property the GVAR solver exp
 <p><strong>Convention invariant.</strong> An all-NaN <code>condPaths</code> reproduces <code>baseline_levels.mean</code> to ~<code>1e-11</code>.
 This is the canary that the engine and the shipped data agree.</p>
 <blockquote>
-<p>⚠️ <strong>The returned <code>variance</code> is the FILTERED state covariance, not the DK-smoothed one</strong> (it is
-<code>submatrix(filteredP[t], …)</code>, <code>kalman.ts:405</code>). The MEAN is smoothed; the variance is not — so the
-conditional band is <strong>overstated</strong> for quarters that precede a future pin (a later observation would
-tighten them). Known issue #4.</p>
+<p>⚠️ <strong>The returned <code>variance</code> is the FILTERED state covariance unless <code>opts.smoothedVariance</code> is set.</strong> The charts set it,
+except while a drag is in flight; the filtered variance is too wide for quarters that precede a future pin. Known issue #4.</p>
 </blockquote>
 <p>Called from <code>useConditionalForecast.ts</code> (single-bloc path), <code>ChartGrid.tsx</code>, <code>gvarSolve.ts</code>
 (baseline + every probe), and <code>runGvarBandSolve.ts</code>.</p>
@@ -3457,16 +3484,18 @@ linear combination across two columns at each quarter — exactly the <code>linC
 fed back into the BVAR (caller iterates 1–2 passes; see <code>fiscalAccounting.ts</code> below).</p>
 <hr />
 <h2 id="gvarsolvets"><code>gvarSolve.ts</code><a class="headerlink" href="#gvarsolvets" title="Permanent link">&para;</a></h2>
-<p><strong>Responsibility.</strong> The cross-country GVAR scenario solver. Each bloc is an independent
-single-country BVAR whose <strong>baseline</strong> is computed once; cross-country coupling enters only
-through the <strong>scenario delta</strong>, which propagates via three trade-weighted "RoW" star variables
+<p><strong>Responsibility.</strong> The cross-country GVAR scenario solver. Each bloc is a
+single-country BVAR. The shipped baselines are solved together offline so that they satisfy the trade links; in the browser
+cross-country coupling enters through the <strong>scenario delta</strong>, which propagates via three trade-weighted "RoW" star variables
 (plus, when the US is endogenous, the US global commons). Reuses <code>kalman.ts</code> unchanged.</p>
 <p>The delta system is a <strong>linear fixed point</strong> <code>x = M·x + d</code> (<code>x</code> = stacked star pin-deltas,
 optionally augmented with US-global deltas). It is solved two ways that agree to <code>~1e-6</code>:</p>
 <ol>
 <li><strong>Gauss-Seidel sweeps</strong> (<code>solveGVAR</code>) — sums the Neumann series <code>Σ Mᵏ d</code>.</li>
-<li><strong>Direct closed form</strong> (<code>solveGVARLinear</code> / <code>solveGVARClosedForm</code>) — <code>(I−M)⁻¹d</code> or the
-   inverse-free Neumann fixed point, with <code>M</code> cached across scenarios that share a pin structure.</li>
+<li><strong>Direct closed form</strong> (<code>solveGVARLinear</code> / <code>solveGVARClosedForm</code>) — <code>(I−M)⁻¹d</code> with the shipped
+   inverse (empty pin structure) or, for every other pin structure, the network solve
+   (<code>solveGVARNetworkEndo</code>: restarted GMRES on <code>(I−M)x = d</code>, with a Neumann fixed point only as its safety
+   net), with <code>M</code> cached across scenarios that share a pin structure.</li>
 </ol>
 <h3 id="star-variables-and-link-convention">Star variables and link convention<a class="headerlink" href="#star-variables-and-link-convention" title="Permanent link">&para;</a></h3>
 <p>Each non-US (and endogenous-US) spec carries three <code>block:'row'</code> stars, all <code>lin</code> in the receiver:</p>
@@ -3498,7 +3527,8 @@ optionally augmented with US-global deltas). It is solved two ways that agree to
 </table>
 <p><code>gdp</code>/<code>price</code> deltas are <code>4·Δ(level-gap)</code> growth operators (t=0 anchored to the shared
 in-sample last level, whose delta is 0); <code>rate</code> deltas are the level gap. Rate-less blocs
-(<code>CH</code>, <code>NO</code>) drop out of <code>FIN</code>; hyperinflation blocs (<code>AR</code>) drop out of <code>INF</code> and <code>FIN</code>.
+(on the shipped roster only <code>SG</code>; <code>CH</code> and <code>NO</code> carry <code>POLRATE_*</code>) drop out of <code>FIN</code>; hyperinflation blocs
+(<code>AR</code>, while it was in the roster) drop out of <code>INF</code> and <code>FIN</code>.
 (<code>NOMINAL_GDP_BLOCS</code> is empty since the 2026-06 CN-only re-estimate — CN now ships real GDP, so its
 <code>DEM</code> reads <code>gdp</code> directly rather than <code>gdp − price</code>.)</p>
 <h3 id="topology-configuration">Topology configuration<a class="headerlink" href="#topology-configuration" title="Permanent link">&para;</a></h3>
@@ -3510,7 +3540,7 @@ in-sample last level, whose delta is 0); <code>rate</code> deltas are the level 
 <p>(Re)configures the module from loaded <code>spec.json</code>s + the trade weights. At runtime <code>gvarLoader</code> passes
 the weights <strong>fetched from the data pack</strong>, so a re-weighting takes effect without a new app version;
 the build-time copy of <code>weights_24bloc.json</code> imported by <code>gvarSolve.ts</code> is only the default (module
-load, tests, fetch failure) and the source of the candidate list <code>GVAR_BLOC_CANDIDATES</code>. A country is an
+load, tests, a pack that lists no weights; a listed file that fails its check is an error) and the source of the candidate list <code>GVAR_BLOC_CANDIDATES</code>. A country is an
 active RoW bloc iff its spec carries <code>block:'row'</code> stars <strong>and</strong> it has a weights row; the US is
 the closed anchor unless its own spec carries stars (then <code>US_ENDOGENOUS = true</code>). Mutates these
 live module exports <strong>in place</strong> (importers hold references):</p>
@@ -3560,7 +3590,7 @@ at module load; <code>gvarLoader</code> re-configures from the full deployed set
 </tr>
 <tr>
 <td><code>solveGVARClosedForm(models, pins, modelSig?)</code></td>
-<td><strong>production path</strong>: cached <code>M</code>, inverse-free Neumann; routes to the endogenous augmented form when <code>US_ENDOGENOUS</code></td>
+<td><strong>production path</strong>: the shipped <code>(I−M)⁻¹</code> for the empty pin structure, else the network solve (GMRES); routes to the endogenous augmented form when <code>US_ENDOGENOUS</code></td>
 <td><code>GVARResult</code></td>
 </tr>
 <tr>
@@ -3580,7 +3610,7 @@ relevant exports:</p>
 <li><code>buildGVARCouplingM</code> / <code>buildGVARCouplingMEndo</code> — assemble <code>M</code> and <code>ρ</code> <strong>without</strong> the inverse,
   for the export-time precompute that inverts <code>(I−M)</code> in MATLAB BLAS (<code>precompute_gvar_coupling.mjs</code>
   shells out to <code>invert_coupling.m</code>; <code>invert_coupling.py</code> is a NumPy fallback). The in-JS <code>O(dim³)</code>
-  inverse was measured at ~46 min at the frozen-anchor <code>dim≈1380</code>, and is larger at the endogenous
+  inverse was measured at ~46 min at <code>dim≈2060</code>, and is larger at the endogenous
   <code>dim</code> (2180 in the deployed pack), so it is never built live.</li>
 <li><code>gvarPinStructureSignature(pins)</code> — stable key over pinned cells; frozen-anchor topology excludes
   US pins, endogenous includes them.</li>
@@ -3606,18 +3636,21 @@ pin to <code>own-base + US-global-delta</code>. The compact state is therefore a
 </code></pre></div>
 <p>with three coupling families assembled in <code>buildLinearSystemEndo</code>: (1) star ← star, (2) US-global
 ← US-star (definition row), (3) RoW-star ← US-global. <code>solveGVARClosedFormEndo</code> solves
-<code>x = (I−M)⁻¹d</code> (cached inverse) or the inverse-free Neumann fixed point (<code>maxIt = 2000</code>, tolerance
-<code>1e-10</code>), then reconstructs each bloc with one final <code>conditionalForecast</code>.</p>
+<code>x = (I−M)⁻¹d</code> with the shipped inverse (empty pin structure); every other structure, hard or soft, goes to
+<code>solveGVARNetworkEndo</code> (restarted GMRES, relative tolerance <code>1e-12</code>, restart 100, at most 1000 iterations,
+then a Neumann safety net with <code>maxIt = 2000</code>, tolerance <code>1e-10</code>). Each then reconstructs each bloc with one
+final <code>conditionalForecast</code>.</p>
 <blockquote>
-<p>⚠️ <strong>Only a console-level <code>ρ(M) &lt; 1</code> divergence guard on the live solve (known issue #3).</strong> When the
-Neumann iteration does not converge, <code>solveGVARClosedFormEndo</code> computes ρ(M) and <code>runGvarSolve</code> treats
-ρ ≥ 1 as diverged: a console warning and no caching — but no on-screen warning. <code>ρ</code> is shipped in the
+<p>⚠️ <strong>Only a console-level <code>ρ(M) &lt; 1</code> divergence guard on the live solve (known issue #3).</strong> The network
+solve estimates ρ(M) by 60 Arnoldi steps once per pin structure and reports <code>converged=false</code> when ρ ≥ 1;
+<code>runGvarSolve</code> treats ρ ≥ 1 as diverged: a console warning and no caching — but no on-screen warning. <code>ρ</code> is shipped in the
 artifact (0.973333 in the deployed pack). See
 <a href="#known-issues-limitations-flagged-for-fix-not-yet-fixed">Known issues #3</a>.</p>
 </blockquote>
 <h3 id="spectral-radius-by-panel-size">Spectral radius by panel size<a class="headerlink" href="#spectral-radius-by-panel-size" title="Permanent link">&para;</a></h3>
-<p><code>spectralRadius(M)</code> power-iterates <code>M²</code> (deterministic seed, 400 iters) and takes the sqrt
-(<code>M</code> is block-off-diagonal, so raw power iteration oscillates). Representative <code>ρ(M)</code>:</p>
+<p><code>spectralRadius(M)</code> power-iterates <code>M</code> with renormalised iterates (deterministic seed, 600 iters) and takes
+ρ as the geometric mean of the post-warm-up norm ratios (the dominant pair is complex, so a single ratio
+oscillates; no <code>M·M</code> multiply). Representative <code>ρ(M)</code>:</p>
 <table>
 <thead>
 <tr>
@@ -3696,20 +3729,26 @@ shipped-artifact match are enforced by canary tests (<code>gvar-convergence</cod
 <td>the two solve paths must agree</td>
 </tr>
 <tr>
+<td>Network solve tolerance / restart / max iterations</td>
+<td><code>1e-12</code> rel. / <code>100</code> / <code>1000</code></td>
+<td><code>solveGVARNetworkEndo</code></td>
+<td>GMRES on <code>(I−M)x = d</code> (live, hard and soft pins)</td>
+</tr>
+<tr>
 <td>Endogenous Neumann <code>maxIt</code></td>
 <td><code>2000</code></td>
-<td><code>solveGVARClosedFormEndo</code></td>
-<td>inverse-free fixed-point cap</td>
+<td><code>solveGVARNetworkEndo</code></td>
+<td>safety net when GMRES misses its tolerance</td>
 </tr>
 <tr>
 <td>Endogenous Neumann tol</td>
 <td><code>1e-10·(1+‖x‖)</code></td>
-<td><code>solveGVARClosedFormEndo</code></td>
-<td>relative fixed-point convergence</td>
+<td><code>solveGVARNetworkEndo</code></td>
+<td>relative fixed-point convergence of the safety net</td>
 </tr>
 <tr>
 <td>In-JS <code>(I−M)⁻¹</code> cost</td>
-<td>~46 min measured at frozen <code>dim≈1380</code>; larger at the endogenous <code>dim</code> (2180 deployed)</td>
+<td>~46 min measured at <code>dim≈2060</code>; larger at the endogenous <code>dim</code> (2180 deployed)</td>
 <td><code>buildGVARCoupling</code></td>
 <td>why the inverse is <strong>precomputed</strong>, never built live</td>
 </tr>
@@ -3719,14 +3758,18 @@ shipped-artifact match are enforced by canary tests (<code>gvar-convergence</cod
 <div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">runGVARSolve</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;@/lib/compute/runGvarSolve&#39;</span>
 
 <span class="c1">// raw: GVARModelsRaw from loadGVARModels() (specs + companion_mean + levels + coupling artifact)</span>
-<span class="c1">// Pin the US policy rate +100 bp over q0..q3 (companion space: a lin rate, so pin the LEVEL).</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">usIdx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">IDX</span><span class="p">[</span><span class="s1">&#39;US&#39;</span><span class="p">]</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">H</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">20</span><span class="p">,</span><span class="w"> </span><span class="nx">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">usIdx</span><span class="p">.</span><span class="nx">n</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">usPin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">mat</span><span class="p">(</span><span class="nx">H</span><span class="p">,</span><span class="w"> </span><span class="nx">n</span><span class="p">);</span><span class="w"> </span><span class="nx">usPin</span><span class="p">.</span><span class="nx">data</span><span class="p">.</span><span class="nx">fill</span><span class="p">(</span><span class="kc">NaN</span><span class="p">)</span>
-<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">t</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">4</span><span class="p">;</span><span class="w"> </span><span class="nx">t</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="nx">usPin</span><span class="p">.</span><span class="nx">data</span><span class="p">[</span><span class="nx">t</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nx">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">usIdx</span><span class="p">.</span><span class="nx">rate</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">baselineUSRate</span><span class="p">[</span><span class="nx">t</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1.0</span><span class="w">  </span><span class="c1">// +100 bp</span>
+<span class="c1">// Pin the US policy rate +100 bp over q0..q3. Pins are the OWN conditioning as the store keeps it</span>
+<span class="c1">// (OwnPins, buildScenarioPins.ts): a deviation path per conditioned column and the pinned quarters;</span>
+<span class="c1">// buildScenarioPins turns them into pinned levels (a lin rate: baseline level + the deviation).</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">IDX</span><span class="p">[</span><span class="s1">&#39;US&#39;</span><span class="p">].</span><span class="nx">rate</span><span class="p">,</span><span class="w"> </span><span class="nx">H</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">20</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">usPins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">conditionedVars</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nx">r</span><span class="p">],</span>
+<span class="w">  </span><span class="nx">conditioningPaths</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">[</span><span class="nx">r</span><span class="p">]</span><span class="o">:</span><span class="w"> </span><span class="nb">Array</span><span class="p">.</span><span class="kr">from</span><span class="p">({</span><span class="w"> </span><span class="nx">length</span><span class="o">:</span><span class="w"> </span><span class="kt">H</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">(</span><span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">t</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">t</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">4</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">1.0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">0</span><span class="p">))</span><span class="w"> </span><span class="p">},</span><span class="w">  </span><span class="c1">// +100 bp</span>
+<span class="w">  </span><span class="nx">conditionedQuarters</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">[</span><span class="nx">r</span><span class="p">]</span><span class="o">:</span><span class="w"> </span><span class="nb">Array</span><span class="p">.</span><span class="kr">from</span><span class="p">({</span><span class="w"> </span><span class="nx">length</span><span class="o">:</span><span class="w"> </span><span class="kt">H</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">(</span><span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">t</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">t</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">4</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="p">}</span>
 
-<span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">runGVARSolve</span><span class="p">({</span><span class="w"> </span><span class="nx">raw</span><span class="p">,</span><span class="w"> </span><span class="nx">scenarioPins</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">US</span><span class="o">:</span><span class="w"> </span><span class="kt">usPin</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">})</span>
-<span class="c1">// result.scenLvl[&#39;EA&#39;], result.delta[&#39;JP&#39;], ... : (H, n) coupled responses</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">runGVARSolve</span><span class="p">({</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;solve&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">reqId</span><span class="o">:</span><span class="w"> </span><span class="kt">1</span><span class="p">,</span><span class="w"> </span><span class="nx">raw</span><span class="p">,</span><span class="w"> </span><span class="nx">pinsByCountry</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">US</span><span class="o">:</span><span class="w"> </span><span class="kt">usPins</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">})</span>
+<span class="c1">// res.byCountry.EA.scenLvl, res.byCountry.JP.delta, ... : (H, n) coupled responses; res.rho, res.sweeps</span>
 <span class="c1">// US frozen-anchor mode: US delta is exactly the pinned path; RoW deltas come via the stars.</span>
 <span class="c1">// US endogenous mode (US_ENDOGENOUS): US ALSO receives RoW feedback + drives the global commons.</span>
 </code></pre></div>
@@ -3870,7 +3913,7 @@ effRate-only callers byte-identical and fixes a ~100× over-statement of interes
 <span class="w">    </span><span class="nx">gdp</span><span class="o">:</span><span class="w"> </span><span class="kt">usIdx.gdp</span><span class="p">,</span><span class="w"> </span><span class="nx">deflator</span><span class="o">:</span><span class="w"> </span><span class="kt">usIdx.price</span><span class="p">,</span><span class="w">  </span><span class="c1">// US only: JGDP is both. Elsewhere take fiscal_meta.idx.deflator</span>
 <span class="w">                                          </span><span class="c1">// (DEFL_&lt;CC&gt;), which differs from the GVAR price column (CPI/HICP)</span>
 <span class="w">    </span><span class="nx">revenue</span><span class="o">:</span><span class="w"> </span><span class="kt">cRev</span><span class="p">,</span><span class="w"> </span><span class="nx">primaryExp</span><span class="o">:</span><span class="w"> </span><span class="kt">cPexp</span><span class="p">,</span><span class="w"> </span><span class="nx">effRate</span><span class="o">:</span><span class="w"> </span><span class="kt">cEffi</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">sfa</span><span class="o">:</span><span class="w"> </span><span class="kt">cSfa</span><span class="p">,</span><span class="w">                            </span><span class="c1">// ESTIMATED SFA column (WN-prior) → per-quarter, with bands</span>
+<span class="w">    </span><span class="nx">sfa</span><span class="o">:</span><span class="w"> </span><span class="kt">cSfa</span><span class="p">,</span><span class="w">                            </span><span class="c1">// SFA column (forecast only; the debt roll uses the sfa input = sfaDefault)</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nx">d0</span><span class="o">:</span><span class="w"> </span><span class="kt">122.3</span><span class="p">,</span><span class="w">                              </span><span class="c1">// initial debt/GDP (%) for the US (illustrative; read fiscal_meta.d0)</span>
 <span class="p">})</span>
@@ -3901,8 +3944,8 @@ the central path.</p>
 <h2 id="taylor-rulets"><code>taylor-rule.ts</code><a class="headerlink" href="#taylor-rulets" title="Permanent link">&para;</a></h2>
 <p><strong>Responsibility.</strong> Helpers for a rule-based mode: an implied policy-rate path from a 3-parameter
 Taylor rule, plus translation to the Macroeconomic Model Database (MMB) 33-coefficient rule format.
-<strong>No component currently imports this module</strong> (no callers in <code>src/</code>, no test) — it is a standalone,
-self-contained API kept for the rule-based path.</p>
+<strong>No production code imports this module</strong> (only <code>taylor-rule.test.ts</code> and <code>chart-data.test.ts</code> do) — it
+is a standalone, self-contained API kept for the rule-based path.</p>
 <div class="highlight"><pre><span></span><code>r_t = ρ·r_{t-1} + (1-ρ)·[r* + φ_π·(π_t − π*) + φ_y·y_t]
 </code></pre></div>
 <h3 id="key-exports_3">Key exports<a class="headerlink" href="#key-exports_3" title="Permanent link">&para;</a></h3>
@@ -3999,7 +4042,7 @@ draws the band of the moves on the Policy Rate panel (orange, <code>IMF.counterf
 move on the Inflation and GDP panels (violet, <code>IMF.outcomes</code>, since 2026-10-27; not where the variable is pinned) and
 the potential growth line on the GDP panel; <code>ControlPanel</code> shows the read-out (each band named by colour and chart,
 with a swatch) and the relabelled gap inputs ("Economy today vs potential", "Potential growth"). Tests: <code>optimal-policy.test.ts</code>
-(32 tests: closed form = minimiser; the B&amp;M trial's US_SW07 answers and its 62-model set / per-model answers under SW
+(38 tests: closed form = minimiser; the B&amp;M trial's US_SW07 answers and its 62-model set / per-model answers under SW
 reproduced from the table; integration on the real US model).</p>
 <h2 id="barnichon-mestersts-superseded"><code>barnichon-mesters.ts</code> (superseded)<a class="headerlink" href="#barnichon-mestersts-superseded" title="Permanent link">&para;</a></h2>
 <p>The original helper (constant targets, no scenario; y/y <code>inflation</code> until 2026-10-11). <strong>Not used by the app
@@ -4246,7 +4289,7 @@ which solution the underdetermined solve selects.</p>
 <td>one added native observable; <strong><code>null</code></strong> when a required spec column is absent — the caller drops the observable rather than fabricating it</td>
 </tr>
 <tr>
-<td><code>useAllShockSelection</code></td>
+<td><code>selectAllShocks</code></td>
 <td><code>(shocks: string[], collinearPairs: {a,b}[], budget: number) =&gt; string[]</code></td>
 <td>greedy in the model's fixed shock order, skipping any shock collinear with one already picked</td>
 </tr>
@@ -4328,8 +4371,9 @@ unit-normalised stacked three-observable <code>H = 12</code> response paths sati
 build time and shipped in the index; the drawer warns whenever both members are named, quoting the
 measured <code>|cos|</code>. The split of the contribution within such a pair is not identified — the solver
 returns the minimum-norm split, which is a convention, not a finding — and naming both members can
-break same-model recovery outright. <code>useAllShockSelection</code> therefore skips the partner of any shock
-already picked, and the shipped "Use all" seven for CMR14 recovers far inside the criterion; test
+break same-model recovery outright. <code>selectAllShocks</code> therefore skips the partner of any shock
+already picked, and the "Use all" seven for the hidden nine-shock CMR14 lens (<code>US_CMR14_SWrule</code>) recovers far
+inside the criterion; test
 v2-2 pins the greedy set at <code>≤ 1e-6</code>. Hand-picking a collinear pair remains possible under
 Customize, with the warning. Read a flagged pair as one object.</em></p>
 <p><strong>Remark 3 (The class view is licensed on three coordinates, not one).</strong> <em><code>classViewLicensed(model,
@@ -4405,8 +4449,8 @@ configuration in which the user has added observables without naming more shocks
 </tr>
 <tr>
 <td><code>NATIVE_OBS_BY_MODEL</code></td>
-<td><code>{ US_SW07, US_CMR14 }</code></td>
-<td>the only two models with a measured native mapping</td>
+<td><code>{ US_SW07, US_CMR14, US_CMR14_SWrule }</code></td>
+<td>the models with a measured native mapping (<code>US_CMR14</code> uses <code>CMR14_FULL_NATIVE_MAP</code>; <code>US_CMR14_SWrule</code> is the hidden fixture)</td>
 </tr>
 </tbody>
 </table>
@@ -4458,12 +4502,12 @@ and the zero-fill for a missing quarter.</p>
 <tbody>
 <tr>
 <td><code>dc</code> / <code>consumption_obs</code> — Consumption (Δ)</td>
-<td><code>Δ(CH dev)</code></td>
+<td>SW07: <code>Δ((CH + JC − JGDP) dev)</code>; CMR14: <code>Δ(CH dev)</code></td>
 <td>SW07 / CMR14</td>
 </tr>
 <tr>
 <td><code>dinve</code> / <code>investment_obs</code> — Investment (Δ)</td>
-<td><code>Δ(FNH dev)</code></td>
+<td>SW07: <code>Δ((0.2384·FRH + 0.7616·FNH) dev)</code>; CMR14: <code>Δ(FNH dev)</code></td>
 <td>SW07 / CMR14</td>
 </tr>
 <tr>
@@ -4478,15 +4522,16 @@ and the zero-fill for a missing quarter.</p>
 </tr>
 </tbody>
 </table>
-<p>The CMR14 conventions were measured from the shipped <code>US_CMR14/SW.json</code> and are regression-pinned in
+<p>The CMR14 conventions in the "CMR14" column were measured from the shipped <code>US_CMR14/SW.json</code> (the file the
+hidden <code>US_CMR14_SWrule</code> lens reads; the menu's <code>US_CMR14</code> uses <code>CMR14_FULL_NATIVE_MAP</code>) and are regression-pinned in
 test v2-3: <code>gdp_obs = Δ(output)</code> exactly for every non-trend shock, which anchors the file in percent
 quarterly log growth; <code>consumption_obs</code>, <code>investment_obs</code> and <code>wage_obs</code> each carry exactly the same
 <code>1.0</code> loading on <code>log_muzstar</code> that the percent-anchored <code>gdp_obs</code> does, which fixes them in the same
 units (their Δ-term factors, 0.6366, 1.2526 and 0.5647, are internal model-variable scalings and are
 irrelevant to the data side); <code>wage_obs</code> is the <strong>real</strong> wage; and <code>hours_obs = 0.01·lhours</code> exactly,
 the same <code>0.01</code> that links <code>output</code> to <code>ly</code>, so it is a percent level deviation.</p>
-<p>Availability is a data question, not a configuration one. The native mode needs the spec columns <code>CH</code>,
-<code>FNH</code>, <code>LXBC</code>, <code>JGDP</code> and <code>LANAGRA</code>; only the US bloc ships all five. On every other bloc
+<p>Availability is a data question, not a configuration one. The SW07 native mode needs the spec columns <code>CH</code>,
+<code>JC</code>, <code>FRH</code>, <code>FNH</code>, <code>LXBC</code>, <code>JGDP</code> and <code>LANAGRA</code>; only the US bloc ships all seven. On every other bloc
 <code>nativeObservablePath</code> returns <code>null</code>, the drawer runs at three observables, the budget is 3, and the
 class view is unavailable.</p>
 <h3 id="observable-main-panel-display-space">Observable → main-panel display space<a class="headerlink" href="#observable-main-panel-display-space" title="Permanent link">&para;</a></h3>
@@ -4581,7 +4626,7 @@ the panel series is compensation growth minus deflator growth.</p>
 <td>Usable-shock floor</td>
 <td><code>1e-9</code></td>
 <td>index build</td>
-<td>a shock whose stacked 3-obs path has smaller norm is dropped and named (SW07 <code>em</code>, CMR14 <code>e_term</code>)</td>
+<td>a shock whose stacked 3-obs path has smaller norm is dropped and named (SW07 <code>em</code>, the hidden <code>US_CMR14_SWrule</code>'s <code>e_term</code>)</td>
 </tr>
 <tr>
 <td>Licence criterion</td>
@@ -4660,8 +4705,8 @@ cluster names one column, so the budget counts clusters and not members.</em></p
 cluster mode. Test v3-4 pins the default triple, cross-checks the shipped cluster partition against the
 shipped pair list as a set of sets, and confirms rank 36/36 on the three composite columns.</p>
 <h3 id="what-the-tests-pin">What the tests pin<a class="headerlink" href="#what-the-tests-pin" title="Permanent link">&para;</a></h3>
-<p>The 26 licence tests live in <code>app/src/__tests__/compute/drivers-decomp.test.ts</code> (4),
-<code>drivers-decomp-v2.test.ts</code> (7) and <code>drivers-decomp-v3.test.ts</code> (15), all in the fast <code>npm test</code> suite.
+<p>The 36 licence tests live in <code>app/src/__tests__/compute/drivers-decomp.test.ts</code> (4),
+<code>drivers-decomp-v2.test.ts</code> (7) and <code>drivers-decomp-v3.test.ts</code> (25), all in the fast <code>npm test</code> suite.
 The engine-side invariants they carry: exact same-model recovery at <code>≤ 1e-6</code> for <code>UK_SM11</code> at three
 observables and for <code>US_SW07</code> at seven, through both the plain and the colnorm solver (tests 1, 2, v3-1a,
 v3-1b); the budget-rule throw (test 3); the measured <code>4.000</code> unit factors (test 4) and the CMR14
@@ -4760,7 +4805,7 @@ from the active source.</p>
 ~7–26 MB, so browsing all 52 economies would otherwise retain hundreds of MB; eviction is
 transparent (a miss re-fetches).</p>
 <h3 id="the-drivers-index-driversindex-driversmodelmeta">The Drivers index (<code>DriversIndex</code> / <code>DriversModelMeta</code>)<a class="headerlink" href="#the-drivers-index-driversindex-driversmodelmeta" title="Permanent link">&para;</a></h3>
-<p><code>loadDriversIndex</code> fetches the menu the Drivers drawer is built from — one file, 36 KB, produced by
+<p><code>loadDriversIndex</code> fetches the menu the Drivers drawer is built from — one file, 43 KB, produced by
 <code>app/scripts/build_drivers_index.mjs</code> (below). The top level carries <code>schema</code>
 (<code>"gmaps-drivers-index/1"</code>), <code>horizonQuarters</code> (12, asserted equal to <code>DRIVERS_H</code> by test v3-5),
 <code>commonObservables</code> (the three locked keys), <code>collinearThreshold</code> (0.95), the verbatim copy of
@@ -4775,15 +4820,15 @@ writes are not declared on the TS interface and are simply ignored: <code>genera
 <li><code>sourceNote</code> <em>(optional)</em> — <code>"MMB rule file"</code> or <code>"MMB census run"</code>.</li>
 <li><code>sha256</code> / <code>sha256Source</code> — the content hash and where it came from:
   <code>pipeline/census_irfs/MANIFEST.json</code> for the eight census entries, the hash of the shipped
-  <code>SW.json</code> for the four indexed out of the <code>irfs</code> tree. Test v3-5 re-hashes every shipped file.</li>
+  <code>SW.json</code> (<code>CMR14_full.json</code> for <code>US_CMR14</code>) for the five indexed out of the <code>irfs</code> tree. Test v3-5 re-hashes every shipped file.</li>
 <li><code>shocks</code> — the usable shocks: all three common observables present and stacked <code>H = 12</code> norm <code>≥ 1e-9</code>.</li>
 <li><code>dropped</code> — <code>{ shock, reason }</code> for anything excluded; the reasons in use are <code>zero-response</code> and
   <code>missing-observable</code>. The drawer names them in the lens row rather than hiding them.</li>
 <li><code>hasOutput</code> — whether the model exposes an <code>output</code> observable; a false value disables the menu
   entry. Every shipped entry is true.</li>
 <li><code>collinearPairs</code> — <code>{ a, b, cos }</code>, <code>cos</code> rounded to six decimals.</li>
-<li><code>menuHidden</code> <em>(optional)</em> — true for <code>US_FRB22_mcap</code> only, which stays in the index because the v2
-  licence fixtures use it.</li>
+<li><code>menuHidden</code> <em>(optional)</em> — true for <code>US_FRB22_mcap</code>, which stays in the index because the v2
+  licence fixtures use it, and for <code>US_CMR14_SWrule</code>, the superseded reduced CMR14 reading.</li>
 <li><code>classMapKey</code> <em>(optional)</em> — the <code>shockClasses.models</code> record to use when it differs from the index
   key; the three FRB22 entries point at <code>US_FRB22_mcap</code>.</li>
 <li><code>clusters</code> <em>(optional)</em> — <code>{ id, label, members }</code>, present only for <code>US_FRB22</code> and <code>US_FRB22_var</code>.</li>
@@ -4792,7 +4837,7 @@ writes are not declared on the TS interface and are simply ignored: <code>genera
 <p><strong>What is fetched when.</strong> The index once per session, on the first drawer open; the chosen model's IRF
 file on model selection, cached per model for the session. Both go through <code>loadJSON</code>, a plain <code>fetch</code>
 with no client-side decompression — unlike <code>companion_draws</code>, these files are not shipped gzipped. The
-default lens therefore costs 36 KB plus a 215 KB IRF file; selecting either 54-shock FRB/US lens costs a
+SW07 lens (the default outside the US) therefore costs 43 KB plus a 215 KB IRF file; selecting either 54-shock FRB/US lens costs a
 further ~10.7 MB, which is why the drawer records a per-model fetch failure and offers an explicit
 Retry rather than looping.</p>
 <hr />
@@ -4943,17 +4988,12 @@ and falls to the Neumann fixed point (dim 2180 in the deployed pack) + one Kalma
   structure-change. The hook marks <code>pendingReleaseSolveRef = true</code> and bails. The dragged bloc's own
   line still follows the cursor live because <code>ChartGrid</code>'s <code>effective</code> falls back to the single-country
   <code>condForecast</code> (a ~1–5 ms DK smoother) while <code>gvarFc</code> is frozen at the last solve.</li>
-<li><strong>On pointer-up (<code>onGvarDragEnd</code>)</strong>: exactly <strong>one</strong> <code>direct</code> solve is dispatched, deferred to a
-  ~100 ms macrotask (coalesces back-to-back gestures + lands after the final store write flushes into
-  <code>dataRef</code>). <code>direct</code> is used so the ~95 MB coupling artifact is <strong>stripped</strong> (<code>withoutCoupling</code>) from
-  the worker post — <code>solveGVARDirect</code> rebuilds/caches <code>M</code> from the per-bloc kernel cache and never
-  consumes the inverse.</li>
-<li><strong>Non-drag edits</strong> (numeric/programmatic pin entry, Reset, scenario switch) dispatch live: <code>full</code>
-  solves immediately (explicit user action — <code>solveFullToken</code> bumped via Compute / "Solve full GVAR"),
-  <code>direct</code> previews after a 120 ms debounce.</li>
+<li><strong>On pointer-up (<code>onGvarDragEnd</code>)</strong>: a <em>full</em> solve that was requested during the drag is released once. A plain drag
+  dispatches nothing.</li>
+<li><strong>Pin edits</strong> (typed values, Reset, a scenario switch) dispatch nothing either. The one-hop <code>direct</code> preview was switched
+  off on 4 November 2026 (<code>useGvarForecast.ts</code>, comment "DIRECT CHANNEL OFF").</li>
 </ul>
-<p>So the full cross-country fixed point (<code>mode:'full'</code>, hydrated <code>(I−M)⁻¹</code>) fires <strong>only</strong> on the explicit
-Compute / "Solve full GVAR" token bump; everything else is the <code>direct</code> one-hop preview. Pinned by
+<p>So the cross-country fixed point runs <strong>only</strong> on the explicit Compute / "Solve full GVAR" request. Pinned by
 <code>gvar-drag-scheduling.test.ts</code>.</p>
 <hr />
 <h2 id="controlsdriversdrawertsx-the-drivers-drawer-experimental"><code>controls/DriversDrawer.tsx</code> — the Drivers drawer (EXPERIMENTAL)<a class="headerlink" href="#controlsdriversdrawertsx-the-drivers-drawer-experimental" title="Permanent link">&para;</a></h2>
@@ -5104,8 +5144,8 @@ fails the fast suite rather than reaching the site.</em></p>
 </code></pre></div>
 <p>It reads <code>pipeline/census_irfs/MANIFEST.json</code> and <code>pipeline/census_irfs/&lt;srcDir&gt;/Taylor.json</code> for the
 eight census entries, <code>pipeline/_shockbench/class_maps.json</code> for the class maps, and
-<code>app/public/data/dsge/irfs/&lt;M&gt;/SW.json</code> for the four models indexed out of the <code>irfs</code> tree (<code>US_SW07</code>,
-<code>US_CMR14</code>, <code>US_FRB08</code>, <code>US_FRB22_mcap</code>), which are indexed in place and not copied. Note that
+<code>app/public/data/dsge/irfs/&lt;M&gt;/SW.json</code> (<code>CMR14_full.json</code> for <code>US_CMR14</code>) for the five models indexed out
+of the <code>irfs</code> tree (<code>US_SW07</code>, <code>US_CMR14</code>, <code>US_CMR14_SWrule</code>, <code>US_FRB08</code>, <code>US_FRB22_mcap</code>), which are indexed in place and not copied. Note that
 <code>pipeline/census_irfs/</code> is not present on every branch — the census export tree lives on the research
 branch — and on a checkout without it the script fails at its first read.</p>
 <p><strong>What it computes per model.</strong> The usable shock list (a shock is usable when it carries all three
@@ -5149,11 +5189,11 @@ warns as soon as the user leaves the shipped default.</p>
 </tr>
 <tr>
 <td><code>US_CMR14</code></td>
-<td>9</td>
-<td><code>e_term</code> (zero response)</td>
-<td>3</td>
+<td>20</td>
 <td>—</td>
-<td>36/36 exact-fit</td>
+<td>66</td>
+<td>—</td>
+<td>solved by the Kalman smoother (<code>method: smoother</code>), not the stacked estimator</td>
 </tr>
 <tr>
 <td><code>US_FRB08</code></td>
@@ -5235,17 +5275,27 @@ warns as soon as the user leaves the shipped default.</p>
 <td>—</td>
 <td>menu-hidden; kept for the v2 licence fixtures</td>
 </tr>
+<tr>
+<td><code>US_CMR14_SWrule</code></td>
+<td>9</td>
+<td><code>e_term</code> (zero response)</td>
+<td>3</td>
+<td>—</td>
+<td>menu-hidden; the superseded reduced CMR14 reading (36/36 exact-fit)</td>
+</tr>
 </tbody>
 </table>
-<p>Only three models carry a class map: <code>US_SW07</code> (Monetary <code>interest_</code>; Demand <code>eb</code>, <code>fiscal_</code>, <code>eqs</code>;
-Supply <code>ea</code>, <code>epinf</code>, <code>ew</code> — the seven the licence was established over), <code>US_CMR14</code> (nine members
-across Monetary, Demand, Supply and Financial) and <code>US_FRB22_mcap</code>, aliased by both FRB22 census
-entries, whose 54 members are assigned by a rule on the equation each <code>_aerr</code> residual attaches to
+<p>Four class maps ship: <code>US_SW07</code> (Monetary <code>interest_</code>; Demand <code>eb</code>, <code>fiscal_</code>, <code>eqs</code>;
+Supply <code>ea</code>, <code>epinf</code>, <code>ew</code> — the seven the licence was established over), <code>US_CMR14_full</code> (the menu's
+<code>US_CMR14</code> lens: its twenty shocks across Monetary, Demand, Supply and Financial, the risk shock and its
+eight news components as one), <code>US_CMR14</code> (nine members, now used only by the hidden <code>US_CMR14_SWrule</code>)
+and <code>US_FRB22_mcap</code>, aliased by both FRB22 census entries, whose 54 members are assigned by a rule on the equation each <code>_aerr</code> residual attaches to
 rather than by economic judgement about the shock. Everything else falls through to a null class map and
 shows one series per named shock. <strong>CMR14's families are that model's own class map used as an
-organising grouping, not a licensed class split</strong>: <code>bench_class_recovery.m</code> recovers their class totals
-in 78% of test instances against its 90% bar, and the drawer discloses that number verbatim wherever the
-families are shown. <code>class_maps.json</code> also carries a <code>censusGeneric</code> dictionary which is typed in
+organising grouping, not a licensed class split</strong>: <code>bench_class_recovery.m</code> recovered the earlier nine-shock
+lens's class totals (now the hidden <code>US_CMR14_SWrule</code>) in 78% of test instances against its 90% bar, the menu's
+twenty-shock lens recovers family paths in 47–58% at its default six observables, and the drawer discloses the
+measured number verbatim wherever the families are shown. <code>class_maps.json</code> also carries a <code>censusGeneric</code> dictionary which is typed in
 <code>loader.ts</code> but read by nothing in <code>app/src</code>; it is inert in the shipped app.</p>
 <h3 id="the-validation-benches">The validation benches<a class="headerlink" href="#the-validation-benches" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>matlab<span class="w"> </span>-batch<span class="w"> </span><span class="s2">&quot;run(&#39;pipeline/bench_simple_decomp.m&#39;)&quot;</span>
@@ -5300,7 +5350,7 @@ panel and re-renders only the touched panel(s), not all ~35.</p>
 <p>A separate repository — <strong><code>em-bayesian-gvar-eval</code></strong> (sibling to this one) — turns the deployed
 engine + the MATLAB estimator into a publishable evaluation. It does <strong>not</strong> ship in the app; it is
 the empirical core of the paper. The full design is final in
-<code>em-bayesian-gvar-eval/docs/EMPIRICAL_PROTOCOL.md</code>; results are <strong>preliminary / forthcoming</strong>.</p>
+<code>em-bayesian-gvar-eval/docs/EMPIRICAL_PROTOCOL.md</code>; the results are summarized in <a href="../EMPIRICAL_EVALUATION/">Empirical Evaluation</a>.</p>
 <p>It races two <strong>proposed</strong> models against six benchmarks (model codes are the registry in
 <code>eval/tables.py</code> / <code>eval/score.py</code>):</p>
 <table>
@@ -5379,14 +5429,10 @@ repo via a vitest harness (<code>app/src/__tests__/eval/tierA_spillover.test.ts<
 generalized FEVD / Diebold–Yilmaz index.
 The protocol is explicit that <code>gvarSolve.ts</code> computes <strong>conditional-mean scenario deltas, not
 GIRFs/FEVD</strong> — the only <code>spillover</code> strings in this repo are UI labels.</p>
-<p><strong>Headline result (first full pass — <code>results/tables.{txt,json}</code>, 56 origins, 9 models).</strong> AR(p)/DFM
-have the lowest point CRPS, but the <strong>90% Model Confidence Set</strong> is the publishable signal:
-<code>emgvar_endo</code> is <strong>in the inflation MCS at all horizons</strong> and the <strong>short-rate MCS at h=1,2,4</strong>
-(indistinguishable from the best on the nominal block), <strong>out of the growth MCS at h=1 &amp; h=8</strong>;
-<code>emgvar_endo ⪰ emgvar_frozen</code> across the MCS; and the EM-Bayesian treatment <strong>decisively beats the
-textbook OLS classical GVAR</strong> (<code>cgvar_a</code> is removed from most sets). The unconditional point leader for
-inflation h=1 is the univariate <strong>AR(p) (relRMSE 0.641)</strong>; <code>emgvar_endo</code> (relRMSE <strong>0.799</strong>) is the best
-<strong>among the EM/GVAR family</strong>, not the overall best. <strong>Honest caveats:</strong> the draw-based densities are <strong>over-confident</strong> (PIT cov90
+<p><strong>Headline result (corrected December 2026):</strong> the July 2026 run ranks univariate models and the factor model first on point accuracy. The model confidence sets
+published earlier were computed from one economy and the OLS GVAR benchmark (<code>cgvar_a</code>) was mis-specified; both claims
+built on them ("inside the confidence set on the nominal block", "beats the textbook GVAR") are withdrawn. Corrected
+tables and the October 2026 re-run: <a href="../EMPIRICAL_EVALUATION/">Empirical Evaluation</a> §9. <strong>Honest caveats:</strong> the draw-based densities are <strong>over-confident</strong> (PIT cov90
 ~0.73–0.83 vs 0.90), and the parametric log-score column is <strong>numerically broken</strong> (CRPS + MCS are the
 robust primaries). Tier-A (<code>results/tierA/us_rate_100bp.json</code>) shows non-trivial endogenous-only
 cross-country feedback the frozen anchor omits, <strong>but</strong> the magnitudes are large/sign-flipping and it is a
@@ -5415,23 +5461,17 @@ affected output.</p>
 </li>
 <li>
 <p><strong>Only a console-level <code>ρ(M) &lt; 1</code> divergence guard on the live closed-form solve (<code>gvarSolve.ts</code>,
-   <code>runGvarSolve.ts</code>).</strong> The endogenous Neumann fixed point <code>x ← d + M·x</code> iterates to <code>maxIt = 2000</code> or a
-   relative tolerance <code>1e-10·(1+‖x‖)</code>. If it does not converge, <code>solveGVARClosedFormEndo</code> now computes
-   ρ(M), and <code>runGvarSolve</code> treats ρ ≥ 1 (or a non-finite residual) as <strong>diverged</strong>: a console warning and
+   <code>runGvarSolve.ts</code>).</strong> The network solve (<code>solveGVARNetworkEndo</code>) estimates ρ(M) by 60 Arnoldi steps once
+   per pin structure and reports <code>converged=false</code> when ρ ≥ 1, and <code>runGvarSolve</code> treats ρ ≥ 1 (or a non-finite residual) as <strong>diverged</strong>: a console warning and
    no caching. But nothing tells the user on screen, so a refit with ρ ≥ 1 would still show a wrong path.
    <code>ρ</code> is computed at export time and shipped in the artifact (0.973333 in the deployed pack); check it
    when the coupling is rebuilt. Fix: surface the diverged flag in the UI (or refuse a coupling with
    <code>rhoSpectral ≥ 1</code> at load).</p>
 </li>
 <li>
-<p><strong>Conditional band uses the FILTERED, not DK-smoothed, covariance (<code>kalman.ts</code>).</strong>
-   <code>conditionalForecast</code> returns the smoothed MEAN but extracts the per-horizon variance from the
-   <strong>filtered</strong> state covariance: <code>variances.push(submatrix(filteredP[t], 0, 0, n, n))</code>
-   (<code>kalman.ts:405</code>–<code>:409</code>, the comment says "Extract forecast variances from filtered covariances"). The
-   DK smoother would tighten the covariance for quarters that <em>precede</em> a future pin (a later observation
-   reduces earlier-quarter uncertainty); using the filtered covariance does not apply that reduction, so
-   the conditional band is <strong>overstated</strong> for the quarters before a future pin. The mean is correct; only
-   the band is conservative.</p>
+<p><strong>Filtered variance during a drag (<code>kalman.ts</code>).</strong> <code>conditionalForecast</code> returns the filtered state covariance unless
+   <code>smoothedVariance</code> is set. The charts set it, except while a drag is in flight, when the band is too wide before a
+   future pin.</p>
 </li>
 <li>
 <p><strong>Positional meta indices — STALE-POSITIONAL-INDEX (mitigated, not removed).</strong> <code>fiscal_meta.json</code>'s
@@ -5468,15 +5508,15 @@ npm<span class="w"> </span>run<span class="w"> </span>build<span class="w">     
 npm<span class="w"> </span>run<span class="w"> </span>pack:verify<span class="w"> </span>--<span class="w"> </span>--full<span class="w">   </span><span class="c1"># the data-pack check on its own</span>
 </code></pre></div>
 <p>Compute-engine tests live in <code>app/src/__tests__/compute/</code> (data checks in <code>app/src/__tests__/data/</code>).
-The suite is <strong>split</strong> — <code>npm test</code> is <code>vitest run</code> minus ten heavy <code>--exclude</code> patterns; <code>npm run
+The suite is <strong>split</strong> — <code>npm test</code> is <code>vitest run</code> minus eleven heavy <code>--exclude</code> patterns; <code>npm run
 test:heavy</code> runs exactly those serialised to one fork; <code>npm run test:all</code> sweeps everything (see
 <a href="../BUILD_AND_CI/">BUILD_AND_CI.md</a>). The key canaries (all in the <strong>fast</strong> suite) are
 <code>scenario-scale-convention</code>, <code>gvar-convergence</code> (Gauss-Seidel ≡ closed-form), <code>gvar-coupling-artifact</code>
 (the shipped <code>.gz</code> matches a live build at the current <code>modelSig</code>), <code>fiscal-meta-indices</code> and
 <code>data/meta-column-indices</code> (the STALE-POSITIONAL-INDEX guards above). The deploy workflows run the build
 (and so <code>pack-verify --full</code>) but <strong>not</strong> the tests: running the tests is a manual step before a push.</p>
-<p>The <strong>26 Drivers licence tests</strong> — <code>drivers-decomp.test.ts</code> (4), <code>drivers-decomp-v2.test.ts</code> (7) and
-<code>drivers-decomp-v3.test.ts</code> (15) — are also in the fast suite. They read the shipped IRF files and the
+<p>The <strong>36 Drivers licence tests</strong> — <code>drivers-decomp.test.ts</code> (4), <code>drivers-decomp-v2.test.ts</code> (7) and
+<code>drivers-decomp-v3.test.ts</code> (25) — are also in the fast suite. They read the shipped IRF files and the
 shipped index directly, so they fail on a stale <code>app/public/data/dsge/census/</code> copy as well as on a code
 regression; see <a href="#driversdecompts-the-drivers-decomposition-engine-experimental"><code>driversDecomp.ts</code></a>.</p>
 

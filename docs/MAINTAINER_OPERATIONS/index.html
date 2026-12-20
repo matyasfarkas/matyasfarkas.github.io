@@ -370,6 +370,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../reading-a-scenario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading a Scenario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../GMAPS_US_bloc_model.pdf" class="md-nav__link">
         
   
@@ -2368,7 +2396,7 @@ topology). <strong>This page does not re-derive those — it links to them and a
 maintenance angle</strong>: the decision tree, the file-by-file edit map, the verification checks, and a
 troubleshooting table.</p>
 </blockquote>
-<p>The platform today (app 4.3.0, data pack <code>2026Q2-reest-20261209-fxval</code>, on both websites since 2026-12-10): <strong>52 economies =
+<p>The platform today (app 4.5.0 since 2026-12-19, data pack <code>2026Q2-reest-20261209-fxval</code> since 2026-12-10, on both websites): <strong>52 economies =
 35 GVAR-coupled blocs</strong> (a fully <strong>endogenous US</strong> dominant unit + an <code>EA</code> aggregate + 33 Rest-of-World blocs,
 incl. <code>HK SG RO PE PH</code>) <strong>+ 17 euro-area member standalones</strong>. Russia, Argentina and Israel are no longer
 shipped. Every panel is rebuilt from its source registry (<code>pipeline/sources/registry/&lt;CC&gt;.json</code>) to the latest
@@ -2395,7 +2423,7 @@ re-estimation. Where this page and the following disagree, the following win:
   §7, and the exact October 2026 scripts in <code>docs/reest-2026/runs/</code> (see its <code>README.md</code>).</p>
 </blockquote>
 <p><strong>Repo root</strong> in every command below is the absolute path
-<code>"/home/farkas/github/BVAR Policy Calibration Tool"</code> (quote it — it has spaces).</p>
+<code>"/path/to/BVARScenarioTool"</code>.</p>
 <hr />
 <h2 id="0-decision-tree-what-kind-of-update-is-this">0. Decision tree — what kind of update is this?<a class="headerlink" href="#0-decision-tree-what-kind-of-update-is-this" title="Permanent link">&para;</a></h2>
 <p>Pick the <em>smallest</em> job that covers your change. The rough times assume the production hardware (MATLAB
@@ -2572,7 +2600,7 @@ checks</em> — not for a production deploy of a coupled bloc.</p>
 </tr>
 </tbody>
 </table>
-<p>The FRED key is now a <strong>hardcoded fallback</strong> in the scripts, but always pass your own to be safe:
+<p>Set your own FRED key:
 <code>FRED_API_KEY=&lt;your_key&gt; python3 pipeline/&lt;builder&gt;.py</code>. Never commit a key (<code>app/.env.local</code> is
 git-ignored).</p>
 <h3 id="a2-where-the-raw-data-lives-and-the-precedence">A2. Where the raw data lives, and the precedence<a class="headerlink" href="#a2-where-the-raw-data-lives-and-the-precedence" title="Permanent link">&para;</a></h3>
@@ -2666,7 +2694,7 @@ launched from anywhere — only the <code>run(...)</code> argument is a path. Us
 
 <span class="c1"># Fast smoke (validate BEFORE the multi-hour run): 3 blocs, few draws, 1 sweep (separated).</span>
 <span class="nv">BVAR_GVAR_BLOCS</span><span class="o">=</span><span class="s2">&quot;US EA JP&quot;</span><span class="w"> </span><span class="nv">NDRAWS</span><span class="o">=</span><span class="m">200</span><span class="w"> </span><span class="nv">MAXIT</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">US_ENDOGENOUS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>matlab<span class="w"> </span>-batch<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">&quot;run(&#39;/home/farkas/github/BVAR Policy Calibration Tool/pipeline/export_bvar_gvar24_loop.m&#39;)&quot;</span>
+<span class="w">  </span><span class="s2">&quot;run(&#39;/path/to/BVARScenarioTool/pipeline/export_bvar_gvar24_loop.m&#39;)&quot;</span>
 </code></pre></div>
 <blockquote>
 <p><code>weights_full_38.json</code> now holds the <strong>35</strong> shipped blocs (same list as <code>weights_24bloc.json</code>; the name is
@@ -2939,7 +2967,7 @@ mean (≈17.4% over the full sample; the deployed 40-quarter baseline ends ≈17
 <p><strong>Step 1 — tag the raw <code>_glob.json</code>.</strong> For the <strong>6 fiscal blocs</strong>, use the idempotent helper
 (<code>pipeline/tag_fiscal_wn.py</code>); it writes <code>prior</code> on <strong>every</strong> variable object (WN on
 <code>FREV_GDP/FPEXP_GDP/SFA</code>, RW on the rest incl. <code>EFFI</code>):</p>
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;/home/farkas/github/BVAR Policy Calibration Tool&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;/path/to/BVARScenarioTool&quot;</span>
 python3<span class="w"> </span>pipeline/tag_fiscal_wn.py<span class="w">     </span><span class="c1"># idempotent; format-preserving; re-runnable after any rebuild</span>
 </code></pre></div>
 <p>For <strong>any other variable</strong>, edit the variable object in
@@ -2954,15 +2982,15 @@ homogeneous tagging — exactly what <code>tag_fiscal_wn.py</code> does.)</p>
 <li><strong>Coupled bloc (US/EA/RoW):</strong> the spec change is local, but the <strong>audited deploy path is the full
   loop</strong> (§B1) so the stars stay at the cross-country fixed point:
   <div class="highlight"><pre><span></span><code><span class="nv">US_ENDOGENOUS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>matlab<span class="w"> </span>-batch<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">&quot;run(&#39;/home/farkas/github/BVAR Policy Calibration Tool/pipeline/export_bvar_gvar24_loop.m&#39;)&quot;</span>
+<span class="w">  </span><span class="s2">&quot;run(&#39;/path/to/BVARScenarioTool/pipeline/export_bvar_gvar24_loop.m&#39;)&quot;</span>
 </code></pre></div>
   For a <strong>quick local check</strong> of <em>just</em> the changed bloc (frozen partner stars — not for deploy):
   <div class="highlight"><pre><span></span><code><span class="nv">BVAR_GVAR_BLOCS</span><span class="o">=</span><span class="s2">&quot;US &lt;CC&gt;&quot;</span><span class="w"> </span><span class="nv">MAXIT</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">US_ENDOGENOUS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">NDRAWS</span><span class="o">=</span><span class="m">400</span><span class="w"> </span>matlab<span class="w"> </span>-batch<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">&quot;run(&#39;/home/farkas/github/BVAR Policy Calibration Tool/pipeline/export_bvar_gvar24_loop.m&#39;)&quot;</span>
+<span class="w">  </span><span class="s2">&quot;run(&#39;/path/to/BVARScenarioTool/pipeline/export_bvar_gvar24_loop.m&#39;)&quot;</span>
 </code></pre></div></li>
 <li><strong>Euro FSAP standalone:</strong> re-estimate only that bloc (no coupling):
   <div class="highlight"><pre><span></span><code><span class="nv">GVAR_EXPORT_DIR</span><span class="o">=</span>/tmp/euro_fsap_export<span class="w"> </span>matlab<span class="w"> </span>-batch<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">&quot;run(&#39;/home/farkas/github/BVAR Policy Calibration Tool/pipeline/export_bvar_euro_fsap.m&#39;)&quot;</span>
+<span class="w">  </span><span class="s2">&quot;run(&#39;/path/to/BVARScenarioTool/pipeline/export_bvar_euro_fsap.m&#39;)&quot;</span>
 </code></pre></div></li>
 </ul>
 <p><strong>Step 3 — confirm the prior landed in the export, then port + (coupling) + gate</strong> (C–E):</p>
@@ -3009,7 +3037,7 @@ the financials observed is the whole point of the COVID-as-missing design (§B3)
 (stored as <strong>log levels</strong>). <code>pipeline/build_ca_ip_level.py</code> rebuilds it as a quarterly <strong>level index</strong>
 (chained from the discontinued FRED level <code>CANPROINDMISMEI</code> to 2023Q4, then forward with the q/q growth
 <code>PRINTO01CAQ657S</code> to 2025Q4), setting <code>transformation:"log"</code>, <code>isFinancial:false</code>, <code>prior:"RW"</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;/home/farkas/github/BVAR Policy Calibration Tool&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;/path/to/BVARScenarioTool&quot;</span>
 python3<span class="w"> </span>pipeline/build_ca_ip_level.py<span class="w">     </span><span class="c1"># splices a log-LEVEL IP_CA into DataRaw_CA_glob.json</span>
 <span class="c1"># then re-estimate the coupled set (CA is a coupled bloc) -&gt; port -&gt; coupling -&gt; gate</span>
 </code></pre></div>
@@ -3100,7 +3128,7 @@ model since October 2026: the live members are the growth-rate re-estimation abo
 from <code>M</code>). The coupling <code>modelSig</code> only keys on the coupled blocs; the chain re-runs it anyway, unchanged.</p>
 <p><strong>Quick local check of a coupled bloc (NOT for deploy):</strong></p>
 <div class="highlight"><pre><span></span><code><span class="nv">BVAR_GVAR_BLOCS</span><span class="o">=</span><span class="s2">&quot;US &lt;CC&gt;&quot;</span><span class="w"> </span><span class="nv">MAXIT</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">US_ENDOGENOUS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">NDRAWS</span><span class="o">=</span><span class="m">400</span><span class="w"> </span>matlab<span class="w"> </span>-batch<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">&quot;run(&#39;/home/farkas/github/BVAR Policy Calibration Tool/pipeline/export_bvar_gvar24_loop.m&#39;)&quot;</span>
+<span class="w">  </span><span class="s2">&quot;run(&#39;/path/to/BVARScenarioTool/pipeline/export_bvar_gvar24_loop.m&#39;)&quot;</span>
 <span class="c1"># inspect /tmp/gvar24_export/&lt;CC&gt;/ (C1–C3). When it looks right, do the FULL loop for the real deploy.</span>
 </code></pre></div>
 <blockquote>
@@ -3295,7 +3323,7 @@ regenerate the meta — the stale indices ship unless you fix them.</p>
 <p><code>pipeline/fix_fiscal_meta_indices.mjs</code> re-resolves the indices <strong>by variable id</strong> from the deployed
 <code>spec.json</code> (order-independent) and rewrites <code>fiscal_meta.json</code> for all six fiscal blocs, <strong>preserving the
 model parameters <code>d0</code>/<code>sfaDefault</code></strong> (it only touches <code>meta.idx</code>). It is idempotent.</p>
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;/home/farkas/github/BVAR Policy Calibration Tool&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;/path/to/BVARScenarioTool&quot;</span>
 node<span class="w"> </span>pipeline/fix_fiscal_meta_indices.mjs
 <span class="c1"># per bloc:  US: ok {…}  |  EA: FIXED {old} -&gt; {new}  …  |  N fiscal_meta.json files corrected.</span>
 </code></pre></div>
@@ -3319,7 +3347,7 @@ before regen, so the coupling picks up every bloc:
 <code>cp app/public/data/bvar/gvar/weights_full_38.json app/public/data/bvar/gvar/weights_24bloc.json</code>. Skip
 this on a pure re-estimate of the existing set.</p>
 </blockquote>
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;/home/farkas/github/BVAR Policy Calibration Tool/app&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;/path/to/BVARScenarioTool/app&quot;</span>
 npx<span class="w"> </span>vite-node<span class="w"> </span>scripts/precompute_gvar_coupling.mjs<span class="w">      </span><span class="c1"># vite-node, NOT node; dim 2180 at 35 blocs</span>
 </code></pre></div>
 <p>Verified behaviour (<code>scripts/precompute_gvar_coupling.mjs</code>): builds <code>M</code> in JS
@@ -3333,7 +3361,7 @@ decompresses in-browser via the native <code>DecompressionStream</code>. <strong
 <code>matlab</code> directly and will error — use the NumPy fallback <code>scripts/invert_coupling.py</code> (run the M-build
 and inverse by hand, or swap the <code>execFileSync</code> call); see the troubleshooting row.</p>
 <p><strong>Verify the shipped artifact header</strong> (the file is gzipped — decompress to read it):</p>
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;/home/farkas/github/BVAR Policy Calibration Tool/app&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;/path/to/BVARScenarioTool/app&quot;</span>
 node<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;const z=require(&#39;zlib&#39;),fs=require(&#39;fs&#39;);const o=JSON.parse(z.gunzipSync(fs.readFileSync(&#39;public/data/bvar/gvar/coupling_default.json.gz&#39;)));console.log(&#39;dim&#39;,o.dim,&#39;rho&#39;,o.rhoSpectral,&#39;pin&#39;,JSON.stringify(o.pinStructure),&#39;sig&#39;,o.modelSig.slice(0,20))&quot;</span>
 <span class="c1"># shipped (Dec 2026, 35 blocs): dim 2180 (= 35*60+80) rho 0.973333 — read rho off the header (must be &lt; 1)</span>
 </code></pre></div>
@@ -3401,7 +3429,7 @@ channels, giving <code>dim = #blocs·60 + 80</code> — <strong>2060</strong> at
 <h2 id="e-edit-the-checks-the-green-gate">E. EDIT the CHECKS — the green gate<a class="headerlink" href="#e-edit-the-checks-the-green-gate" title="Permanent link">&para;</a></h2>
 <p>The <strong>authoritative gate is <code>vitest</code></strong> (the canaries below read the shipped <code>.gz</code> artifact and the
 deployed models directly). Run from <code>app/</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;/home/farkas/github/BVAR Policy Calibration Tool/app&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;/path/to/BVARScenarioTool/app&quot;</span>
 npx<span class="w"> </span>tsc<span class="w"> </span>--noEmit<span class="w">                       </span><span class="c1"># types</span>
 npx<span class="w"> </span>vitest<span class="w"> </span>run<span class="w">                         </span><span class="c1"># the gate — ALL must pass; the canaries (E1) block deploy</span>
 <span class="nv">BASE_PATH</span><span class="o">=</span>/bvar-scenario<span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>build<span class="w"> </span><span class="c1"># static export with the deploy base path (writes app/out/)</span>
@@ -3413,7 +3441,7 @@ npx<span class="w"> </span>vitest<span class="w"> </span>run<span class="w">    
 are written for the <strong>frozen-anchor</strong> topology and report FAIL on the current <strong>US-endogenous</strong> model
 (<code>dim=2060</code>) even when the artifact is correct. Use it only for the modelSig/inverse/ρ checks, and
 only after:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;/home/farkas/github/BVAR Policy Calibration Tool/app&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;/path/to/BVARScenarioTool/app&quot;</span>
 gunzip<span class="w"> </span>-kc<span class="w"> </span>public/data/bvar/gvar/coupling_default.json.gz<span class="w"> </span>&gt;<span class="w"> </span>public/data/bvar/gvar/coupling_default.json
 <span class="nv">NODE_OPTIONS</span><span class="o">=</span>--max-old-space-size<span class="o">=</span><span class="m">8192</span><span class="w"> </span>npx<span class="w"> </span>tsx<span class="w"> </span>scripts/verify_gvar24.mjs<span class="w">   </span><span class="c1"># checks 1/2/3 authoritative</span>
 rm<span class="w"> </span>public/data/bvar/gvar/coupling_default.json<span class="w">                            </span><span class="c1"># never commit the ~96 MB plain file</span>
@@ -3454,14 +3482,14 @@ rm<span class="w"> </span>public/data/bvar/gvar/coupling_default.json<span class
 </table>
 <h3 id="e2-feature-tests">E2. Feature tests<a class="headerlink" href="#e2-feature-tests" title="Permanent link">&para;</a></h3>
 <p><code>fiscalAccounting.test.ts</code>, <code>fiscal-backcast.test.ts</code>, <code>fiscal-conditioning-integration.test.ts</code>,
-<code>gvar-us-endogenous.test.ts</code>, <code>gvar-globals.test.ts</code>, <code>gvar-direct-coupling-strip-equivalence.test.ts</code>,
+<code>gvar-us-endogenous.test.ts</code>, <code>gvar-globals.test.ts</code>,
 <code>gvar-band-solve.test.ts</code>, <code>gvar-ui-linkage.test.ts</code>, <code>driftSetter-joint-solve.test.ts</code>,
 <code>conditioning-wysiwyg.test.ts</code>.</p>
 <h3 id="e3-when-n-changed">E3. When <code>n</code> changed<a class="headerlink" href="#e3-when-n-changed" title="Permanent link">&para;</a></h3>
 <p>The scale canary <code>scenario-scale-convention.test.ts</code> may carry a fixture pinned to the old layout.
 Regenerate the ground truth with <code>pipeline/_verify/gt.m</code> (it resolves columns <strong>by variable id</strong>, so it
 is layout-robust) and re-run:</p>
-<div class="highlight"><pre><span></span><code>matlab<span class="w"> </span>-batch<span class="w"> </span><span class="s2">&quot;run(&#39;/home/farkas/github/BVAR Policy Calibration Tool/pipeline/_verify/gt.m&#39;)&quot;</span>
+<div class="highlight"><pre><span></span><code>matlab<span class="w"> </span>-batch<span class="w"> </span><span class="s2">&quot;run(&#39;/path/to/BVARScenarioTool/pipeline/_verify/gt.m&#39;)&quot;</span>
 </code></pre></div>
 <p>Everything else in the engine is <strong>index-agnostic</strong> — it reads <code>n</code> from <code>companion_mean.json</code>, fiscal
 indices from <code>fiscal_meta.json</code>, and GVAR indices from <code>IDX</code> at runtime. <strong>Never hardcode an index or a
@@ -3506,7 +3534,7 @@ without confirmation.) Publish <strong>only</strong> when the gate (E) is fully 
 <p>The deploy remote is <code>bvarscenario</code> (<code>matyasfarkas/BVARScenarioTool</code>); the Action lives on <strong>its <code>main</code></strong>.
 You are typically on a feature branch (e.g. <code>feature/oecd-expansion</code>). Push your current HEAD to the
 remote's <code>main</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;/home/farkas/github/BVAR Policy Calibration Tool&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;/path/to/BVARScenarioTool&quot;</span>
 
 <span class="c1"># 0. CONFIRM with the maintainer first. Verify what you are about to ship:</span>
 git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>-5<span class="w">                                  </span><span class="c1"># the commits going out</span>
@@ -3631,7 +3659,7 @@ well-posed.</p>
 <li>The <strong>real-growth target owns the debt direction</strong> (the (i−g) snowball) — it is <strong>not</strong> a structural
   debt fix; it changes the growth assumption the debt path inherits.</li>
 <li><strong>GVAR bloc → marginal.</strong> It shifts <em>that bloc's own</em> long-run forecast only; trade partners and the
-  US-determined global commons are <strong>not</strong> re-solved, so the realised <em>joint</em> long-run value may differ
+  US-determined global commons are <strong>not</strong> re-solved unless "Long-run target spillovers" is on, so the realised <em>joint</em> long-run value may differ
   from the target. The panel surfaces this amber caveat automatically for a GVAR bloc.</li>
 </ul>
 <h3 id="g4-the-policy-rate-taylor-overlay-removed">G4. The policy rate (Taylor overlay removed)<a class="headerlink" href="#g4-the-policy-rate-taylor-overlay-removed" title="Permanent link">&para;</a></h3>
@@ -3694,12 +3722,11 @@ unrelated DSGE policy-rule counterfactual, not a forecast overlay.)</p>
   <code>N targets · exact</code>. The flag is <strong>per-country and per-variable</strong> and is cleared on a country switch
   (targets reference the old bloc's variable ids). This is a UI/state distinction only — no new data
   artifact and nothing to re-estimate.</li>
-<li><strong>Consensus-anchor preset (<code>app/public/data/default_anchors.json</code>).</strong> An <strong>opt-in, off-by-default</strong>
-  one-click set of publicly-defensible long-run values per bloc (<code>{ COUNTRY: { variableId: value } }</code>),
+<li><strong>Shipped targets (<code>app/public/data/default_anchors.json</code>).</strong> 34 published long-run values for 27 economies (growth,
+  inflation, three fiscal ratios), applied at start everywhere except in the United States (<code>{ COUNTRY: { variableId: value } }</code>),
   surfaced as <strong>Apply consensus anchors</strong>. It is keyed by <strong>country code</strong> then <strong>spec variable id</strong>
-  (e.g. <code>GDP_BE</code>, <code>HICP_BE</code>, <code>LR_BE</code>), in <strong>display units</strong>. The panel auto-drops any id that is not in
-  the bloc's targetable set or whose slider is <strong>near-singular</strong> (the <code>|sens| &lt; 0.3</code> guard) — so the
-  perverse policy-rate sliders (BE/CA/CZ) are intentionally <strong>omitted</strong> from the JSON / never applied.
+  (e.g. <code>GDPH</code>, <code>HICP_EA</code>), in <strong>display units</strong>. The panel auto-drops any id that is not in
+  the bloc's targetable set or whose slider is <strong>near-singular</strong> (the <code>|sens| &lt; 0.3</code> guard) ; policy rates are never in the file.
   To curate the values, edit <code>default_anchors.json</code> (the canonical source is <code>pre-ship-smoke-test.md</code>
   §2); it ships under <code>app/public/data/</code> and is fetched at panel mount. No re-estimation, no green-gate
   impact — but keep the variable ids in sync with each bloc's spec when a model is re-ported (a stale id
@@ -3839,18 +3866,12 @@ them as such; do not present the affected outputs as fully validated.</p>
    near-singular <code>(I − ΣB_l)</code>) returned a <code>NaN</code> long-run moment that poisoned <code>wsum</code> and silently emptied
    the anchor band. The live "Long-run targets" panel now uses the deterministic δc drift overlay (§G),
    which does no draw reweighting and is not subject to this failure mode.</li>
-<li><strong>Closed-form GVAR solve — no <code>ρ(M)&lt;1</code> divergence guard.</strong> <code>solveGVARClosedForm</code> (<code>gvarSolve.ts</code>)
-   solves <code>x = (I−M)⁻¹d</code> either via the cached inverse or a Neumann fixed-point (<code>x ← d + Mx</code>, capped at
-   <code>maxIt=2000</code>). There is <strong>no check that <code>ρ(M)&lt;1</code></strong>: a diverged fixed point (or a Neumann iteration that
-   hit the cap without converging) returns a <strong>confident-wrong forecast with no warning</strong>. The shipped
-   artifact is stationary (<code>ρ=0.973333</code>), but a future re-estimation that pushed <code>ρ≥1</code> (e.g. disaggregating
-   the euro members) would not be caught here. Fix: assert <code>ρ&lt;1</code> / Neumann convergence and surface a
-   divergence warning.</li>
-<li><strong>Conditional-forecast band uses the FILTERED (not DK-smoothed) covariance.</strong> The conditional band
-   variance is taken from <code>filteredP</code> (<code>kalman.ts</code>: "Extract forecast variances from filtered
-   covariances", <code>variances.push(submatrix(filteredP[t], …))</code>), <strong>not</strong> the smoother covariance. A future
-   pin tightens the <em>smoothed</em> uncertainty of the quarters <strong>preceding</strong> it, but the filtered covariance
-   does not see that future observation — so <strong>the band is OVERSTATED for quarters before a future pin</strong>.</li>
+<li><strong>GVAR solve — only a console warning when <code>ρ(M) ≥ 1</code>.</strong> The solve uses the shipped <code>(I−M)⁻¹</code> when nothing is pinned
+   and GMRES otherwise, with an estimate of <code>ρ(M)</code> per pin structure. <code>runGvarSolve.ts</code> treats <code>ρ ≥ 1</code> as diverged, logs a
+   warning and does not cache the result, but the screen shows no warning. The shipped artifact is stationary
+   (<code>ρ = 0.973333</code>); check the value whenever the coupling is rebuilt.</li>
+<li><strong>Filtered variance during a drag.</strong> The charts use the smoothed variance, except while a drag is in flight, when the
+   cheaper filtered variance is shown and is too wide before a future pin.</li>
 <li><strong>Positional indices in <code>fiscal_meta</code> / <code>external_meta</code>.</strong> They go stale on any variable-order change —
    see <strong>D2b</strong>. <code>port_gvar_exports.py</code> now re-resolves both by id for the blocs it ports; raw-copied GVAR
    blocs need <code>fix_fiscal_meta_indices.mjs</code> + <code>fix_external_meta_indices.mjs</code>; a data test guards both.</li>
@@ -3939,14 +3960,14 @@ them as such; do not present the affected outputs as fully validated.</p>
 </tr>
 <tr>
 <td><strong>Empirical evaluation (separate repo)</strong></td>
-<td><code>/home/farkas/github/em-bayesian-gvar-eval</code> — OOS forecast horse-race + endogenous-US spillover analysis; design in <code>docs/EMPIRICAL_PROTOCOL.md</code>; results in <code>results/tables.{txt,json}</code> + <code>results/tierA/us_rate_100bp.json</code> — see the note below</td>
+<td><code>/path/to/em-bayesian-gvar-eval</code> — OOS forecast horse-race + endogenous-US spillover analysis; design in <code>docs/EMPIRICAL_PROTOCOL.md</code>; results in <code>results/tables.{txt,json}</code> + <code>results/tierA/us_rate_100bp.json</code> — see the note below</td>
 </tr>
 </tbody>
 </table>
 <hr />
 <h2 id="empirical-evaluation-where-it-lives-and-what-it-does-not-touch">Empirical evaluation — where it lives, and what it does NOT touch<a class="headerlink" href="#empirical-evaluation-where-it-lives-and-what-it-does-not-touch" title="Permanent link">&para;</a></h2>
 <p>The model's <strong>out-of-sample evaluation</strong> is a <strong>separate repository</strong>,
-<code>/home/farkas/github/em-bayesian-gvar-eval</code> (full design + runbook in its
+<code>/path/to/em-bayesian-gvar-eval</code> (full design + runbook in its
 <code>docs/EMPIRICAL_PROTOCOL.md</code> — read that before touching the eval). It is <strong>read-only</strong> with respect to
 this repo: it consumes this repo's estimator (<code>cgl_bvarV5.m</code>, <code>export_bvar_gvar24_loop.m</code>) and the raw
 <code>DataRaw_&lt;CC&gt;_glob.json</code> panels, but <strong>changes nothing here and is not part of the green gate or the
@@ -3969,13 +3990,10 @@ deploy</strong>. Nothing in §A–§F depends on it.</p>
 <li><strong>An endogenous-US spillover analysis</strong> off the <code>US_ENDOGENOUS=1</code> model (Tier-A).</li>
 </ul>
 <blockquote>
-<p><strong>Headline (read the exact numbers off <code>results/tables.json</code>).</strong> AR(p)/DFM have the <strong>lowest point CRPS</strong>
-overall, <strong>but</strong> the 90% MCS shows <code>emgvar</code> <strong>inside the INFLATION MCS at every horizon</strong> (h=1,2,4,8) and
-inside the <strong>SHORT-RATE MCS at h=1,2,4</strong> — statistically indistinguishable from the best on the nominal
-block; it is <strong>out</strong> of the GDP-GROWTH MCS at h=1 and h=8. <code>emgvar_endo ⪰ emgvar_frozen</code> in the MCS (the
-endogenous-US design earns its keep — e.g. at RATE h=1 <code>endo</code> is in the set and <code>frozen</code> is not). It
-<strong>decisively beats the textbook OLS classical GVAR</strong> (<code>cgvar_a</code> is removed from most MCS sets) — the
-EM-Bayesian treatment is the demonstrable value-add. Best INFL h=1 is <code>emgvar_endo</code> (relRMSE 0.799).</p>
+<p><strong>Headline (corrected December 2026):</strong> the July 2026 run ranks univariate models and the factor model first on point accuracy. The model confidence sets
+published earlier were computed from one economy and the OLS GVAR benchmark (<code>cgvar_a</code>) was mis-specified; both claims
+built on them ("inside the confidence set on the nominal block", "beats the textbook GVAR") are withdrawn. Corrected
+tables and the October 2026 re-run: <a href="../EMPIRICAL_EVALUATION/">Empirical Evaluation</a> §9.</p>
 <p><strong>Honest caveats (must state).</strong> (1) The draw-based densities are <strong>OVER-CONFIDENT</strong> — PIT cov90 ≈
 0.73–0.85 for <code>emgvar</code> vs the 0.90 target. (2) The <strong>parametric log-score column is numerically broken</strong>
 on the under-covered clouds (it returns ~1e12–1e16); <strong>CRPS + the MCS are the robust primaries</strong> — do not

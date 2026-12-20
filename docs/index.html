@@ -470,6 +470,34 @@
   
   
     <li class="md-nav__item">
+      <a href="reading-a-scenario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading a Scenario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="GMAPS_US_bloc_model.pdf" class="md-nav__link">
         
   
@@ -1158,7 +1186,8 @@ browser. It shows quarterly forecasts for <strong>52 economies</strong> — grow
 rates, public finances, and more — and lets you bend them: click on a chart where you think
 inflation will be, and every other chart updates so the whole forecast stays consistent with the
 estimated economics. Thirty-five of the economies (the United States included) are linked through
-trade and financial channels, so pushing the United States moves the euro area, Japan, and China too.
+trade and financial channels. Press <strong>Solve full GVAR</strong>, and what each model assumes about the rest of the world is
+replaced by what the other models forecast.
 The other 17 are the euro-area member states.</p>
 <p>Three rules govern everything on the screen:</p>
 <ol>
@@ -1190,7 +1219,7 @@ its data folder. The live pack is <code>2026Q2-reest-20261209-fxval</code> (data
 the exchange-rate valuation of foreign-currency debt split out of the stock-flow adjustment for Türkiye, Mexico,
 Hungary, Colombia, Indonesia, South Africa and Brazil, and the layout of the IMF Debt Dynamics Tool export; the
 baseline is still solved as one consistent world, as since <code>2026Q2-reest-20261108-consistent</code>), on both sites since 10 Dec 2026
-(app 4.3.0, which the pack requires). See the <a href="UPDATE_MANUAL/">Update Manual</a>.</p>
+(app 4.5.0 since 19 December 2026; the pack requires app 4.3.0 or later). See the <a href="UPDATE_MANUAL/">Update Manual</a>.</p>
 <h2 id="start-here">Start here<a class="headerlink" href="#start-here" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong><a href="GMAPS_User_Manual.pdf">User Manual (PDF)</a></strong> — methodology and usage in one document: each
@@ -1199,7 +1228,10 @@ baseline is still solved as one consistent world, as since <code>2026Q2-reest-20
   fiscal and external accounting, long-run anchors, counterfactuals, vintages, evaluation, and
   reproducibility — and then shows how to operate it from the interface, with worked Examples
   naming the exact buttons. If you have five minutes, read §2 (Getting started).</li>
-<li><strong><a href="GMAPS_US_bloc_model.pdf">The US Bloc Model (PDF)</a></strong> — the estimated United States model
+<li><strong><a href="reading-a-scenario/">Reading a Scenario</a></strong> — what the lines mean, which information each one uses, what the
+  global solve adds, and what it assumes. Read it before quoting a cross-border number.</li>
+<li><strong><a href="GMAPS_US_bloc_model.pdf">The US Bloc Model (PDF)</a></strong> (as of July 2026; the model has been re-estimated since, so
+  its numbers are out of date) — the estimated United States model
   written down the way the VAR literature does it: the 40-variable VAR(3) with its
   domestic/foreign partition, the exact construction of the trade-weighted foreign variables, the
   GLP prior, the estimated foreign-block loadings, and the solve-time linkage through the
@@ -1207,15 +1239,13 @@ baseline is still solved as one consistent world, as since <code>2026Q2-reest-20
 <li><strong><a href="USER_GUIDE/">User Guide</a></strong> — a short web quick-start: your first scenario in five minutes,
   and where to go next. Defers to the manual for everything else.</li>
 </ul>
-<div class="admonition tip">
-<p class="admonition-title">Empirical results are in</p>
-<p>An out-of-sample horse-race — 56 origins, 2010 Q1 – 2024 Q4, across 9 models, Continuous Ranked Probability Score (CRPS)-primary scoring + 90%
-Model Confidence Set — and the endogenous-US Tier-A spillover analysis have run. The headline:
-AR(p)/Dynamic Factor Model (DFM) lead the <strong>point</strong> race, but the EM-Bayesian GVAR is <strong>inside the Model Confidence Set
-on the nominal block</strong> (inflation at every horizon, the short rate at <code>h ≤ 4</code>), decisively beats
-the textbook OLS classical GVAR, and the endogenous-US variant weakly dominates the frozen anchor.
-Read the numbers and the honest caveats (over-confident draw densities; provisional spillover
-magnitudes) in <strong><a href="EMPIRICAL_EVALUATION/">Empirical Evaluation</a></strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">Forecast accuracy</p>
+<p>GMAPS was compared with eight other models in a pseudo-out-of-sample exercise (56 forecast dates, 2010 Q1 –
+2024 Q4). Simple univariate models lead on point accuracy, and the GVAR does not win. The reason to use GMAPS is
+scenario analysis, not forecast accuracy. An
+earlier version of this page claimed more; the corrections are in
+<strong><a href="EMPIRICAL_EVALUATION/">Empirical Evaluation</a></strong>.</p>
 </div>
 <h2 id="methodology-and-data">Methodology and data<a class="headerlink" href="#methodology-and-data" title="Permanent link">&para;</a></h2>
 <ul>
@@ -1230,19 +1260,17 @@ magnitudes) in <strong><a href="EMPIRICAL_EVALUATION/">Empirical Evaluation</a><
   release calendar, the gap to the common 2026 Q2 origin is estimated by the cross-country model and
   flagged as a nowcast in the manifest (<code>imputedThrough</code>) — the same cells the app draws in amber.</li>
 <li><strong><a href="EMPIRICAL_EVALUATION/">Empirical Evaluation</a></strong> — the out-of-sample forecast horse-race (9-model
-  density race, CRPS + Model Confidence Set), the endogenous-US Tier-A spillover analysis, and the
-  honest caveats. Implemented in a separate evaluation repository.</li>
-<li><strong><a href="paper/gmaps_platform_paper.pdf">Paper (PDF)</a></strong> — the accompanying paper. This link previously
-  pointed at <code>paper_outline.pdf</code>, which is not in the documentation tree; it now points at the same
-  file the navigation serves.</li>
+  density race, CRPS + Model Confidence Set), the endogenous-US spillover analysis, and the caveats and corrections. Implemented in a separate evaluation repository.</li>
+<li><strong><a href="paper/gmaps_platform_paper.pdf">Paper (PDF)</a></strong> — the accompanying paper, Adrian, Farkas and
+  Lindé, "GMAPS: Global Macroeconomic Analysis, Projections, and Scenarios" (IMF Working Paper,
+  forthcoming). The file is a draft; it will be replaced by the published working paper.</li>
 </ul>
 <h2 id="for-developers-and-maintainers">For developers and maintainers<a class="headerlink" href="#for-developers-and-maintainers" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong><a href="ARCHITECTURE_FOR_AI/">Architecture (for AI / developers)</a></strong> — dense codebase map of the compute
   engine, GVAR topology, fiscal block, data conventions, and tests. Also documents the <strong>drag-perf /
-  UX architecture</strong> (§5a/§8b): the heavy ~4.5 s GVAR solve runs <strong>off the live drag path</strong> — zero
-  solves during a drag, exactly one cheap "direct" solve on pointer-up, and the full cross-country
-  fixed point with uncertainty bands only on the <em>Solve full GVAR</em> button; the optimistic conditioned
+  UX architecture</strong> (§5a/§8b): no cross-country solve starts while a pin is dragged or edited, and the global solve with its bands runs only
+  on <em>Solve full GVAR</em> or <em>Compute</em>; the optimistic conditioned
   dot (<code>conditionedDotY.ts</code>) snaps to the click instantly; and per-chart <code>React.memo</code> repaints one
   panel, not all ~35.</li>
 <li><strong><a href="PIPELINE/">Pipeline</a></strong> — the offline build → estimate → check → port → couple → test → deploy

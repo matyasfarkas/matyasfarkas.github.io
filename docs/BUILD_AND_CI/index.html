@@ -370,6 +370,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../reading-a-scenario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading a Scenario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../GMAPS_US_bloc_model.pdf" class="md-nav__link">
         
   
@@ -1488,8 +1516,7 @@ deployed pack) <strong>unverified</strong> — both halves are mandatory before 
   means the shipped model data, the scaling convention, or the cross-country solver
   identity is broken; <strong>it must block the deploy</strong>, not be skipped.</li>
 <li><strong>FEATURE</strong> — proves a specific user-facing capability (a Taylor rule, optimal
-  policy, the fiscal debt recursion, US-endogenous coupling, the entropic long-run
-  tilt, GVAR globals/topology, …).</li>
+  policy, the fiscal debt recursion, US-endogenous coupling, the long-run targets, GVAR globals/topology, …).</li>
 <li><strong>REGRESSION</strong> — pins a previously-fixed bug so it cannot silently return
   (scaling differencing, WYSIWYG conditioning, counterfactual recovery, …).</li>
 </ul>
@@ -1675,7 +1702,7 @@ the right variable family; <code>external_meta.idx</code> equals its recorded <c
 </tr>
 <tr>
 <td><code>gvar-direct-channel.test.ts</code></td>
-<td>The US-endogenous <strong>direct</strong> preview channel on a bloc subset. <strong>(heavy)</strong></td>
+<td>The US-endogenous <strong>direct</strong> one-hop solve on a bloc subset (in the code, no longer dispatched by the app). <strong>(heavy)</strong></td>
 </tr>
 <tr>
 <td><code>driftSetter-joint-solve.test.ts</code></td>
@@ -1695,7 +1722,7 @@ the right variable family; <code>external_meta.idx</code> equals its recorded <c
 </tr>
 <tr>
 <td><code>gvar-drag-scheduling.test.ts</code></td>
-<td>The drag-perf boundary: <strong>no</strong> GVAR mean solve fires while a drag is in progress; exactly one <code>direct</code> solve fires on pointer-up (via the <code>gvarDragState</code> bus + the 100 ms release macrotask).</td>
+<td>The drag-perf boundary: <strong>no</strong> GVAR solve fires while a drag is in progress or on release; a full solve requested during a drag is released once on pointer-up (via the <code>gvarDragState</code> bus).</td>
 </tr>
 <tr>
 <td><code>gvar-drag-line-band.test.ts</code></td>
@@ -1751,17 +1778,11 @@ the right variable family; <code>external_meta.idx</code> equals its recorded <c
 optimization is numerically a no-op — but because they protect the <strong>production GVAR
 solve path</strong>, treat a red result there with the same severity as a canary.</p>
 <blockquote>
-<p><strong>The STALE-POSITIONAL-INDEX gotcha (porter must regen).</strong> <code>fiscal_meta.json</code> stores
-the fiscal-driver <strong>column indices</strong> positionally, but the porter
-(<code>pipeline/port_gvar_exports.py</code>) does <strong>not</strong> regenerate them. Any variable-order
-change (the 33-bloc GVAR-EM refit inserted vars ahead of the fiscal block in every
-spec except US) silently re-points the indices at the wrong columns — the cause of the
-recent EA/UK/CA/JP/CN debt explosion. The fix is to run
-<code>node pipeline/fix_fiscal_meta_indices.mjs</code> (re-resolves the six indices by variable id
-from the deployed <code>spec.json</code>, preserves <code>d0</code>/<code>sfaDefault</code>, idempotent) <strong>after porting
-and before the gate</strong>; <code>fiscal-meta-indices.test.ts</code> is the canary-grade guard that
-blocks a deploy with stale indices. See
-<a href="../REESTIMATING_MODELS/">REESTIMATING_MODELS.md</a> and the DATA_SCHEMA fiscal-meta section.</p>
+<p><strong>Column numbers in <code>fiscal_meta.json</code> and <code>external_meta.json</code>.</strong> They are stored by position, so a change in the
+order of a model's variables makes them point at the wrong columns (the cause of an earlier explosion of euro-area and
+UK debt). <code>pipeline/port_gvar_exports.py</code> now resolves them by variable id. For exports copied raw, run
+<code>node pipeline/fix_fiscal_meta_indices.mjs</code> and <code>node pipeline/fix_external_meta_indices.mjs</code>. The test
+<code>meta-column-indices.test.ts</code> checks both files.</p>
 <p>The file list above is enumerated from <code>app/src/__tests__/compute/</code>. When you add a
 test, slot it into the right row here and confirm it actually runs under <code>vitest run</code>.</p>
 </blockquote>

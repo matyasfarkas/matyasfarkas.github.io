@@ -1,0 +1,1516 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <meta name="author" content="Matyas Farkas">
+      
+      
+        <link rel="canonical" href="https://matyasfarkas.github.io/docs/reading-a-scenario/">
+      
+      
+        <link rel="prev" href="../GMAPS_User_Manual.pdf">
+      
+      
+        <link rel="next" href="../GMAPS_US_bloc_model.pdf">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Reading a Scenario - Global Macroeconomic Analysis Projections and Scenarios — Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#reading-a-scenario-conditional-forecasts-and-the-global-solve" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Global Macroeconomic Analysis Projections and Scenarios — Documentation" class="md-header__button md-logo" aria-label="Global Macroeconomic Analysis Projections and Scenarios — Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Global Macroeconomic Analysis Projections and Scenarios — Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Reading a Scenario
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Global Macroeconomic Analysis Projections and Scenarios — Documentation" class="md-nav__button md-logo" aria-label="Global Macroeconomic Analysis Projections and Scenarios — Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Global Macroeconomic Analysis Projections and Scenarios — Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methodology
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Methodology
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GMAPS_User_Manual.pdf" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Manual (PDF)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading a Scenario
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading a Scenario
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#a-scenario-is-a-conditional-expectation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A scenario is a conditional expectation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#who-knows-what-and-when" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who knows what, and when
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-global-solve-is-a-moment-condition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The global solve is a moment condition
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The global solve is a moment condition">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#does-it-add-anything" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Does it add anything?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-to-do-about-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to do about it
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-assumptions-and-what-they-imply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The assumptions, and what they imply
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GMAPS_US_bloc_model.pdf" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The US Bloc Model (PDF)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scenario-cookbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenario Cookbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../euro-cross-border/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Euro-area Spillover & Harmonization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fiscal-block-methodology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fiscal Block Methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../anchor-review-2026-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anchor Review (July 2026)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../external-block-methodology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External Block Methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drivers-decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drivers Decomposition Methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EMPIRICAL_EVALUATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Empirical Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARCHITECTURE_FOR_AI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PIPELINE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MODULES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules & API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DATA_SCHEMA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Schemas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BUILD_AND_CI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build & CI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintainer's Guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Maintainer's Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UPDATE_MANUAL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Update Manual: data, model and app updates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MAINTAINER_OPERATIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ADDING_A_COUNTRY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adding a Country
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../REESTIMATING_MODELS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Re-estimating Models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paper/gmaps_platform_paper.pdf" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CHANGELOG/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#a-scenario-is-a-conditional-expectation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A scenario is a conditional expectation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#who-knows-what-and-when" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who knows what, and when
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-global-solve-is-a-moment-condition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The global solve is a moment condition
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The global solve is a moment condition">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#does-it-add-anything" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Does it add anything?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-to-do-about-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to do about it
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-assumptions-and-what-they-imply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The assumptions, and what they imply
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="reading-a-scenario-conditional-forecasts-and-the-global-solve">Reading a Scenario: conditional forecasts and the global solve<a class="headerlink" href="#reading-a-scenario-conditional-forecasts-and-the-global-solve" title="Permanent link">&para;</a></h1>
+<p>This page explains what the lines on the screen mean, which information each of them uses, and how much of a
+cross-border result to trust. It is the short version of Sections 4.1, 4.4, 5.3, 5.6 and 5.10 of the
+<a href="../GMAPS_User_Manual.pdf">User Manual (PDF)</a>, where the derivations are.</p>
+<h2 id="a-scenario-is-a-conditional-expectation">A scenario is a conditional expectation<a class="headerlink" href="#a-scenario-is-a-conditional-expectation" title="Permanent link">&para;</a></h2>
+<p>Each economy has an estimated vector autoregression (VAR). Stack its forecast of all variables over all quarters in
+one vector <span class="arithmatex">\(\mathbf{y}\)</span>. Without any pins the model says that <span class="arithmatex">\(\mathbf{y}\)</span> is normal with mean <span class="arithmatex">\(\bar{\mathbf{y}}\)</span> and
+covariance <span class="arithmatex">\(\Omega\)</span>. Pins fix some elements, <span class="arithmatex">\(\mathbf{S}\mathbf{y}=\mathbf{y}^{\ast}\)</span>. The scenario line
+is the expectation of everything else given the pins:</p>
+<div class="arithmatex">\[
+\mathbb{E}[\mathbf{y}\mid \mathbf{S}\mathbf{y}=\mathbf{y}^{\ast}]
+=\bar{\mathbf{y}}+\Omega\mathbf{S}'\gamma,
+\qquad
+\gamma=(\mathbf{S}\Omega\mathbf{S}')^{-1}(\mathbf{y}^{\ast}-\mathbf{S}\bar{\mathbf{y}}).
+\]</div>
+<p>The last bracket is the surprise: the distance between your pins and what the model expected. The vector <span class="arithmatex">\(\gamma\)</span> has
+one number per pin. It can be read in three ways, and they give the same path:</p>
+<ul>
+<li>as regression weights on the surprise;</li>
+<li>as the multipliers of a least-squares problem: find the smallest shocks, relative to their covariance, that make
+  the model pass through the pins;</li>
+<li>as the parameters of an <strong>entropic tilt</strong>: change the model's forecast distribution as little as possible so that
+  the pins hold on average. The pins are then moment conditions.</li>
+</ul>
+<p>The path is the same in all three. The uncertainty is not: a tilt that restricts only the mean keeps the model's
+original spread, while conditioning narrows it. The bands in GMAPS condition.</p>
+<p><strong>Where the Kalman filter comes in.</strong> The app never builds the large matrix above. It treats the pins as observations
+of the future and runs the Kalman filter forward and the smoother backward. The least-squares problem has a <em>dual</em>,
+with one unknown per pin instead of one per shock, and this is what the two passes solve. The forward pass turns the
+pins into independent surprises, quarter by quarter. The backward pass computes <span class="arithmatex">\(\gamma\)</span> and carries each pin back to
+the earlier quarters, which is how a pin in quarter 4 moves quarter 1.</p>
+<p><strong>What it does not say.</strong> A pin is information, not an intervention. Pinning a higher rate gives you the economies in
+which the model would expect to see that rate. It is not the effect of raising it. For that, use the policy
+counterfactual (manual §9).</p>
+<h2 id="who-knows-what-and-when">Who knows what, and when<a class="headerlink" href="#who-knows-what-and-when" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Own pins it knows in quarter <em>t</em></th>
+<th>Foreign variables it knows in quarter <em>t</em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Domestic, anticipated</td>
+<td>all of them, later ones included</td>
+<td>none from the partners: the model uses its own forecast of them</td>
+</tr>
+<tr>
+<td>Domestic, unanticipated</td>
+<td>those up to quarter <em>t</em>; last quarter's path has happened</td>
+<td>none from the partners</td>
+</tr>
+<tr>
+<td>Global, anticipated</td>
+<td>all of them</td>
+<td>the partners' whole solved path, later quarters included, taken as certain</td>
+</tr>
+<tr>
+<td>Global, unanticipated</td>
+<td>those up to quarter <em>t</em>; last quarter's path has happened</td>
+<td>the partners' values up to quarter <em>t</em></td>
+</tr>
+</tbody>
+</table>
+<p>Outside the United States, a domestic solve also holds oil, the US 10-year and Baa yields and US equity at the US
+baseline. All solves use coefficients estimated on data through 2026 Q2, so none of them is a real-time exercise.</p>
+<p>An example. Raise the US Baa yield by one point in quarter 4 only, with the 10-year yield at baseline. US GDP, percent
+from baseline, domestic solve:</p>
+<table>
+<thead>
+<tr>
+<th>Quarter</th>
+<th>1</th>
+<th>3</th>
+<th>4</th>
+<th>8</th>
+<th>12</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anticipated</td>
+<td>0.08</td>
+<td>−0.19</td>
+<td>−0.62</td>
+<td>−0.50</td>
+<td>0.07</td>
+</tr>
+<tr>
+<td>Unanticipated</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>−0.61</td>
+<td>−0.61</td>
+<td>−0.07</td>
+</tr>
+</tbody>
+</table>
+<p>The anticipated path moves before quarter 4. Nobody in the model has foresight; a high yield in quarter 4 is evidence
+about quarters 1 to 3.</p>
+<h2 id="the-global-solve-is-a-moment-condition">The global solve is a moment condition<a class="headerlink" href="#the-global-solve-is-a-moment-condition" title="Permanent link">&para;</a></h2>
+<p>Every country model has equations of its own for foreign demand, foreign inflation and the foreign interest rate. Left
+alone, it forecasts them without asking its partners. The global solve replaces these forecasts by the partners' own.
+It looks for a set of country paths such that</p>
+<ol>
+<li>each economy's path is its own model's conditional expectation, given its pins and its foreign variables, and</li>
+<li>the foreign variables each model is given equal the trade-weighted forecasts of the other models.</li>
+</ol>
+<p>The second line is a moment condition that ties the country models together. There are as many conditions as unknowns,
+so nothing is averaged or minimized across countries. Only the means are linked: how uncertain the partners are plays
+no role. Since November 2026 the shipped baselines satisfy the same condition.</p>
+<h3 id="does-it-add-anything">Does it add anything?<a class="headerlink" href="#does-it-add-anything" title="Permanent link">&para;</a></h3>
+<p>Suppose the country models all came from one model of the world. Then each of them would already know what its partners
+will do, the condition would hold before the global solve, and the solve would change nothing. GMAPS has 35 models
+estimated one by one, so this is not so. The global solve starts from the gap between what the partners' models
+forecast and what the domestic model expected of them, and amplifies it through the trade links.</p>
+<p>How much this matters can be measured. Give all 35 models the same US credit shock (Baa yield one point higher, 10-year
+yield at baseline, first forecast quarter) and solve them with and without the links. GDP, percent from baseline:</p>
+<table>
+<thead>
+<tr>
+<th>After quarter</th>
+<th>4</th>
+<th>8</th>
+<th>12</th>
+<th>20</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>World, no links</td>
+<td>−0.92</td>
+<td>−0.37</td>
+<td>0.01</td>
+<td>0.16</td>
+</tr>
+<tr>
+<td>World, global solve</td>
+<td>−1.83</td>
+<td>−3.15</td>
+<td>−4.29</td>
+<td>−4.37</td>
+</tr>
+<tr>
+<td>United States, no links</td>
+<td>−0.81</td>
+<td>−0.19</td>
+<td>0.23</td>
+<td>0.56</td>
+</tr>
+<tr>
+<td>United States, global solve</td>
+<td>−1.49</td>
+<td>−2.03</td>
+<td>−2.10</td>
+<td>−1.45</td>
+</tr>
+</tbody>
+</table>
+<p>After three years the whole loss of world GDP comes from the links. Told about the shock, the US model expects foreign
+GDP to be 1.8 percent <em>above</em> baseline by then; the partners' models put it 0.1 percent below.
+The partners' models may know more, since they contain their own economies in detail, or the gap may be estimation error.
+The tool cannot tell which, so a long-horizon global number should be quoted as the outcome of linked models, not as an
+estimate of a spillover.</p>
+<h3 id="what-to-do-about-it">What to do about it<a class="headerlink" href="#what-to-do-about-it" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Report the domestic solve next to the global one.</li>
+<li>Compare solve horizons (<strong>Settings</strong> → <strong>Global solve horizon</strong>). Under one joint model they would agree. Here world
+  GDP after three years is 4.3 percent below baseline with links over 20 quarters, 1.4 over 40, 2.7 over 80 and 2.4
+  over 120. The unanticipated solve, which does not depend on the horizon, gives 2.2.</li>
+<li>Read the scenario band after a global solve as uncertainty <em>given</em> the partners' paths. It leaves out the uncertainty
+  about the partners, which for euro-area GDP after three years is about two-thirds of the standard deviation.</li>
+</ul>
+<h2 id="the-assumptions-and-what-they-imply">The assumptions, and what they imply<a class="headerlink" href="#the-assumptions-and-what-they-imply" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Assumption</th>
+<th>What it implies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear models, normal shocks, constant coefficients</td>
+<td>Responses scale with the pins and are symmetric. A crisis-sized pin gets the scaled response to a small one.</td>
+</tr>
+<tr>
+<td>Coefficients at their posterior means</td>
+<td>The line ignores parameter uncertainty; the bands include it.</td>
+</tr>
+<tr>
+<td>A pin is information</td>
+<td>No causal reading.</td>
+</tr>
+<tr>
+<td>Country models estimated one by one</td>
+<td>No joint model of the world. A global scenario adds spillovers and amplified disagreement together.</td>
+</tr>
+<tr>
+<td>Foreign economies enter through three trade-weighted averages and four US-determined variables</td>
+<td>A model sees how much its partners move, not which of them or why.</td>
+</tr>
+<tr>
+<td>Oil, US yields and US equity follow the US model</td>
+<td>What the other models would have said about them is not used.</td>
+</tr>
+<tr>
+<td>Anticipated: links over a window</td>
+<td>The result depends on the length of the window.</td>
+</tr>
+<tr>
+<td>Unanticipated: no further news is expected</td>
+<td>Nothing moves before a pin. The linked system has a root of 1.054, so late quarters can drift.</td>
+</tr>
+<tr>
+<td>Partners' paths taken as certain</td>
+<td>Bands after a global solve are too narrow as a statement about the world.</td>
+</tr>
+</tbody>
+</table>
+<p>All numbers are for the data pack of December 2026. The two GDP tables and the share of uncertainty come from the scripts in
+<code>docs/global-solve/</code> in the repository, the comparison of solve horizons from the release checks of version 4.5.0
+(<a href="../CHANGELOG/">changelog</a>), and the root of the unanticipated system from Section 5.6 of the manual.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2025–2026 Matyas Farkas — GPL-3.0-only
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../js/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
