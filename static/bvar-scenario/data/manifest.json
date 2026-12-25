@@ -1,9 +1,9 @@
 {
  "schemaVersion": "2.0",
  "minToolVersion": "4.3.0",
- "packId": "2026Q2-reest-20261209-fxval",
- "previousPackId": "2026Q2-reest-20261203-cmr14",
- "generatedAt": "2026-12-10T14:44:11.045Z",
+ "packId": "2026Q2-reest-20261225-weo-oct2026",
+ "previousPackId": "2026Q2-reest-20261209-fxval",
+ "generatedAt": "2026-12-25T15:38:59.101Z",
  "generatedBy": "pack-build.mjs v0",
  "panel": {
   "lastHistQuarter": "2026Q2"
@@ -10687,8 +10687,8 @@
   },
   "weo_forecasts.json": {
    "path": "weo_forecasts.json",
-   "sha256": "290f27b5df247bcff783c0542ae99c16aaf4b807a6e9f15aea88622d80726ca8",
-   "bytes": 37131
+   "sha256": "6ef46e2c215d09045785a01dbefece72caf1bfe138d21ec5925266af3d288efd",
+   "bytes": 39091
   }
  }
 }
